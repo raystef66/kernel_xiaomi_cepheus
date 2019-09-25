@@ -43,6 +43,7 @@ static int madvise_need_mmap_write(int behavior)
 	case MADV_WILLNEED:
 	case MADV_DONTNEED:
 	case MADV_COLD:
+	case MADV_PAGEOUT:
 	case MADV_FREE:
 		return 0;
 	default:
@@ -622,14 +623,21 @@ static long madvise_remove(struct vm_area_struct *vma,
 	return error;
 }
 
-static int madvise_cold_pte_range(pmd_t *pmd, unsigned long addr,
+struct madvise_walk_private {
+	bool pageout;
+	bool anon_only;
+};
+
+static int madvise_cold_or_pageout_pte_range(pmd_t *pmd, unsigned long addr,
 				unsigned long end, struct mm_walk *walk)
 {
+	struct madvise_walk_private *private = walk->private;
 	struct vm_area_struct *vma = walk->vma;
 	struct mm_struct *mm = walk->mm;
 	pte_t *orig_pte, *pte, ptent;
 	struct page *page;
 	spinlock_t *ptl;
+	LIST_HEAD(page_list);
 
 	if (fatal_signal_pending(current))
 		return -EINTR;
@@ -658,6 +666,9 @@ static int madvise_cold_pte_range(pmd_t *pmd, unsigned long addr,
 		    page_mapcount(page) != 1)
 			continue;
 
+		if (private->anon_only && !PageAnon(page))
+			continue;
+
 		/*
 		 * We are deactivating a page for accelerating reclaiming.
 		 * VM couldn't reclaim the page unless we clear PG_young.
@@ -668,11 +679,21 @@ static int madvise_cold_pte_range(pmd_t *pmd, unsigned long addr,
 			ptep_test_and_clear_young(vma, addr, pte);
 		ClearPageReferenced(page);
 		test_and_clear_page_young(page);
-		deactivate_page(page);
+
+		if (!private->pageout) {
+			deactivate_page(page);
+		} else if (!isolate_lru_page(page)) {
+			if (PageUnevictable(page))
+				putback_lru_page(page);
+			else
+				list_add(&page->lru, &page_list);
+		}
 	}
 	arch_leave_lazy_mmu_mode();
 	pte_unmap_unlock(orig_pte, ptl);
 
+	if (private->pageout)
+		reclaim_pages(&page_list);
 	cond_resched();
 
 	return 0;
@@ -687,9 +708,13 @@ static long madvise_cold(struct vm_area_struct *vma,
 			struct vm_area_struct **prev,
 			unsigned long start_addr, unsigned long end_addr)
 {
+	struct madvise_walk_private walk_private = {
+		.pageout = false,
+	};
 	struct mm_walk cold_walk = {
-		.pmd_entry = madvise_cold_pte_range,
+		.pmd_entry = madvise_cold_or_pageout_pte_range,
 		.mm = vma->vm_mm,
+		.private = &walk_private,
 	};
 
 	*prev = vma;
@@ -701,6 +726,53 @@ static long madvise_cold(struct vm_area_struct *vma,
 	flush_tlb_range(vma, start_addr, end_addr);
 
 	return 0;
+}
+
+static inline bool can_do_file_pageout(struct vm_area_struct *vma)
+{
+	if (!vma->vm_file)
+		return false;
+	/*
+	 * paging out pagecache only for non-anonymous mappings that correspond
+	 * to the files the calling process could (if tried) open for writing;
+	 * otherwise we'd be including shared non-exclusive mappings, which
+	 * opens a side channel.
+	 */
+	return inode_owner_or_capable(file_inode(vma->vm_file)) ||
+	       inode_permission(file_inode(vma->vm_file), MAY_WRITE) == 0;
+}
+
+static long madvise_pageout(struct vm_area_struct *vma,
+			struct vm_area_struct **prev,
+			unsigned long start_addr, unsigned long end_addr)
+{
+	struct madvise_walk_private walk_private = {
+		.pageout = true,
+	};
+	struct mm_walk pageout_walk = {
+		.pmd_entry = madvise_cold_or_pageout_pte_range,
+		.mm = vma->vm_mm,
+		.private = &walk_private,
+	};
+
+	*prev = vma;
+	if (!can_madv_lru_vma(vma))
+		return -EINVAL;
+
+	/*
+	 * If the VMA belongs to a private file mapping, there can be private
+	 * dirty pages which can be paged out if even this process is neither
+	 * owner nor write capable of the file. We allow private file mappings
+	 * further to pageout dirty anon pages.
+	 */
+	if (!vma_is_anonymous(vma) && !can_do_file_pageout(vma)) {
+		if (vma->vm_flags & VM_MAYSHARE)
+			return 0;
+		walk_private.anon_only = true;
+	}
+
+	lru_add_drain();
+	return walk_page_range(start_addr, end_addr, &pageout_walk);
 }
 
 #ifdef CONFIG_MEMORY_FAILURE
@@ -773,6 +845,8 @@ madvise_vma(struct vm_area_struct *vma, struct vm_area_struct **prev,
 		return madvise_willneed(vma, prev, start, end);
 	case MADV_COLD:
 		return madvise_cold(vma, prev, start, end);
+	case MADV_PAGEOUT:
+		return madvise_pageout(vma, prev, start, end);
 	case MADV_FREE:
 	case MADV_DONTNEED:
 		return madvise_dontneed_free(vma, prev, start, end, behavior);
@@ -795,6 +869,7 @@ madvise_behavior_valid(int behavior)
 	case MADV_DONTNEED:
 	case MADV_FREE:
 	case MADV_COLD:
+	case MADV_PAGEOUT:
 #ifdef CONFIG_KSM
 	case MADV_MERGEABLE:
 	case MADV_UNMERGEABLE:
@@ -868,6 +943,8 @@ madvise_behavior_valid(int behavior)
  *  MADV_COLD - the application is not expected to use this memory soon,
  *		deactivate pages in this range so that they can be reclaimed
  *		easily if memory pressure happens.
+ *  MADV_PAGEOUT - the application is not expected to use this memory soon,
+ *		page out the pages in this range immediately.
  *
  * return values:
  *  zero    - success
