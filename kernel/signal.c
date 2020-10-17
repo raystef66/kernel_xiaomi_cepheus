@@ -3153,6 +3153,28 @@ static struct pid *pidfd_to_pid(const struct file *file)
 	return tgid_pidfd_to_pid(file);
 }
 
+/* Get a reference to the struct pid behind a pidfd of the current process */
+struct pid *pidfd_get_pid(unsigned int fd)
+{
+	struct pid *pid;
+	struct fd f;
+
+	f = fdget(fd);
+	if (!f.file)
+		return ERR_PTR(-EBADF);
+
+	pid = pidfd_to_pid(f.file);
+	if (!IS_ERR(pid)) {
+		if (access_pidfd_pidns(pid))
+			get_pid(pid);
+		else
+			pid = ERR_PTR(-EINVAL);
+	}
+
+	fdput(f);
+	return pid;
+}
+
 static int copy_siginfo_from_user_any(siginfo_t *kinfo, siginfo_t __user *info)
 {
 #ifdef CONFIG_COMPAT

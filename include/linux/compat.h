@@ -490,6 +490,11 @@ asmlinkage long compat_sys_epoll_pwait2(int epfd,
 			const compat_sigset_t __user *sigmask,
 			compat_size_t sigsetsize);
 
+asmlinkage long compat_sys_process_madvise(compat_int_t pidfd,
+			const struct compat_iovec __user *vec,
+			compat_size_t vlen, compat_int_t behavior,
+			compat_uint_t flags);
+
 asmlinkage long compat_sys_utime(const char __user *filename,
 				 struct compat_utimbuf __user *t);
 asmlinkage long compat_sys_utimensat(unsigned int dfd,
