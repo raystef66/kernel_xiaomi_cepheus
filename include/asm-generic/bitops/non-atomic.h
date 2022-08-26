@@ -106,4 +106,21 @@ static inline int test_bit(int nr, const volatile unsigned long *addr)
 	return 1UL & (addr[BIT_WORD(nr)] >> (nr & (BITS_PER_LONG-1)));
 }
 
+/**
+ * test_bit_acquire - Determine, with acquire semantics, whether a bit is set
+ * @nr: bit number to test
+ * @addr: Address to start counting from
+ *
+ * This is a macro, as the 32-bit vDSO includes this header, but can't use
+ * the arm64 barriers.
+ */
+#define test_bit_acquire(nr, addr)					\
+({									\
+	int __nr = (nr);						\
+	unsigned long *__p = (unsigned long *)(addr) + BIT_WORD(__nr);	\
+									\
+	(int)(1UL & (smp_load_acquire(__p) >>				\
+		     (__nr & (BITS_PER_LONG - 1))));			\
+})
+
 #endif /* _ASM_GENERIC_BITOPS_NON_ATOMIC_H_ */
