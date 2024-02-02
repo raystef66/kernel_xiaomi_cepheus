@@ -496,6 +496,16 @@ int adreno_perfcounter_get(struct adreno_device *adreno_dev,
 	if (groupid >= counters->group_count)
 		return -EINVAL;
 
+	/*
+	 * The a6xx power counters live in the GMU register space, which the CP
+	 * is not allowed to touch. The kernel reads them from the CPU, anybody
+	 * else would only get an offset that faults in a command stream.
+	 */
+	if (adreno_is_a6xx(adreno_dev) && !(flags & PERFCOUNTER_FLAG_KERNEL) &&
+		(groupid == KGSL_PERFCOUNTER_GROUP_PWR ||
+		groupid == KGSL_PERFCOUNTER_GROUP_GPMU_PWR))
+		return -EBUSY;
+
 	group = &(counters->groups[groupid]);
 
 	if (group->flags & ADRENO_PERFCOUNTER_GROUP_FIXED) {
