@@ -697,18 +697,36 @@ static void free_network(struct npu_host_ctx *ctx, struct npu_client *client,
  * -------------------------------------------------------------------------
  */
 
+/*
+ * Replies are read as fixed structures, but the queue only guarantees the
+ * message header. Check that a reply holds every field read from it.
+ */
+static bool npu_msg_too_short(uint32_t size, size_t need, uint32_t msg_id)
+{
+	if (size >= need)
+		return false;
+
+	pr_err("NPU reply 0x%x too short: %u < %zu bytes\n",
+		msg_id, size, need);
+	return true;
+}
+
 static void app_msg_proc(struct npu_host_ctx *host_ctx, uint32_t *msg)
 {
-	uint32_t msg_id;
+	uint32_t msg_id, msg_size;
 	struct npu_network *network = NULL;
 	struct npu_device *npu_dev = host_ctx->npu_dev;
 
+	msg_size = ((struct ipc_msg_header_pkt *)msg)->size;
 	msg_id = msg[1];
 	switch (msg_id) {
 	case NPU_IPC_MSG_EXECUTE_DONE:
 	{
 		struct ipc_msg_execute_pkt *exe_rsp_pkt =
 			(struct ipc_msg_execute_pkt *)msg;
+
+		if (npu_msg_too_short(msg_size, sizeof(*exe_rsp_pkt), msg_id))
+			break;
 
 		pr_debug("NPU_IPC_MSG_EXECUTE_DONE status: %d\n",
 			exe_rsp_pkt->header.status);
@@ -751,6 +769,9 @@ static void app_msg_proc(struct npu_host_ctx *host_ctx, uint32_t *msg)
 		struct ipc_msg_execute_pkt_v2 *exe_rsp_pkt =
 			(struct ipc_msg_execute_pkt_v2 *)msg;
 		uint32_t stats_size = 0;
+
+		if (npu_msg_too_short(msg_size, sizeof(*exe_rsp_pkt), msg_id))
+			break;
 
 		pr_debug("NPU_IPC_MSG_EXECUTE_V2_DONE status: %d\n",
 			exe_rsp_pkt->header.status);
@@ -801,6 +822,9 @@ static void app_msg_proc(struct npu_host_ctx *host_ctx, uint32_t *msg)
 		struct ipc_msg_load_pkt *load_rsp_pkt =
 			(struct ipc_msg_load_pkt *)msg;
 
+		if (npu_msg_too_short(msg_size, sizeof(*load_rsp_pkt), msg_id))
+			break;
+
 		pr_debug("NPU_IPC_MSG_LOAD_DONE status: %d, trans_id: %d\n",
 			load_rsp_pkt->header.status,
 			load_rsp_pkt->header.trans_id);
@@ -844,6 +868,10 @@ static void app_msg_proc(struct npu_host_ctx *host_ctx, uint32_t *msg)
 	{
 		struct ipc_msg_unload_pkt *unload_rsp_pkt =
 			(struct ipc_msg_unload_pkt *)msg;
+
+		if (npu_msg_too_short(msg_size, sizeof(*unload_rsp_pkt),
+				msg_id))
+			break;
 
 		pr_debug("NPU_IPC_MSG_UNLOAD_DONE status: %d, trans_id: %d\n",
 			unload_rsp_pkt->header.status,
@@ -895,6 +923,16 @@ static void app_msg_proc(struct npu_host_ctx *host_ctx, uint32_t *msg)
 			(struct ipc_msg_prop_pkt *)msg;
 		uint32_t *param = (uint32_t *)((uint8_t *)prop_rsp_pkt +
 			sizeof(struct ipc_msg_prop_pkt));
+
+		/* Fail the waiting request now instead of letting it time out */
+		if (npu_msg_too_short(msg_size,
+				offsetof(struct ipc_msg_prop_pkt, prop_param),
+				msg_id)) {
+			host_ctx->cmd_ret_status = -EINVAL;
+			complete_all(&host_ctx->property_done);
+			break;
+		}
+
 		pr_debug("NPU_IPC_MSG_SET_PROPERTY_DONE %d:0x%x:%d\n",
 			prop_rsp_pkt->network_hdl,
 			prop_rsp_pkt->prop_id,
@@ -912,6 +950,15 @@ static void app_msg_proc(struct npu_host_ctx *host_ctx, uint32_t *msg)
 		uint32_t prop_size = 0;
 		uint32_t *prop_data = (uint32_t *)((uint8_t *)prop_rsp_pkt +
 			sizeof(struct ipc_msg_header_pkt));
+
+		/* Fail the waiting request now instead of letting it time out */
+		if (npu_msg_too_short(msg_size,
+				offsetof(struct ipc_msg_prop_pkt, prop_param),
+				msg_id)) {
+			host_ctx->cmd_ret_status = -EINVAL;
+			complete_all(&host_ctx->property_done);
+			break;
+		}
 
 		pr_debug("NPU_IPC_MSG_GET_PROPERTY_DONE %d:0x%x:%d:%d\n",
 			prop_rsp_pkt->network_hdl,
@@ -949,6 +996,13 @@ static void app_msg_proc(struct npu_host_ctx *host_ctx, uint32_t *msg)
 	{
 		struct ipc_msg_general_notify_pkt *notify_msg_pkt =
 			(struct ipc_msg_general_notify_pkt *)msg;
+
+		/* The only notification handled carries one parameter */
+		if (npu_msg_too_short(msg_size,
+				offsetof(struct ipc_msg_general_notify_pkt,
+					notify_param) + sizeof(uint32_t),
+				msg_id))
+			break;
 
 		pr_debug("NPU_IPC_MSG_GENERAL_NOTIFY %d:0x%x:%d\n",
 			notify_msg_pkt->network_hdl,
@@ -1007,6 +1061,11 @@ static void log_msg_proc(struct npu_device *npu_dev, uint32_t *msg)
 	uint32_t size;
 
 	msg_id = msg[LOG_MSG_MSG_ID_INDEX];
+	if (msg[LOG_MSG_TOTAL_SIZE_INDEX] < LOG_MSG_HEADER_SIZE) {
+		pr_err("NPU log message too short: %u bytes\n",
+			msg[LOG_MSG_TOTAL_SIZE_INDEX]);
+		return;
+	}
 	size = msg[LOG_MSG_TOTAL_SIZE_INDEX] - LOG_MSG_HEADER_SIZE;
 
 	switch (msg_id) {

@@ -226,6 +226,7 @@ static int ipc_queue_read(struct npu_device *npu_dev,
 		queue.qhdr_q_size != npu_q_setup[target_que].size ||
 		queue.qhdr_read_idx >= queue.qhdr_q_size ||
 		queue.qhdr_write_idx >= queue.qhdr_q_size ||
+		(queue.qhdr_read_idx % sizeof(uint32_t)) ||
 		queue.qhdr_start_offset !=
 			npu_q_setup[target_que].start_offset) {
 		pr_err("Invalid Queue header\n");
@@ -256,8 +257,14 @@ static int ipc_queue_read(struct npu_device *npu_dev,
 			target_que,
 			packet_size);
 
-	if ((packet_size == 0) ||
-		(packet_size > NPU_IPC_BUF_LENGTH)) {
+	/*
+	 * Every reply starts with the message header, and the queue is read
+	 * with 32-bit accesses: a size that is not a multiple of four would
+	 * leave the read index unaligned for the next packet.
+	 */
+	if ((packet_size < sizeof(struct ipc_msg_header_pkt)) ||
+		(packet_size > NPU_IPC_BUF_LENGTH) ||
+		(packet_size % sizeof(uint32_t))) {
 		pr_err("Invalid packet size %d\n", packet_size);
 		status = -EINVAL;
 		goto exit;
