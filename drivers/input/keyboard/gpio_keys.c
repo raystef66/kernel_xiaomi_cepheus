@@ -396,7 +396,7 @@ static void gpio_keys_gpio_work_func(struct work_struct *work)
 
 		irq_set_irq_type(bdata->irq, trigger);
 		enable_irq(bdata->irq);
-		printk("storm state:%d, trigger:%x\n", state, trigger);
+		pr_debug("storm state:%d, trigger:%x\n", state, trigger);
 	}
 	gpio_keys_gpio_report_event(bdata);
 
