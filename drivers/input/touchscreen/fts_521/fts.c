@@ -2719,9 +2719,9 @@ static int fts_secure_stop(struct fts_ts_info *info, bool block)
 {
 	struct fts_secure_info *scr_info = info->secure_info;
 
-	logError(1, "%s %s SECURE_STOP: block = %d\n", tag, __func__, (int)block);
+	logError(0, "%s %s SECURE_STOP: block = %d\n", tag, __func__, (int)block);
 	if (atomic_read(&scr_info->st_enabled) == 0) {
-		logError(1, "%s %s secure touch is already disabled\n", tag, __func__);
+		logError(0, "%s %s secure touch is already disabled\n", tag, __func__);
 		return OK;
 	}
 
@@ -3274,11 +3274,11 @@ static void fts_leave_pointer_event_handler(struct fts_ts_info *info,
 		touchType = TOUCH_TYPE_FINGER;
 		info->sleep_finger = 0;
 		if (!info->fod_id) {
-			logError(1, "%s  %s :  FOD Release without FOD press\n", tag, __func__);
+			logError(0, "%s  %s :  FOD Release without FOD press\n", tag, __func__);
 			goto exit;
 		}
 		if (info->touch_id) {
-			logError(1, "%s  %s :  FOD Release in active mode\n", tag, __func__);
+			logError(0, "%s  %s :  FOD Release in active mode\n", tag, __func__);
 			goto exit;
 		}
 		touchId = ffs(info->fod_id) - 1;
@@ -4976,7 +4976,7 @@ static int fts_drm_state_chg_callback(struct notifier_block *nb,
 	if (evdata && evdata->data && info) {
 
 		blank = *(int *)(evdata->data);
-		logError(1, "%s %s: val:%lu,blank:%u\n", tag, __func__, val, blank);
+		logError(0, "%s %s: val:%lu,blank:%u\n", tag, __func__, val, blank);
 
 		if (val == MSM_DRM_EARLY_EVENT_BLANK && (blank == MSM_DRM_BLANK_POWERDOWN ||
 				blank == MSM_DRM_BLANK_LP)) {
