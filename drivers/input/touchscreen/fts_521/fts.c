@@ -3972,7 +3972,7 @@ static void fts_ts_sleep_work(struct work_struct *work)
 			fts_enableInterrupt();
 			return;
 		} else {
-			logError(1, "%s pm_resume_completion be completed, handling irq", tag);
+			logError(0, "%s pm_resume_completion be completed, handling irq", tag);
 		}
 	}
 
@@ -4044,8 +4044,14 @@ static irqreturn_t fts_event_handler(int irq, void *ts_info)
 	event_dispatch_handler_t event_handler;
 
 	if (info->tp_pm_suspend) {
-		logError(1, "%s device in suspend, schedue to work", tag);
+		logError(0, "%s device in suspend, schedue to work", tag);
 		pm_wakeup_event(info->dev, 0);
+		/*
+		 * The level-triggered line stays asserted until the FIFO is
+		 * read, which has to wait for resume. Keep the interrupt off
+		 * until sleep_work has read it; sleep_work turns it back on.
+		 */
+		fts_disableInterruptNoSync();
 		if (!work_pending(&info->sleep_work)) {
 			pm_stay_awake(info->dev);
 			queue_work(info->irq_wq, &info->sleep_work);
