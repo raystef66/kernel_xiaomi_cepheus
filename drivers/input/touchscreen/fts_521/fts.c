@@ -3693,7 +3693,7 @@ static void fts_gesture_event_handler(struct fts_ts_info *info,
 	int y = (event[6] << 8) | (event[5]);
 #endif
 
-	logError(1,
+	logError(0,
 		 "%s  gesture event data: %02X %02X %02X %02X %02X %02X %02X %02X\n",
 		 tag, event[0], event[1], event[2], event[3], event[4],
 		 event[5], event[6], event[7]);
@@ -3747,7 +3747,7 @@ static void fts_gesture_event_handler(struct fts_ts_info *info,
 						}
 						input_report_abs(info->input_dev, ABS_MT_WIDTH_MAJOR, touch_area);
 						input_report_abs(info->input_dev, ABS_MT_WIDTH_MINOR, fod_overlap);
-						logError(1, "%s %s id:%d, fod_id:%08x, touch_area:%d, overlap:%d,fod report\n",
+						logError(0, "%s %s id:%d, fod_id:%08x, touch_area:%d, overlap:%d,fod report\n",
 										tag, __func__, fod_id, info->fod_id, touch_area, fod_overlap);
 					}
 					input_sync(info->input_dev);
