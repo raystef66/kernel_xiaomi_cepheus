@@ -3276,10 +3276,11 @@ int smblib_set_prop_system_temp_level(struct smb_charger *chg,
 		return -EINVAL;
 	}
 
-	smblib_dbg(chg, PR_OEM, "thermal level:%d, batt temp:%d, thermal_levels:%d "
-			"chg->system_temp_level:%d, charger_type:%d\n",
-			val->intval, batt_temp.intval, chg->thermal_levels,
-			chg->system_temp_level, chg->real_charger_type);
+	if (val->intval != chg->system_temp_level)
+		smblib_dbg(chg, PR_OEM, "thermal level:%d, batt temp:%d, thermal_levels:%d "
+				"chg->system_temp_level:%d, charger_type:%d\n",
+				val->intval, batt_temp.intval, chg->thermal_levels,
+				chg->system_temp_level, chg->real_charger_type);
 
 	if (val->intval < 0)
 		return -EINVAL;
