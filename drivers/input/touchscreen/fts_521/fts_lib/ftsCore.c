@@ -775,7 +775,7 @@ int fts_disableInterrupt(void)
 			logError(0, "%s Excecuting Disable... \n", tag);
 			disable_irq(getClient()->irq);
 			disable_irq_count++;
-			logError(1, "%s Interrupt Disabled!\n", tag);
+			logError(0, "%s Interrupt Disabled!\n", tag);
 		}
 		return OK;
 	} else {
@@ -836,7 +836,7 @@ int fts_enableInterrupt(void)
 			logError(0, "%s Excecuting Enable... \n", tag);
 			enable_irq(getClient()->irq);
 			disable_irq_count--;
-			logError(1, "%s Interrupt Enabled!\n", tag);
+			logError(0, "%s Interrupt Enabled!\n", tag);
 		}
 		return OK;
 	} else {
