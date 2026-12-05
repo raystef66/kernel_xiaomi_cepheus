@@ -1013,9 +1013,13 @@ tx_fail:
 		ret = 0;
 	}
 
-	/* If we were just busy waiting for TCS, dump the state and return */
+	/*
+	 * If we were just busy waiting for TCS, return -EAGAIN: the mailbox
+	 * core submits the message again right away. This is routine under
+	 * load, so log it at debug level only.
+	 */
 	if (ret == -EBUSY) {
-		dev_err_ratelimited(chan->cl->dev,
+		dev_dbg_ratelimited(chan->cl->dev,
 				"TCS Busy, retrying RPMH message send\n");
 		ret = -EAGAIN;
 	}
