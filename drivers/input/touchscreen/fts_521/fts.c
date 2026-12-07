@@ -4931,6 +4931,13 @@ static int fts_drm_state_chg_callback(struct notifier_block *nb,
 				 __func__);
 
 			flush_workqueue(info->event_wq);
+			/*
+			 * The display can report UNBLANK twice in a row. If the
+			 * resume queued for the first report has just run, the
+			 * controller is awake and does not need a second reset.
+			 */
+			if (!info->sensor_sleep)
+				return NOTIFY_OK;
 			queue_work(info->event_wq, &info->resume_work);
 		}
 	}
