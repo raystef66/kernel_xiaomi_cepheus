@@ -2649,10 +2649,10 @@ static ssize_t fts_fod_status_store(struct device *dev,
 {
 	struct fts_ts_info *info = dev_get_drvdata(dev);
 
-	logError(1, " %s %s buf:%c,count:%zu\n", tag, __func__, buf[0], count);
+	logError(0, " %s %s buf:%c,count:%zu\n", tag, __func__, buf[0], count);
 	sscanf(buf, "%u", &info->fod_status);
 	queue_work(info->event_wq, &info->mode_handler_work);
-	logError(1, " %s %s end\n", tag, __func__);
+	logError(0, " %s %s end\n", tag, __func__);
 
 	return count;
 }
@@ -3484,7 +3484,7 @@ static void fts_status_event_handler(struct fts_ts_info *info,
 			break;
 
 		case 0x01:
-			logError(1,
+			logError(0,
 				 "%s %s Mutual negative detect Force cal = %02X %02X %02X %02X %02X %02X\n",
 				 tag, __func__, event[2], event[3], event[4],
 				 event[5], event[6], event[7]);
@@ -3707,7 +3707,7 @@ static void fts_gesture_event_handler(struct fts_ts_info *info,
 			info->fod_id && fts_is_in_fodarea(info->fod_x, info->fod_y)) ||
 				(info->sensor_sleep && fts_is_in_fodarea(x, y))) {
 				if (!finger_report_flag) {
-					logError(1, "%s  %s finger down in the fod area\n", tag, __func__);
+					logError(0, "%s  %s finger down in the fod area\n", tag, __func__);
 					finger_report_flag = true;
 				}
 				info->fod_overlap = fod_overlap;
@@ -4640,8 +4640,8 @@ static int fts_mode_handler(struct fts_ts_info *info, int force)
 		 * display, which is not shown in the screen-off doze, and
 		 * usually only after the screen has gone off.
 		 */
-		logError(1, "%s %s: Sense OFF by FOD \n", tag, __func__);
-		logError(1, "%s %s,send long press and gesture cmd\n", tag, __func__);
+		logError(0, "%s %s: Sense OFF by FOD \n", tag, __func__);
+		logError(0, "%s %s,send long press and gesture cmd\n", tag, __func__);
 		res = fts_write_dma_safe(gesture_cmd, ARRAY_SIZE(gesture_cmd));
 		if (res < OK)
 				logError(1, "%s %s: enter gesture and longpress failed! ERROR %08X recovery in senseOff...\n",
@@ -4684,7 +4684,7 @@ static int fts_mode_handler(struct fts_ts_info *info, int force)
 		break;
 
 	case 1:
-		logError(1, "%s %s: Screen ON... \n", tag, __func__);
+		logError(0, "%s %s: Screen ON... \n", tag, __func__);
 
 #ifdef GLOVE_MODE
 		if ((info->glove_enabled == FEAT_ENABLE && isSystemResettedUp())
@@ -4798,12 +4798,12 @@ static int fts_mode_handler(struct fts_ts_info *info, int force)
 #endif
 #ifdef CONFIG_FTS_FOD_AREA_REPORT
 		if (info->fod_pressed) {
-			logError(1, "%s %s: Sense OFF \n", tag, __func__);
+			logError(0, "%s %s: Sense OFF \n", tag, __func__);
 			res |= setScanMode(SCAN_MODE_ACTIVE, 0x00);
-			logError(1, "%s %s: Sense ON without cal \n", tag, __func__);
+			logError(0, "%s %s: Sense ON without cal \n", tag, __func__);
 			res |= setScanMode(SCAN_MODE_ACTIVE, 0x20);
 		} else {
-			logError(1, "%s %s: Sense ON\n", tag, __func__);
+			logError(0, "%s %s: Sense ON\n", tag, __func__);
 			res |= setScanMode(SCAN_MODE_ACTIVE, 0x01);
 		}
 		info->sensor_scan = true;
@@ -4814,7 +4814,7 @@ static int fts_mode_handler(struct fts_ts_info *info, int force)
 		info->fod_status_set = true;
 #else
 		settings[0] = 0x01;
-		logError(1, "%s %s: Sense ON! \n", tag, __func__);
+		logError(0, "%s %s: Sense ON! \n", tag, __func__);
 		res |= setScanMode(SCAN_MODE_ACTIVE, settings[0]);
 		info->mode |= (SCAN_MODE_ACTIVE << 24);
 		MODE_ACTIVE(info->mode, settings[0]);
@@ -4983,7 +4983,7 @@ static int fts_drm_state_chg_callback(struct notifier_block *nb,
 			if (info->sensor_sleep)
 				return NOTIFY_OK;
 
-			logError(1, "%s %s: FB_BLANK %s\n", tag,
+			logError(0, "%s %s: FB_BLANK %s\n", tag,
 				 __func__, blank == MSM_DRM_BLANK_POWERDOWN ? "POWER DOWN" : "LP");
 
 			flush_workqueue(info->event_wq);
@@ -4992,7 +4992,7 @@ static int fts_drm_state_chg_callback(struct notifier_block *nb,
 			if (!info->sensor_sleep)
 				return NOTIFY_OK;
 
-			logError(1, "%s %s: FB_BLANK_UNBLANK\n", tag,
+			logError(0, "%s %s: FB_BLANK_UNBLANK\n", tag,
 				 __func__);
 
 			flush_workqueue(info->event_wq);
