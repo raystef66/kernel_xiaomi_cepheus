@@ -1188,7 +1188,7 @@ static int cs35l41_codec_set_sysclk(struct snd_soc_codec *codec,
 	cs35l41->extclk_freq = freq;
 
 	pr_debug("++++>CSPL: %s: clk_id = %d, src = %d, freq = %d, dir = %d.\n", __func__, clk_id, source, freq, dir);
-	dev_info(codec->dev, "%s: clk_id=%d, src=%d, freq=%d\n", __func__, clk_id, source, freq);
+	dev_dbg(codec->dev, "%s: clk_id=%d, src=%d, freq=%d\n", __func__, clk_id, source, freq);
 
 	switch (clk_id) {
 	case 0:
@@ -1238,7 +1238,7 @@ static int cs35l41_codec_set_sysclk(struct snd_soc_codec *codec,
 			1 << CS35L41_PLL_CLK_EN_SHIFT);
 
 	regmap_read(cs35l41->regmap, CS35L41_PLL_CLK_CTRL, &val);
-	dev_info(codec->dev, "%s: 0x%x <== 0x%x\n",__func__, CS35L41_PLL_CLK_CTRL, val);
+	dev_dbg(codec->dev, "%s: 0x%x <== 0x%x\n",__func__, CS35L41_PLL_CLK_CTRL, val);
 	pr_debug("---->CSPL: %s.\n", __func__);
 
 	return 0;

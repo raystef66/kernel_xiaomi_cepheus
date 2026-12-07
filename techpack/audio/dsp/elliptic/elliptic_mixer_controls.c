@@ -403,8 +403,9 @@ int elliptic_ultrasound_rx_port_set(struct snd_kcontrol *kcontrol,
 	else
 		ret = elliptic_close_port(ULTRASOUND_RX_PORT_ID);
 
-	EL_PRINT_E("ultrasound_rx_port: enable=%d ret=%d",
-		ultrasound_tx_port_cache, ret);
+	if (ret)
+		EL_PRINT_E("ultrasound_rx_port: enable=%d ret=%d",
+			ultrasound_tx_port_cache, ret);
 
 	return 0;
 }
