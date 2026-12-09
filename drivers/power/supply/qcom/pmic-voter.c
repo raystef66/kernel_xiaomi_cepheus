@@ -546,7 +546,7 @@ int vote_override(struct votable *votable, const char *override_client,
 
 	lock_votable(votable);
 
-	pr_info("%s:client %s,enabled:%d,val:%d\n",
+	pr_debug("%s:client %s,enabled:%d,val:%d\n",
 			votable->name, override_client,
 			enabled, val);
 
