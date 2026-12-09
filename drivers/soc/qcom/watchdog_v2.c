@@ -675,7 +675,7 @@ static void configure_scandump(struct msm_watchdog_data *wdog_dd)
 		ret = msm_dump_data_register(MSM_DUMP_TABLE_APPS,
 					     &dump_entry);
 		if (ret) {
-			dev_err(wdog_dd->dev, "Dump setup failed, id = %d\n",
+			dev_dbg(wdog_dd->dev, "Dump setup failed, id = %d\n",
 				MSM_DUMP_DATA_SCANDUMP_PER_CPU + cpu);
 			dma_free_coherent(wdog_dd->dev, scandump_size,
 					  dump_vaddr,
