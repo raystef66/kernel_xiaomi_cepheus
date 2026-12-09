@@ -347,7 +347,7 @@ static void hsusb_phy_write_seq(void __iomem *base, u32 *seq, int cnt,
 
 	pr_debug("Seq count:%d\n", cnt);
 	for (i = 0; i < cnt; i = i+2) {
-		pr_info("write 0x%02x to 0x%02x\n", seq[i], seq[i+1]);
+		pr_debug("write 0x%02x to 0x%02x\n", seq[i], seq[i+1]);
 		writel_relaxed(seq[i], base + seq[i+1]);
 		if (delay)
 			usleep_range(delay, (delay + 2000));
