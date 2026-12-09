@@ -941,6 +941,10 @@ static int pl_fcc_main_vote_callback(struct votable *votable, void *data,
 	if (!is_main_available(chip))
 		return 0;
 
+	/* no votes left, e.g. after USB is unplugged */
+	if (fcc_main_ua < 0)
+		return 0;
+
 	pval.intval = fcc_main_ua;
 	return  power_supply_set_property(chip->main_psy,
 			  POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT_MAX,
