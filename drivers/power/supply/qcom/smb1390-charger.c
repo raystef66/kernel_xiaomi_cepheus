@@ -378,7 +378,7 @@ static ssize_t enable_store(struct class *c, struct class_attribute *attr,
 	if (kstrtoul(buf, 0, &val))
 		return -EINVAL;
 
-	pr_info("enable smb1390: %d\n", val);
+	pr_debug("enable smb1390: %lu\n", val);
 	vote(chip->disable_votable, USER_VOTER, !val, 0);
 	return count;
 }

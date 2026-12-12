@@ -810,7 +810,7 @@ static int smblib_usb_pd_adapter_allowance_override(struct smb_charger *chg,
 		smblib_err(chg, "Couldn't write 0x%02x to USBIN_ADAPTER_ALLOW_OVERRIDE_REG rc=%d\n",
 			allowed_voltage, rc);
 
-	smblib_dbg(chg, PR_MISC, "set USBIN_ALLOW_OVERRIDE: %d\n",
+	smblib_dbg(chg, PR_REGISTER, "set USBIN_ALLOW_OVERRIDE: %d\n",
 			allowed_voltage);
 	return rc;
 }
