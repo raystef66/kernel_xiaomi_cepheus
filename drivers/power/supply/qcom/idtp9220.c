@@ -335,7 +335,7 @@ static int idtp9220_get_vout_regulator(struct idtp9220_device_info *di)
 	di->bus.read(di, REG_REGULATOR_L, &vout_l);
 	di->bus.read(di, REG_REGULATOR_H, &vout_h);
 	vout = vout_l | ((vout_h & 0xff)<< 8);
-	dev_info(di->dev, "vout regulator get vol: %d\n", vout);
+	dev_dbg(di->dev, "vout regulator get vol: %d\n", vout);
 
 	return vout;
 }
