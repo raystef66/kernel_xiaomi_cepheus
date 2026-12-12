@@ -3540,7 +3540,7 @@ static void fts_status_event_handler(struct fts_ts_info *info,
 			break;
 
 		case 0x30:
-			logError(1,
+			logError(0,
 				 "%s %s MS invalid Mutual Strength soft Force cal = %02X %02X %02X %02X %02X %02X\n",
 				 tag, __func__, event[2], event[3], event[4],
 				 event[5], event[6], event[7]);
