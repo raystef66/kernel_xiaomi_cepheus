@@ -605,7 +605,9 @@ static int32_t afe_callback(struct apr_client_data *data, void *priv)
 		uint32_t param_id_pos = 0;
 
 #ifdef CONFIG_MSM_CSPL
-		if (crus_afe_callback(data->payload, data->payload_size) == 0)
+		/* crus_afe_callback() reads the module ID from the second word */
+		if (payload && data->payload_size >= 2 * sizeof(uint32_t) &&
+		    crus_afe_callback(data->payload, data->payload_size) == 0)
 			return 0;
 #endif
 		if (!payload || (data->token >= AFE_MAX_PORTS)) {
