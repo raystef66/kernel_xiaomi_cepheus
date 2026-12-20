@@ -1088,7 +1088,7 @@ static int wm_adsp_block_bypass_put(struct snd_kcontrol *kcontrol,
 			break;
 	}
 
-	dev_info(codec->dev, "block_bypass = %d\n", dsp->block_bypass);
+	dev_dbg(codec->dev, "block_bypass = %d\n", dsp->block_bypass);
 
 	return 0;
 }
