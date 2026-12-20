@@ -3139,7 +3139,7 @@ static void fts_enter_pointer_event_handler(struct fts_ts_info *info,
 		goto no_report;
 #endif
 	if (info->sensor_sleep) {
-		logError(1, "%s %s sensor sleep, skip touch down event\n", tag, __func__);
+		logError(0, "%s %s sensor sleep, skip touch down event\n", tag, __func__);
 		return;
 	}
 	info->fod_seen = true;
@@ -3371,7 +3371,7 @@ static void fts_leave_pointer_event_handler(struct fts_ts_info *info,
 	input_report_abs(info->input_dev, ABS_MT_TRACKING_ID, -1);
 #ifdef CONFIG_FTS_FOD_AREA_REPORT
 	if (fod_up)
-		logError(1,
+		logError(0,
 			"%s  %s :  Event FOD - release ID[%d] type = %d\n", tag,
 			__func__, touchId, touchType);
 	else
@@ -3519,21 +3519,21 @@ static void fts_status_event_handler(struct fts_ts_info *info,
 			break;
 
 		case 0x20:
-			logError(1,
+			logError(0,
 				 "%s %s SS invalid Mutual Strength soft Force cal = %02X %02X %02X %02X %02X %02X\n",
 				 tag, __func__, event[2], event[3], event[4],
 				 event[5], event[6], event[7]);
 			break;
 
 		case 0x21:
-			logError(1,
+			logError(0,
 				 "%s %s SS invalid Self Strength soft Force cal = %02X %02X %02X %02X %02X %02X\n",
 				 tag, __func__, event[2], event[3], event[4],
 				 event[5], event[6], event[7]);
 			break;
 
 		case 0x22:
-			logError(1,
+			logError(0,
 				 "%s %s SS invalid Self Island soft Force cal = %02X %02X %02X %02X %02X %02X\n",
 				 tag, __func__, event[2], event[3], event[4],
 				 event[5], event[6], event[7]);
@@ -3547,7 +3547,7 @@ static void fts_status_event_handler(struct fts_ts_info *info,
 			break;
 
 		case 0x31:
-			logError(1,
+			logError(0,
 				 "%s %s MS invalid Self Strength soft Force cal = %02X %02X %02X %02X %02X %02X\n",
 				 tag, __func__, event[2], event[3], event[4],
 				 event[5], event[6], event[7]);
@@ -3609,12 +3609,12 @@ static void fts_status_event_handler(struct fts_ts_info *info,
 
 	case EVT_TYPE_STATUS_WATER:
 		if (event[2] == 1)
-			logError(1,
+			logError(0,
 				 "%s %s Enter Water mode = %02X %02X %02X %02X %02X %02X\n",
 				 tag, __func__, event[2], event[3], event[4],
 				 event[5], event[6], event[7]);
 		else
-			logError(1,
+			logError(0,
 				 "%s %s Exit Water mode = %02X %02X %02X %02X %02X %02X\n",
 				 tag, __func__, event[2], event[3], event[4],
 				 event[5], event[6], event[7]);
