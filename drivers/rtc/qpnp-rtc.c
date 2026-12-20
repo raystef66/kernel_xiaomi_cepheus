@@ -598,6 +598,13 @@ static int qpnp_rtc_probe(struct platform_device *pdev)
 
 	dev_set_drvdata(&pdev->dev, rtc_dd);
 
+	/*
+	 * Mark the device as a wakeup source before registering the RTC:
+	 * the RTC core only creates the wakealarm attribute for a parent
+	 * that can wake the system.
+	 */
+	device_init_wakeup(&pdev->dev, 1);
+
 	/* Register the RTC device */
 	rtc_dd->rtc = rtc_device_register("qpnp_rtc", &pdev->dev,
 					  rtc_ops, THIS_MODULE);
@@ -617,7 +624,6 @@ static int qpnp_rtc_probe(struct platform_device *pdev)
 		goto fail_req_irq;
 	}
 
-	device_init_wakeup(&pdev->dev, 1);
 	enable_irq_wake(rtc_dd->rtc_alarm_irq);
 
 	dev_dbg(&pdev->dev, "Probe success !!\n");
@@ -627,6 +633,7 @@ static int qpnp_rtc_probe(struct platform_device *pdev)
 fail_req_irq:
 	rtc_device_unregister(rtc_dd->rtc);
 fail_rtc_enable:
+	device_init_wakeup(&pdev->dev, 0);
 	dev_set_drvdata(&pdev->dev, NULL);
 
 	return rc;
