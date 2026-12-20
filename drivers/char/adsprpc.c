@@ -72,6 +72,8 @@
 #define SENSORS_PDR_ADSP_SERVICE_NAME              "tms/servreg"
 
 #define RPC_TIMEOUT	(5 * HZ)
+/* Longest time a FASTRPC_CONTROL_PM request may keep the system awake */
+#define MAX_PM_TIMEOUT_MS	(50)
 #define BALIGN		128
 #define NUM_CHANNELS	4	/* adsp, mdsp, slpi, cdsp*/
 #define NUM_SESSIONS	9	/*8 compute, 1 cpz*/
@@ -3769,6 +3771,7 @@ static int fastrpc_internal_control(struct fastrpc_file *fl,
 {
 	int err = 0;
 	int latency;
+	struct wakeup_source *ws;
 
 	VERIFY(err, !IS_ERR_OR_NULL(fl) && !IS_ERR_OR_NULL(fl->apps));
 	if (err)
@@ -3798,6 +3801,27 @@ static int fastrpc_internal_control(struct fastrpc_file *fl,
 		break;
 	case FASTRPC_CONTROL_WAKELOCK:
 		fl->wake_enable = cp->wp.enable;
+		break;
+	case FASTRPC_CONTROL_PM:
+		/*
+		 * The userspace library asks the kernel to keep the system
+		 * awake for a few ms around remote calls, as the msm-4.19
+		 * driver allows. Only for clients that enabled wakelock
+		 * control, and capped like there.
+		 */
+		if (!fl->wake_enable) {
+			err = -EACCES;
+			goto bail;
+		}
+		if (fl->cid < ADSP_DOMAIN_ID || fl->cid >= NUM_CHANNELS) {
+			err = -EBADR;
+			goto bail;
+		}
+		ws = (gcinfo[fl->cid].secure == SECURE_CHANNEL) ?
+			fl->apps->wake_source_secure : fl->apps->wake_source;
+		if (ws)
+			pm_wakeup_ws_event(ws, min_t(uint32_t, cp->pm.timeout,
+				MAX_PM_TIMEOUT_MS), true);
 		break;
 	default:
 		err = -EBADRQC;
