@@ -1144,7 +1144,10 @@ static inline void dump_reg(struct smb_charger *chg, u16 addr,
 
 	if (NULL == name) {
 		strlcat(log, "\n", sizeof(log));
-		printk(log);
+		if (*chg->debug_mask & PR_REGISTER)
+			pr_info("%s", log);
+		else
+			pr_debug("%s", log);
 		return;
 	}
 
@@ -2936,18 +2939,18 @@ static void smblib_reg_work(struct work_struct *work)
 	}
 	usb_present = val.intval;
 
-	smblib_dbg(chg, PR_OEM, "Awake vote value is %d voted by %s\n",
+	smblib_dbg(chg, PR_REGISTER, "Awake vote value is %d voted by %s\n",
 					get_effective_result(chg->awake_votable),
 					get_effective_client(chg->awake_votable));
 
 	if (usb_present) {
-		smblib_dbg(chg, PR_OEM, "ICL vote value is %d voted by %s\n",
+		smblib_dbg(chg, PR_REGISTER, "ICL vote value is %d voted by %s\n",
 					get_effective_result(chg->usb_icl_votable),
 					get_effective_client(chg->usb_icl_votable));
-		smblib_dbg(chg, PR_OEM, "FCC vote value is %d voted by %s\n",
+		smblib_dbg(chg, PR_REGISTER, "FCC vote value is %d voted by %s\n",
 					get_effective_result(chg->fcc_votable),
 					get_effective_client(chg->fcc_votable));
-		smblib_dbg(chg, PR_OEM, "FV vote value is %d voted by %s\n",
+		smblib_dbg(chg, PR_REGISTER, "FV vote value is %d voted by %s\n",
 					get_effective_result(chg->fv_votable),
 					get_effective_client(chg->fv_votable));
 
@@ -2981,7 +2984,7 @@ static void smblib_reg_work(struct work_struct *work)
 					&val);
 		typec_orientation = val.intval;
 
-		smblib_dbg(chg, PR_OEM,
+		smblib_dbg(chg, PR_REGISTER,
 					"ICL settle value[%d], usbin adc current[%d], vbusin adc vol[%d]\n",
 					icl_settle, usb_cur_in, usb_vol_in);
 		if (!chg->usb_main_psy) {
@@ -2992,10 +2995,10 @@ static void smblib_reg_work(struct work_struct *work)
 					POWER_SUPPLY_PROP_INPUT_CURRENT_SETTLED,
 					&val);
 			icl_sts = val.intval;
-			smblib_dbg(chg, PR_OEM, "AICL_STS[%d]\n", icl_sts);
+			smblib_dbg(chg, PR_REGISTER, "AICL_STS[%d]\n", icl_sts);
 		}
 
-		smblib_dbg(chg, PR_OEM,
+		smblib_dbg(chg, PR_REGISTER,
 					"Type-C orientation[%d], Type-C mode[%d], Real Charger Type[%d]\n",
 					typec_orientation, typec_mode, charger_type);
 
