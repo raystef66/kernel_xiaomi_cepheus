@@ -411,7 +411,17 @@ static void gi2c_ev_cb(struct dma_chan *ch, struct msm_gpi_cb const *cb_str,
 	default:
 		break;
 	}
-	if (cb_str->cb_event != MSM_GPI_QUP_NOTIFY)
+	/*
+	 * A NACK is how a slave in standby (e.g. the NFC controller) answers
+	 * the first transfer, and the client retries. The FIFO mode path
+	 * logs NACKs at debug level too, see geni_i2c_err().
+	 */
+	if (cb_str->cb_event != MSM_GPI_QUP_NOTIFY && (m_stat & M_GP_IRQ_1_EN))
+		GENI_SE_DBG(gi2c->ipcl, true, gi2c->dev,
+			"GSI QN err:0x%x, status:0x%x, err:%d\n",
+			cb_str->error_log.error_code, m_stat,
+			cb_str->cb_event);
+	else if (cb_str->cb_event != MSM_GPI_QUP_NOTIFY)
 		GENI_SE_ERR(gi2c->ipcl, true, gi2c->dev,
 			"GSI QN err:0x%x, status:0x%x, err:%d\n",
 			cb_str->error_log.error_code, m_stat,
