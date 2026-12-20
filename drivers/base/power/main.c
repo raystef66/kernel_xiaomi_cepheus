@@ -449,6 +449,16 @@ static void pm_dev_dbg(struct device *dev, pm_message_t state, const char *info)
 static void pm_dev_err(struct device *dev, pm_message_t state, const char *info,
 			int error)
 {
+	/*
+	 * -EBUSY means a device asked to abort the suspend, e.g. an alarm
+	 * that is due in less than 2 seconds. That is no error, and the
+	 * "Abort: Callback failed on ..." line names the device anyway.
+	 */
+	if (error == -EBUSY) {
+		pr_debug("PM: Device %s failed to %s%s: error %d\n",
+			dev_name(dev), pm_verb(state.event), info, error);
+		return;
+	}
 	printk(KERN_ERR "PM: Device %s failed to %s%s: error %d\n",
 		dev_name(dev), pm_verb(state.event), info, error);
 }
@@ -1861,7 +1871,9 @@ EXPORT_SYMBOL_GPL(dpm_suspend_start);
 
 void __suspend_report_result(const char *function, void *fn, int ret)
 {
-	if (ret)
+	if (ret == -EBUSY)
+		pr_debug("%s(): %pF returns %d\n", function, fn, ret);
+	else if (ret)
 		printk(KERN_ERR "%s(): %pF returns %d\n", function, fn, ret);
 }
 EXPORT_SYMBOL_GPL(__suspend_report_result);
