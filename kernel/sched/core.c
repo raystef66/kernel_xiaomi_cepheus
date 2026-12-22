@@ -878,6 +878,15 @@ uclamp_idle_value(struct rq *rq, enum uclamp_id clamp_id,
 static inline void uclamp_idle_reset(struct rq *rq, enum uclamp_id clamp_id,
 				     unsigned int clamp_value)
 {
+	/*
+	 * Only the max clamp is retained while idle, the min clamp drops to
+	 * zero with the last task. Leave the min clamp alone here: the idle
+	 * flag is also set when the uclamp_max of all RUNNABLE tasks is
+	 * ignored, and their min clamps still count.
+	 */
+	if (clamp_id != UCLAMP_MAX)
+		return;
+
 	/* Reset max-clamp retention only on idle exit */
 	if (!(rq->uclamp_flags & UCLAMP_FLAG_IDLE))
 		return;
