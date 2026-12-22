@@ -5446,10 +5446,10 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
 	p->misfit = !task_fits_max(p, rq->cpu);
 #endif
 
-        if (uclamp_can_ignore_uclamp_max(rq, p)) {
-                uclamp_set_ignore_uclamp_max(p);
-                uclamp_rq_dec_id(rq, p, UCLAMP_MAX);
-        }
+	if (uclamp_can_ignore_uclamp_max(rq, p)) {
+		uclamp_set_ignore_uclamp_max(p);
+		uclamp_rq_dec_id(rq, p, UCLAMP_MAX);
+	}
 
 	/*
 	 * The code below (indirectly) updates schedutil which looks at
@@ -5484,9 +5484,6 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
 	 */
 	if (p->in_iowait && prefer_idle)
 		cpufreq_update_util(rq, SCHED_CPUFREQ_IOWAIT);
-
-	if (uclamp_is_ignore_uclamp_max(p))
-		uclamp_reset_ignore_uclamp_max(p);
 
 	for_each_sched_entity(se) {
 		if (se->on_rq)
@@ -5557,6 +5554,9 @@ static void dequeue_task_fair(struct rq *rq, struct task_struct *p, int flags)
 	 * current task is not more accounted for in the selection of the OPP.
 	 */
 	schedtune_dequeue_task(p, cpu_of(rq));
+
+	if (uclamp_is_ignore_uclamp_max(p))
+		uclamp_reset_ignore_uclamp_max(p);
 
 	for_each_sched_entity(se) {
 		cfs_rq = cfs_rq_of(se);
@@ -11613,6 +11613,8 @@ static inline void task_tick_uclamp(struct rq *rq, struct task_struct *curr)
 	if (is_ignored && !can_ignore) {
 		uclamp_reset_ignore_uclamp_max(curr);
 		uclamp_rq_inc_id(rq, curr, UCLAMP_MAX);
+		/* curr is running, so the rq no longer holds an idle clamp */
+		rq->uclamp_flags &= ~UCLAMP_FLAG_IDLE;
 	} else if (!is_ignored && can_ignore) {
 		uclamp_set_ignore_uclamp_max(curr);
 		uclamp_rq_dec_id(rq, curr, UCLAMP_MAX);
