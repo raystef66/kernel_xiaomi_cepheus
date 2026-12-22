@@ -2680,36 +2680,76 @@ static inline void uclamp_rq_dec_id(struct rq *rq, struct task_struct *p,
 #endif /* CONFIG_UCLAMP_TASK */
 
 #ifdef CONFIG_UCLAMP_TASK_GROUP
+#ifdef CONFIG_SCHED_TUNE_DUMMY
+struct seq_file;
+
+/* uclamp settings of a schedtune group, see kernel/sched/tune_dummy.c */
+struct uclamp_group {
+	unsigned int	value[UCLAMP_CNT];
+	unsigned int	pct[UCLAMP_CNT];
+	unsigned int	latency_sensitive;
+	unsigned int	boosted;
+};
+
+/* The schedtune group of @p, NULL for the root group; needs rcu_read_lock() */
+struct uclamp_group *task_uclamp_group(struct task_struct *p);
+void uclamp_group_init(struct uclamp_group *ucg);
+void uclamp_group_online(struct cgroup_subsys_state *css,
+			 struct uclamp_group *ucg);
+int uclamp_group_write(struct cgroup_subsys_state *css,
+		       struct uclamp_group *ucg, char *buf,
+		       enum uclamp_id clamp_id);
+void uclamp_group_show(struct seq_file *sf, struct uclamp_group *ucg,
+		       enum uclamp_id clamp_id);
+void uclamp_group_attach(struct task_struct *p);
+#endif
+
+/*
+ * latency_sensitive and boosted come from the task's cpu group, or from
+ * its schedtune group while it sits in the root cpu group.
+ */
 static inline bool uclamp_latency_sensitive(struct task_struct *p)
 {
-	struct cgroup_subsys_state *css = task_css(p, cpu_cgrp_id);
-	struct task_group *tg;
+	struct task_group *tg = task_group(p);
+#ifdef CONFIG_SCHED_TUNE_DUMMY
+	struct uclamp_group *ucg;
+	bool ret = false;
 
-	if (!css)
-		return false;
+	if (tg != &root_task_group)
+		return tg->latency_sensitive;
 
-	if (!strlen(css->cgroup->kn->name))
-		return 0;
+	rcu_read_lock();
+	ucg = task_uclamp_group(p);
+	if (ucg)
+		ret = READ_ONCE(ucg->latency_sensitive);
+	rcu_read_unlock();
 
-	tg = container_of(css, struct task_group, css);
-
-	return tg->latency_sensitive;
+	return ret;
+#else
+	return tg != &root_task_group && tg->latency_sensitive;
+#endif
 }
 
 static inline bool uclamp_boosted(struct task_struct *p)
 {
-	struct cgroup_subsys_state *css = task_css(p, cpu_cgrp_id);
-	struct task_group *tg;
+	struct task_group *tg = task_group(p);
+#ifdef CONFIG_SCHED_TUNE_DUMMY
+	struct uclamp_group *ucg;
+	bool ret = false;
 
-	if (!css)
-		return false;
+	if (tg != &root_task_group)
+		return tg->boosted;
 
-	if (!strlen(css->cgroup->kn->name))
-		return 0;
+	rcu_read_lock();
+	ucg = task_uclamp_group(p);
+	if (ucg)
+		ret = READ_ONCE(ucg->boosted);
+	rcu_read_unlock();
 
-	tg = container_of(css, struct task_group, css);
-
-	return tg->boosted;
+	return ret;
+#else
+	return tg != &root_task_group && tg->boosted;
+#endif
 }
 #else
 static inline bool uclamp_latency_sensitive(struct task_struct *p)

@@ -964,25 +964,70 @@ static void uclamp_sync_util_min_rt_default(void)
 	rcu_read_unlock();
 }
 
+#if defined(CONFIG_UCLAMP_TASK_GROUP) && defined(CONFIG_SCHED_TUNE_DUMMY)
+/*
+ * Clamps of the schedtune group of @p, capped by the root group the same
+ * way the effective clamps of a cpu group are. False for the root group.
+ */
+static inline bool uclamp_group_clamps(struct task_struct *p,
+				       unsigned int *min_util,
+				       unsigned int *max_util)
+{
+	unsigned int root_min = root_task_group.uclamp[UCLAMP_MIN].value;
+	unsigned int root_max = root_task_group.uclamp[UCLAMP_MAX].value;
+	struct uclamp_group *ucg;
+	unsigned int lo, hi;
+
+	rcu_read_lock();
+	ucg = task_uclamp_group(p);
+	if (!ucg) {
+		rcu_read_unlock();
+		return false;
+	}
+	lo = READ_ONCE(ucg->value[UCLAMP_MIN]);
+	hi = READ_ONCE(ucg->value[UCLAMP_MAX]);
+	rcu_read_unlock();
+
+	hi = min(hi, root_max);
+	lo = min(lo, root_min);
+	*min_util = min(lo, hi);
+	*max_util = hi;
+
+	return true;
+}
+#endif
+
 static inline struct uclamp_se
 uclamp_tg_restrict(struct task_struct *p, enum uclamp_id clamp_id)
 {
 	/* Copy by value as we could modify it */
 	struct uclamp_se uc_req = p->uclamp_req[clamp_id];
 #ifdef CONFIG_UCLAMP_TASK_GROUP
+	struct task_group *tg = task_group(p);
 	unsigned int tg_min, tg_max, value;
 
 	/*
 	 * Tasks in autogroups or root task group will be
 	 * restricted by system defaults.
 	 */
-	if (task_group_is_autogroup(task_group(p)))
+	if (task_group_is_autogroup(tg))
 		return uc_req;
-	if (task_group(p) == &root_task_group)
+	if (tg == &root_task_group) {
+#ifdef CONFIG_SCHED_TUNE_DUMMY
+		/*
+		 * Android on this device puts its tasks into the schedtune
+		 * groups and leaves them in the root cpu group, so use the
+		 * clamps of the schedtune group instead.
+		 */
+		if (!uclamp_group_clamps(p, &tg_min, &tg_max))
+			return uc_req;
+#else
 		return uc_req;
-
-	tg_min = task_group(p)->uclamp[UCLAMP_MIN].value;
-	tg_max = task_group(p)->uclamp[UCLAMP_MAX].value;
+#endif
+	} else {
+		tg_min = tg->uclamp[UCLAMP_MIN].value;
+		tg_max = tg->uclamp[UCLAMP_MAX].value;
+	}
 	value = uc_req.value;
 	value = clamp(value, tg_min, tg_max);
 	uclamp_se_set(&uc_req, value, false);
@@ -8531,43 +8576,142 @@ static const struct uclamp_assist_param uclamp_assist_params[] = {
 	{ "camera-daemon",	 0, 100, 0, 0 },
 };
 
+/* Defaults for a newly created group, NULL for the root group */
+static const struct uclamp_assist_param *
+uclamp_assist_find(struct cgroup_subsys_state *css)
+{
+	int i;
+
+	/* The root group comes online before it has a kernfs node */
+	if (!css->parent || !css->cgroup->kn)
+		return NULL;
+
+	for (i = 0; i < ARRAY_SIZE(uclamp_assist_params); i++)
+		if (!strcmp(css->cgroup->kn->name, uclamp_assist_params[i].name))
+			return &uclamp_assist_params[i];
+
+	return NULL;
+}
+
+static inline unsigned int uclamp_assist_util(unsigned int pct)
+{
+	return DIV_ROUND_CLOSEST(pct * SCHED_CAPACITY_SCALE, 100);
+}
+
 static void uclamp_assist_set(struct task_group *tg, enum uclamp_id clamp_id,
 			      unsigned int pct)
 {
-	unsigned int util = DIV_ROUND_CLOSEST(pct * SCHED_CAPACITY_SCALE, 100);
-
-	uclamp_se_set(&tg->uclamp_req[clamp_id], util, false);
+	uclamp_se_set(&tg->uclamp_req[clamp_id], uclamp_assist_util(pct), false);
 	tg->uclamp_pct[clamp_id] = pct * POW10(UCLAMP_PERCENT_SHIFT);
 }
 
 /* Called with uclamp_mutex held, before the effective clamps are updated */
 static bool uclamp_assist_apply(struct cgroup_subsys_state *css)
 {
+	const struct uclamp_assist_param *p = uclamp_assist_find(css);
 	struct task_group *tg = css_tg(css);
-	const char *name;
-	int i;
 
-	/* The root group comes online before it has a kernfs node */
-	if (!css->parent || !css->cgroup->kn)
+	if (!p)
 		return false;
 
-	name = css->cgroup->kn->name;
-	for (i = 0; i < ARRAY_SIZE(uclamp_assist_params); i++) {
-		const struct uclamp_assist_param *p = &uclamp_assist_params[i];
-
-		if (strcmp(name, p->name))
-			continue;
-
-		uclamp_assist_set(tg, UCLAMP_MIN, p->min_pct);
-		uclamp_assist_set(tg, UCLAMP_MAX, p->max_pct);
-		tg->latency_sensitive = p->latency_sensitive;
-		tg->boosted = p->boosted;
-		return true;
-	}
-
-	return false;
+	uclamp_assist_set(tg, UCLAMP_MIN, p->min_pct);
+	uclamp_assist_set(tg, UCLAMP_MAX, p->max_pct);
+	tg->latency_sensitive = p->latency_sensitive;
+	tg->boosted = p->boosted;
+	return true;
 }
 #endif /* CONFIG_UCLAMP_ASSIST */
+
+#ifdef CONFIG_SCHED_TUNE_DUMMY
+/*
+ * uclamp for the schedtune groups (/dev/stune). Android on this device
+ * sorts its tasks into these groups and leaves the cpu groups empty, so a
+ * task in the root cpu group takes the clamps of its schedtune group, see
+ * uclamp_tg_restrict(). Schedtune groups are flat: the requested values
+ * are the effective ones, capped by the root group.
+ */
+static void uclamp_group_set(struct uclamp_group *ucg, enum uclamp_id clamp_id,
+			     unsigned int util, unsigned int pct)
+{
+	ucg->pct[clamp_id] = pct;
+	WRITE_ONCE(ucg->value[clamp_id], util);
+}
+
+void uclamp_group_init(struct uclamp_group *ucg)
+{
+	uclamp_group_set(ucg, UCLAMP_MIN, 0, 0);
+	uclamp_group_set(ucg, UCLAMP_MAX, SCHED_CAPACITY_SCALE,
+			 UCLAMP_PERCENT_SCALE);
+	WRITE_ONCE(ucg->latency_sensitive, 0);
+	WRITE_ONCE(ucg->boosted, 0);
+}
+
+/* A new group comes online; it has no tasks yet */
+void uclamp_group_online(struct cgroup_subsys_state *css,
+			 struct uclamp_group *ucg)
+{
+#ifdef CONFIG_UCLAMP_ASSIST
+	const struct uclamp_assist_param *p = uclamp_assist_find(css);
+
+	if (!p)
+		return;
+
+	uclamp_group_set(ucg, UCLAMP_MIN, uclamp_assist_util(p->min_pct),
+			 p->min_pct * POW10(UCLAMP_PERCENT_SHIFT));
+	uclamp_group_set(ucg, UCLAMP_MAX, uclamp_assist_util(p->max_pct),
+			 p->max_pct * POW10(UCLAMP_PERCENT_SHIFT));
+	WRITE_ONCE(ucg->latency_sensitive, p->latency_sensitive);
+	WRITE_ONCE(ucg->boosted, p->boosted);
+
+	/* Same as a write to the uclamp files */
+	static_branch_enable(&sched_uclamp_used);
+#endif
+}
+
+int uclamp_group_write(struct cgroup_subsys_state *css,
+		       struct uclamp_group *ucg, char *buf,
+		       enum uclamp_id clamp_id)
+{
+	struct uclamp_request req;
+
+	req = capacity_from_percent(buf);
+	if (req.ret)
+		return req.ret;
+
+	static_branch_enable(&sched_uclamp_used);
+
+	mutex_lock(&uclamp_mutex);
+	uclamp_group_set(ucg, clamp_id, req.util, req.percent);
+	/* Immediately update the group's RUNNABLE tasks */
+	uclamp_update_active_tasks(css);
+	mutex_unlock(&uclamp_mutex);
+
+	return 0;
+}
+
+void uclamp_group_show(struct seq_file *sf, struct uclamp_group *ucg,
+		       enum uclamp_id clamp_id)
+{
+	unsigned int util = READ_ONCE(ucg->value[clamp_id]);
+	u64 percent;
+	u32 rem;
+
+	if (util == SCHED_CAPACITY_SCALE) {
+		seq_puts(sf, "max\n");
+		return;
+	}
+
+	percent = div_u64_rem(ucg->pct[clamp_id], POW10(UCLAMP_PERCENT_SHIFT),
+			      &rem);
+	seq_printf(sf, "%llu.%0*u\n", percent, UCLAMP_PERCENT_SHIFT, rem);
+}
+
+/* @p moved to another schedtune group */
+void uclamp_group_attach(struct task_struct *p)
+{
+	uclamp_update_active(p);
+}
+#endif /* CONFIG_SCHED_TUNE_DUMMY */
 #endif /* CONFIG_UCLAMP_TASK_GROUP */
 
 #ifdef CONFIG_FAIR_GROUP_SCHED
