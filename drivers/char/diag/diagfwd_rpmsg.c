@@ -668,22 +668,19 @@ static void diag_rpmsg_notify_rx_work_fn(struct work_struct *work)
 		list_del(&rx_item->list);
 		spin_unlock_irqrestore(&read_work_struct->rx_lock, flags);
 
-		if (!rx_item)
-			return;
-
 		rpmsg_info = rx_item->rpmsg_info;
 		if (!rpmsg_info)
-			return;
+			goto free_item;
 
 		fwd_info = rpmsg_info->fwd_ctxt;
 		if (!fwd_info)
-			return;
+			goto free_item;
 
 		if (!rpmsg_info->buf1 && !rpmsg_info->buf2) {
 			DIAG_LOG(DIAG_DEBUG_PERIPHERALS,
 					"dropping data for %s len %d\n",
 					rpmsg_info->name, rx_item->rx_buf_size);
-			return;
+			goto free_item;
 		}
 
 		DIAG_LOG(DIAG_DEBUG_PERIPHERALS,
@@ -707,7 +704,7 @@ static void diag_rpmsg_notify_rx_work_fn(struct work_struct *work)
 			buf = NULL;
 		}
 		if (!buf)
-			return;
+			goto free_item;
 
 		memcpy(buf, rx_item->rpmsg_rx_buf, rx_item->rx_buf_size);
 		mutex_lock(&driver->diagfwd_channel_mutex[PERI_RPMSG]);
@@ -722,6 +719,8 @@ static void diag_rpmsg_notify_rx_work_fn(struct work_struct *work)
 
 		mutex_unlock(&driver->diagfwd_channel_mutex[PERI_RPMSG]);
 
+free_item:
+		/* Not on the list anymore, also free it if the data is dropped */
 		kfree(rx_item->rpmsg_rx_buf);
 		kfree(rx_item);
 	} else {
