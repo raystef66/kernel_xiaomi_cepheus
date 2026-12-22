@@ -513,7 +513,9 @@ static struct file *dma_buf_getfile(struct dma_buf *dmabuf, int flags)
 	return file;
 
 err_alloc_file:
+	/* the dentry owns the inode since d_instantiate() */
 	path_put(&path);
+	return file;
 err_d_alloc:
 	iput(inode);
 	return file;
