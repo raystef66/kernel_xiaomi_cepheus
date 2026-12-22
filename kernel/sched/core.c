@@ -6014,40 +6014,57 @@ int sysctl_sched_lib_name_handler(struct ctl_table *table, int write,
 				  void __user *buffer, size_t *lenp,
 				  loff_t *ppos)
 {
+	static DEFINE_MUTEX(mutex);
 	int ret;
 	char *curr, *next;
 	char dup_sched_lib_name[LIB_PATH_LENGTH];
 	struct libname_node *pos, *tmp;
+	LIST_HEAD(new_list);
+	LIST_HEAD(old_list);
 
+	mutex_lock(&mutex);
 	ret = proc_dostring(table, write, buffer, lenp, ppos);
-	if (write && !ret) {
+	if (!write || ret)
+		goto unlock;
+
+	/*
+	 * Split sched_lib_name by ',' and store it in a new list. This has to
+	 * be done before taking the spinlock because the allocations can sleep.
+	 */
+	strlcpy(dup_sched_lib_name, sched_lib_name, LIB_PATH_LENGTH);
+	next = dup_sched_lib_name;
+	while (*dup_sched_lib_name && (curr = strsep(&next, ",")) != NULL) {
+		pos = kmalloc(sizeof(*pos), GFP_KERNEL);
+		if (!pos) {
+			ret = -ENOMEM;
+			break;
+		}
+		pos->name = kstrdup(curr, GFP_KERNEL);
+		if (!pos->name) {
+			kfree(pos);
+			ret = -ENOMEM;
+			break;
+		}
+		list_add_tail(&pos->list, &new_list);
+	}
+
+	if (!ret) {
 		spin_lock(&__sched_lib_name_lock);
-		/* Free the old list. */
-		if (!list_empty(&__sched_lib_name_list)) {
-			list_for_each_entry_safe (
-				pos, tmp, &__sched_lib_name_list, list) {
-				list_del(&pos->list);
-				kfree(pos->name);
-				kfree(pos);
-			}
-		}
-
-		if (strnlen(sched_lib_name, LIB_PATH_LENGTH) == 0) {
-			spin_unlock(&__sched_lib_name_lock);
-			return 0;
-		}
-
-		/* Split sched_lib_name by ',' and store in a linked list. */
-		strlcpy(dup_sched_lib_name, sched_lib_name, LIB_PATH_LENGTH);
-		next = dup_sched_lib_name;
-		while ((curr = strsep(&next, ",")) != NULL) {
-			pos = kmalloc(sizeof(struct libname_node), GFP_KERNEL);
-			pos->name = kstrdup(curr, GFP_KERNEL);
-			list_add_tail(&pos->list, &__sched_lib_name_list);
-		}
+		list_splice_init(&__sched_lib_name_list, &old_list);
+		list_splice_init(&new_list, &__sched_lib_name_list);
 		spin_unlock(&__sched_lib_name_lock);
 	}
 
+	/* Free the old list, or the incomplete new one after a failure */
+	list_splice(&new_list, &old_list);
+	list_for_each_entry_safe(pos, tmp, &old_list, list) {
+		list_del(&pos->list);
+		kfree(pos->name);
+		kfree(pos);
+	}
+
+unlock:
+	mutex_unlock(&mutex);
 	return ret;
 }
 
