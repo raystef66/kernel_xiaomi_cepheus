@@ -752,6 +752,14 @@ config UCLAMP_BUCKETS_COUNT
 
 endmenu
 
+config UCLAMP_ASSIST
+	bool "UClamp configuration helper"
+	depends on ANDROID && UCLAMP_TASK && UCLAMP_TASK_GROUP
+	help
+	  This option sets default uclamp values for the Android cpu cgroups
+	  (top-app, foreground, background, ...) when they are created.
+	  They can still be changed through the cpu.uclamp.* files.
+
 #
 # For architectures that want to enable the support for NUMA-affine scheduler
 # balancing logic:
