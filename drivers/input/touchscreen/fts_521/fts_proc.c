@@ -195,9 +195,12 @@ static void *fts_seq_start(struct seq_file *s, loff_t *pos)
 
 	if (driver_test_buff == NULL && *pos == 0) {
 		logError(1, "%s %s: No data to print!\n", tag, __func__);
-		driver_test_buff = (u8 *) kmalloc(13 * sizeof(u8), GFP_KERNEL);
+		/* 13 characters and the terminating zero */
+		driver_test_buff = (u8 *) kmalloc(14 * sizeof(u8), GFP_KERNEL);
+		if (driver_test_buff == NULL)
+			return NULL;
 
-		snprintf(driver_test_buff, PAGE_SIZE, "{ %08X }\n", ERROR_OP_NOT_ALLOW);
+		snprintf(driver_test_buff, 14, "{ %08X }\n", ERROR_OP_NOT_ALLOW);
 
 		limit = strlen(driver_test_buff);
 	} else {
