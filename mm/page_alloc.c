@@ -322,9 +322,6 @@ int min_free_kbytes = 1024;
 int user_min_free_kbytes = -1;
 int watermark_scale_factor = 10;
 
-/* Start of the early kswapd wakeup in fractions of 10,000 of the memory */
-int kswapd_headroom_factor = 100;
-
 /*
  * Extra memory for the system to try freeing. Used to temporarily
  * free memory, to make space for new workloads. Anyone can allocate
@@ -2196,6 +2193,14 @@ static void reserve_highatomic_pageblock(struct page *page, struct zone *zone,
 	unsigned long max_managed, flags;
 
 	/*
+	 * kswapd's headroom serves the same purpose. lmkd on the other hand
+	 * takes the reserve for free memory. With a large one it would not see
+	 * that everybody else has run out of memory.
+	 */
+	if (READ_ONCE(kswapd_headroom.full))
+		return;
+
+	/*
 	 * Limit the number reserved to 1 pageblock or roughly 1% of a zone.
 	 * Check is race-prone but harmless.
 	 */
@@ -2929,6 +2934,19 @@ static struct page *__rmqueue_pcplist(struct zone *zone, int migratetype,
 	return page;
 }
 
+/*
+ * Wake up kswapd while there is still headroom above the low watermarks. The
+ * slow path would only do it once the headroom is gone. zone->lock is not held.
+ */
+static inline void check_kswapd_headroom(struct zone *zone, gfp_t gfp_flags)
+{
+	if (kswapd_headroom_free() < READ_ONCE(kswapd_headroom.wake) &&
+	    (gfp_flags & __GFP_KSWAPD_RECLAIM) &&
+	    waitqueue_active(&zone->zone_pgdat->kswapd_wait) &&
+	    kswapd_headroom_enabled())
+		wakeup_kswapd(zone, 0, zone->zone_pgdat->nr_zones - 1);
+}
+
 /* Lock and remove page from the per-cpu list */
 static struct page *rmqueue_pcplist(struct zone *preferred_zone,
 			struct zone *zone, unsigned int order,
@@ -2938,16 +2956,24 @@ static struct page *rmqueue_pcplist(struct zone *preferred_zone,
 	bool cold = ((gfp_flags & __GFP_COLD) != 0);
 	struct page *page;
 	unsigned long flags;
+	bool refilled;
+	int count;
 
 	local_irq_save(flags);
 	pcp = &this_cpu_ptr(zone->pageset)->pcp;
+	count = pcp->count;
 	page = __rmqueue_pcplist(zone,  migratetype, cold, pcp,
 				 gfp_flags);
+	refilled = pcp->count >= count;
 	if (page) {
 		__count_zid_vm_events(PGALLOC, page_zonenum(page), 1 << order);
 		zone_statistics(preferred_zone, zone);
 	}
 	local_irq_restore(flags);
+
+	/* free pages only drop when a list is refilled, so look only then */
+	if (refilled)
+		check_kswapd_headroom(zone, gfp_flags);
 	return page;
 }
 
@@ -3002,6 +3028,7 @@ struct page *rmqueue(struct zone *preferred_zone,
 	__count_zid_vm_events(PGALLOC, page_zonenum(page), 1 << order);
 	zone_statistics(preferred_zone, zone);
 	local_irq_restore(flags);
+	check_kswapd_headroom(zone, gfp_flags);
 
 out:
 	VM_BUG_ON_PAGE(page && bad_range(zone, page), page);
@@ -3253,21 +3280,6 @@ static bool zone_allows_reclaim(struct zone *local_zone, struct zone *zone)
 #endif	/* CONFIG_NUMA */
 
 /*
- * Wake kswapd before the low watermark is reached. This is only allowed for
- * allocations which may wake kswapd: others can hold locks that the wakeup
- * needs.
- */
-static inline void wakeup_kswapd_early(gfp_t gfp_mask, struct zone *zone)
-{
-	pg_data_t *pgdat = zone->zone_pgdat;
-
-	if ((gfp_mask & __GFP_KSWAPD_RECLAIM) &&
-	    READ_ONCE(pgdat->kswapd_headroom) &&
-	    waitqueue_active(&pgdat->kswapd_wait))
-		__wakeup_kswapd_early(pgdat);
-}
-
-/*
  * get_page_from_freelist goes through the zonelist trying to allocate
  * a page.
  */
@@ -3365,8 +3377,6 @@ try_this_zone:
 			 */
 			if (unlikely(order && (alloc_flags & ALLOC_HARDER)))
 				reserve_highatomic_pageblock(page, zone, order);
-
-			wakeup_kswapd_early(gfp_mask, zone);
 
 			return page;
 		}
@@ -7245,11 +7255,11 @@ static void calculate_totalreserve_pages(void)
 {
 	struct pglist_data *pgdat;
 	unsigned long reserve_pages = 0;
+	unsigned long min_pages = 0;
+	unsigned long low_pages = 0;
 	enum zone_type i, j;
 
 	for_each_online_pgdat(pgdat) {
-
-		unsigned long managed_pages = 0;
 
 		pgdat->totalreserve_pages = 0;
 
@@ -7257,12 +7267,16 @@ static void calculate_totalreserve_pages(void)
 			struct zone *zone = pgdat->node_zones + i;
 			long max = 0;
 
-			managed_pages += zone->managed_pages;
-
 			/* Find valid and maximum lowmem_reserve in the zone */
 			for (j = i; j < MAX_NR_ZONES; j++) {
 				if (zone->lowmem_reserve[j] > max)
 					max = zone->lowmem_reserve[j];
+			}
+
+			/* the limits as lmkd calculates them */
+			if (populated_zone(zone)) {
+				min_pages += max + min_wmark_pages(zone);
+				low_pages += max + low_wmark_pages(zone);
 			}
 
 			/* we treat the high watermark as reserved pages. */
@@ -7275,12 +7289,9 @@ static void calculate_totalreserve_pages(void)
 
 			reserve_pages += max;
 		}
-
-		WRITE_ONCE(pgdat->kswapd_headroom,
-			   mult_frac(managed_pages, kswapd_headroom_factor,
-				     10000));
 	}
 	totalreserve_pages = reserve_pages;
+	kswapd_headroom_setup(min_pages, low_pages);
 }
 
 /*
@@ -7447,6 +7458,9 @@ int __meminit init_per_zone_wmark_min(void)
 		pr_warn("min_free_kbytes is not updated to %d because user defined value %d is preferred\n",
 				new_min_free_kbytes, user_min_free_kbytes);
 	}
+	/* 2.5% of the memory, unless it was set already */
+	if (kswapd_headroom_kbytes < 0)
+		kswapd_headroom_kbytes = lowmem_kbytes / 40;
 	setup_per_zone_wmarks();
 	refresh_zone_stat_thresholds();
 	setup_per_zone_lowmem_reserve();
@@ -7484,21 +7498,6 @@ int min_free_kbytes_sysctl_handler(struct ctl_table *table, int write,
 }
 
 int watermark_scale_factor_sysctl_handler(struct ctl_table *table, int write,
-	void __user *buffer, size_t *length, loff_t *ppos)
-{
-	int rc;
-
-	rc = proc_dointvec_minmax(table, write, buffer, length, ppos);
-	if (rc)
-		return rc;
-
-	if (write)
-		setup_per_zone_wmarks();
-
-	return 0;
-}
-
-int kswapd_headroom_factor_sysctl_handler(struct ctl_table *table, int write,
 	void __user *buffer, size_t *length, loff_t *ppos)
 {
 	int rc;

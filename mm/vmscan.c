@@ -3292,14 +3292,89 @@ static void age_active_anon(struct pglist_data *pgdat,
 }
 
 /*
- * Returns true if there is an eligible zone balanced for the request order
- * and classzone_idx
+ * kswapd's headroom above the low watermarks
+ *
+ * The page allocator wakes up kswapd when free memory reaches the low
+ * watermarks. lmkd reads the same watermarks from /proc/zoneinfo: once PSI
+ * reports memory stalls, and kswapd's own work counts as one, it kills an app
+ * whenever it finds less free memory than that. So reclaim used to start at
+ * the very point where lmkd assumes that it has failed, and lmkd killed cached
+ * apps although kswapd did fine and most of the swap space was still free.
+ * Higher watermarks do not help, they move both limits.
+ *
+ * Keep some memory free on top of the low watermarks that lmkd does not know
+ * about: wake up kswapd when half of it is used, and let kswapd fill it up
+ * again. Memory below the low watermarks then really means that kswapd cannot
+ * keep up. lmkd compares the sum of all zones, so use the sum as well.
+ *
+ * Once both the swap space and the page cache are nearly used up, do the
+ * opposite: keep the free memory between the min and low watermarks. lmkd then
+ * sees the shortage and kills an app in time. Otherwise kswapd would hide it by
+ * evicting the page cache down to the last page, up to the point where the OOM
+ * killer has to step in.
  */
-static bool pgdat_balanced(pg_data_t *pgdat, int order, int classzone_idx)
+struct kswapd_headroom kswapd_headroom __read_mostly;
+int kswapd_headroom_kbytes __read_mostly = -1;
+
+/* Sums of the min and low watermarks plus lowmem reserves of all zones */
+void kswapd_headroom_setup(unsigned long min_pages, unsigned long low_pages)
+{
+	unsigned long headroom = 0;
+
+	if (kswapd_headroom_kbytes > 0)
+		headroom = min_t(unsigned long, totalram_pages / 8,
+				 kswapd_headroom_kbytes >> (PAGE_SHIFT - 10));
+
+	if (!headroom)
+		min_pages = low_pages = 0;
+
+	WRITE_ONCE(kswapd_headroom.scarce, (min_pages + low_pages) / 2);
+	WRITE_ONCE(kswapd_headroom.low, low_pages);
+	WRITE_ONCE(kswapd_headroom.behind, low_pages + headroom / 4);
+	WRITE_ONCE(kswapd_headroom.wake, low_pages + headroom / 2);
+	WRITE_ONCE(kswapd_headroom.full, low_pages + headroom);
+	WRITE_ONCE(kswapd_headroom.file, headroom ? totalram_pages / 16 : 0);
+}
+
+/* Without a headroom, kswapd always works against the watermarks */
+static bool kswapd_below(unsigned long mark)
+{
+	return kswapd_headroom_free() < mark || !kswapd_headroom_enabled();
+}
+
+/* Only killing helps now, don't let lmkd wait until enough stalls add up */
+static void kswapd_alert_lmkd(pg_data_t *pgdat)
+{
+	if (!READ_ONCE(kswapd_headroom.full) || !kswapd_memory_scarce() ||
+	    time_before(jiffies, pgdat->kswapd_next_alert))
+		return;
+
+	pgdat->kswapd_next_alert = jiffies + HZ / 10;
+	psi_memory_alert();
+}
+
+/*
+ * Returns true if there is an eligible zone balanced for the request order
+ * and classzone_idx, and at least @target pages are free. The headroom covers
+ * the whole node, so @target only counts for requests that can use all of its
+ * zones.
+ */
+static bool __pgdat_balanced(pg_data_t *pgdat, int order, int classzone_idx,
+			     unsigned long target)
 {
 	int i;
 	unsigned long mark = -1;
+	bool scarce = false;
 	struct zone *zone;
+
+	if (!target || classzone_idx < pgdat->nr_zones - 1) {
+		target = 0;
+	} else if (kswapd_memory_scarce()) {
+		scarce = true;
+		target = READ_ONCE(kswapd_headroom.scarce);
+	} else if (time_before(jiffies, READ_ONCE(pgdat->kswapd_headroom_retry))) {
+		target = 0;
+	}
 
 	for (i = 0; i <= classzone_idx; i++) {
 		zone = pgdat->node_zones + i;
@@ -3307,9 +3382,9 @@ static bool pgdat_balanced(pg_data_t *pgdat, int order, int classzone_idx)
 		if (!managed_zone(zone))
 			continue;
 
-		mark = high_wmark_pages(zone);
+		mark = scarce ? min_wmark_pages(zone) : high_wmark_pages(zone);
 		if (zone_watermark_ok_safe(zone, order, mark, classzone_idx))
-			return true;
+			return kswapd_headroom_free() >= target;
 	}
 
 	/*
@@ -3323,31 +3398,10 @@ static bool pgdat_balanced(pg_data_t *pgdat, int order, int classzone_idx)
 	return false;
 }
 
-/*
- * Returns true if the node has more than @headroom free pages above the high
- * watermarks and the lowmem reserves of all its zones. Free CMA pages and the
- * highatomic reserve don't count, most allocations can't use them.
- */
-static bool pgdat_has_headroom(pg_data_t *pgdat, unsigned long headroom)
+static bool pgdat_balanced(pg_data_t *pgdat, int order, int classzone_idx)
 {
-	long free_pages = 0;
-	int i;
-
-	for (i = 0; i < MAX_NR_ZONES; i++) {
-		struct zone *zone = pgdat->node_zones + i;
-		long free;
-
-		if (!managed_zone(zone))
-			continue;
-
-		free = zone_page_state(zone, NR_FREE_PAGES);
-		free -= zone_page_state(zone, NR_FREE_CMA_PAGES);
-		free -= zone->nr_reserved_highatomic;
-		if (free > 0)
-			free_pages += free;
-	}
-
-	return free_pages > pgdat->totalreserve_pages + headroom;
+	return __pgdat_balanced(pgdat, order, classzone_idx,
+				READ_ONCE(kswapd_headroom.full));
 }
 
 /* Clear pgdat state for congested, dirty or under writeback. */
@@ -3364,7 +3418,8 @@ static void clear_pgdat_congested(pg_data_t *pgdat)
  *
  * Returns true if kswapd is ready to sleep
  */
-static bool prepare_kswapd_sleep(pg_data_t *pgdat, int order, int classzone_idx)
+static bool prepare_kswapd_sleep(pg_data_t *pgdat, int order, int classzone_idx,
+				 unsigned long target)
 {
 	/*
 	 * The throttled processes are normally woken up in balance_pgdat() as
@@ -3386,12 +3441,38 @@ static bool prepare_kswapd_sleep(pg_data_t *pgdat, int order, int classzone_idx)
 	if (pgdat->kswapd_failures >= MAX_RECLAIM_RETRIES)
 		return true;
 
-	if (pgdat_balanced(pgdat, order, classzone_idx)) {
+	if (__pgdat_balanced(pgdat, order, classzone_idx, target)) {
 		clear_pgdat_congested(pgdat);
 		return true;
 	}
 
 	return false;
+}
+
+/*
+ * kshrinkd shrinks the slab caches, but only while an allocation is in the slow
+ * path. Now that kswapd frees most memory ahead of that, let it ask for a pass
+ * over the slab caches each time it has scanned the same share of the LRU
+ * lists, which keeps both in balance.
+ */
+#define KSHRINKD_PRIORITY	(DEF_PRIORITY - 3)
+
+static void kswapd_kick_kshrinkd(pg_data_t *pgdat, unsigned long nr_scanned)
+{
+	unsigned long nr_lru = node_page_state(pgdat, NR_ACTIVE_FILE) +
+			       node_page_state(pgdat, NR_INACTIVE_FILE);
+
+	if (get_nr_swap_pages() > 0)
+		nr_lru += node_page_state(pgdat, NR_ACTIVE_ANON) +
+			  node_page_state(pgdat, NR_INACTIVE_ANON);
+
+	pgdat->kshrinkd_scanned += nr_scanned;
+	if (pgdat->kshrinkd_scanned <= nr_lru >> KSHRINKD_PRIORITY)
+		return;
+
+	pgdat->kshrinkd_scanned = 0;
+	WRITE_ONCE(pgdat->kshrinkd_kicked, 1);
+	wake_up_interruptible(&pgdat->kshrinkd_wait);
 }
 
 /*
@@ -3423,6 +3504,7 @@ static bool kswapd_shrink_node(pg_data_t *pgdat,
 	 * now pressure is applied based on node LRU order.
 	 */
 	shrink_node(pgdat, sc);
+	kswapd_kick_kshrinkd(pgdat, sc->nr_scanned);
 
 	/*
 	 * Fragmentation may mean that the system cannot be rebalanced for
@@ -3449,9 +3531,6 @@ static bool kswapd_shrink_node(pg_data_t *pgdat,
  * found to have free_pages <= high_wmark_pages(zone), any page is that zone
  * or lower is eligible for reclaim until at least one usable zone is
  * balanced.
- *
- * With a headroom it then goes on until the headroom is filled. Nobody waits
- * for these pages, so this part is not a memory stall.
  */
 static int balance_pgdat(pg_data_t *pgdat, int order, int classzone_idx)
 {
@@ -3459,8 +3538,7 @@ static int balance_pgdat(pg_data_t *pgdat, int order, int classzone_idx)
 	unsigned long nr_soft_reclaimed;
 	unsigned long nr_soft_scanned;
 	unsigned long pflags;
-	unsigned long headroom = READ_ONCE(pgdat->kswapd_headroom);
-	bool stalled = false, background = false;
+	bool stall, stalled = false;
 	struct zone *zone;
 	struct scan_control sc = {
 		.gfp_mask = GFP_KERNEL,
@@ -3471,13 +3549,10 @@ static int balance_pgdat(pg_data_t *pgdat, int order, int classzone_idx)
 		.may_swap = 1,
 	};
 	count_vm_event(PAGEOUTRUN);
-	if (headroom)
-		WRITE_ONCE(pgdat->kswapd_headroom_retry, 0);
 
 	do {
 		unsigned long nr_reclaimed = sc.nr_reclaimed;
 		bool raise_priority = true;
-		bool balanced;
 
 		sc.reclaim_idx = classzone_idx;
 
@@ -3507,22 +3582,24 @@ static int balance_pgdat(pg_data_t *pgdat, int order, int classzone_idx)
 		 * sc.reclaim_idx is not used as buffer_heads_over_limit may
 		 * have adjusted it.
 		 */
-		balanced = pgdat_balanced(pgdat, sc.order, classzone_idx);
-		if (balanced) {
-			if (!headroom ||
-			    pgdat_has_headroom(pgdat, 2 * headroom))
-				goto out;
+		if (pgdat_balanced(pgdat, sc.order, classzone_idx))
+			goto out;
 
-			if (stalled) {
+		/*
+		 * Filling up the headroom is work ahead of time, nobody has to
+		 * wait for it. Report a memory stall to PSI, which wakes up
+		 * lmkd, only once the headroom is used up.
+		 */
+		stall = kswapd_below(READ_ONCE(kswapd_headroom.low));
+		if (stall != stalled) {
+			if (stall)
+				psi_memstall_enter(&pflags);
+			else
 				psi_memstall_leave(&pflags);
-				stalled = false;
-			}
-			background = true;
-			sc.priority = max(sc.priority, DEF_PRIORITY / 2);
-		} else if (!stalled) {
-			psi_memstall_enter(&pflags);
-			stalled = true;
+			stalled = stall;
 		}
+		if (stall)
+			kswapd_alert_lmkd(pgdat);
 
 		/*
 		 * Do some background aging of the anon list, to give
@@ -3567,28 +3644,35 @@ static int balance_pgdat(pg_data_t *pgdat, int order, int classzone_idx)
 		if (try_to_freeze() || kthread_should_stop())
 			break;
 
-		/* Without a headroom, only work while somebody waits for it */
-		if (!headroom && !atomic_long_read(&kswapd_waiters))
+		/*
+		 * Simple LMK looks at the reclaim itself, so kswapd may stop
+		 * once no allocation waits for it. With lmkd it has to go on
+		 * until the watermarks are met.
+		 */
+		if (IS_ENABLED(CONFIG_ANDROID_SIMPLE_LMK) &&
+		    !atomic_long_read(&kswapd_waiters))
 			break;
 
 		/*
 		 * Raise priority if scanning rate is too low or there was no
-		 * progress in reclaiming pages
+		 * progress in reclaiming pages. As long as kswapd is ahead of
+		 * the allocations, small steps will do.
 		 */
 		nr_reclaimed = sc.nr_reclaimed - nr_reclaimed;
-		if (balanced && sc.priority <= DEF_PRIORITY / 2) {
-			/*
-			 * Don't scan even harder just to fill the headroom,
-			 * and leave it for a while if nothing is reclaimed.
-			 */
-			if (!nr_reclaimed) {
-				WRITE_ONCE(pgdat->kswapd_headroom_retry,
-					   (jiffies + HZ / 10) | 1);
-				goto out;
-			}
-			continue;
+
+		/*
+		 * Do not scan everything just to fill up the headroom. Leave it
+		 * alone for a moment if there is nothing to reclaim easily.
+		 */
+		if (!nr_reclaimed && !stalled && sc.priority < DEF_PRIORITY / 2) {
+			WRITE_ONCE(pgdat->kswapd_headroom_retry,
+				   jiffies + HZ / 10);
+			goto out;
 		}
-		if (raise_priority || !nr_reclaimed)
+
+		if (!nr_reclaimed ||
+		    (raise_priority &&
+		     kswapd_below(READ_ONCE(kswapd_headroom.behind))))
 			sc.priority--;
 	} while (sc.priority >= 1);
 
@@ -3599,11 +3683,6 @@ out:
 	snapshot_refaults(NULL, pgdat);
 	if (stalled)
 		psi_memstall_leave(&pflags);
-	/* The slabs have to shrink too, but only waiters wake kshrinkd */
-	if (background && sc.nr_reclaimed) {
-		WRITE_ONCE(pgdat->kshrinkd_background, true);
-		wake_up_interruptible(&pgdat->kshrinkd_wait);
-	}
 	/*
 	 * Return the order kswapd stopped reclaiming at as
 	 * prepare_kswapd_sleep() takes it into account. If another caller
@@ -3646,7 +3725,8 @@ static void kswapd_try_to_sleep(pg_data_t *pgdat, int alloc_order, int reclaim_o
 	 * eligible zone balanced that it's also unlikely that compaction will
 	 * succeed.
 	 */
-	if (prepare_kswapd_sleep(pgdat, reclaim_order, classzone_idx)) {
+	if (prepare_kswapd_sleep(pgdat, reclaim_order, classzone_idx,
+				 READ_ONCE(kswapd_headroom.full))) {
 		/*
 		 * Compaction records what page blocks it recently failed to
 		 * isolate pages from and skips them in the future scanning.
@@ -3682,10 +3762,12 @@ static void kswapd_try_to_sleep(pg_data_t *pgdat, int alloc_order, int reclaim_o
 
 	/*
 	 * After a short sleep, check if it was a premature sleep. If not, then
-	 * go fully to sleep until explicitly woken up.
+	 * go fully to sleep until explicitly woken up. A headroom that is only
+	 * partly used can wait, it is filled up again from half of it.
 	 */
 	if (!remaining &&
-	    prepare_kswapd_sleep(pgdat, reclaim_order, classzone_idx)) {
+	    prepare_kswapd_sleep(pgdat, reclaim_order, classzone_idx,
+				 READ_ONCE(kswapd_headroom.wake))) {
 		trace_mm_vmscan_kswapd_sleep(pgdat->node_id);
 
 		/*
@@ -3757,6 +3839,8 @@ static int kswapd(void *p)
 
 	WRITE_ONCE(pgdat->kswapd_order, 0);
 	WRITE_ONCE(pgdat->kswapd_classzone_idx, MAX_NR_ZONES);
+	pgdat->kswapd_headroom_retry = jiffies;
+	pgdat->kswapd_next_alert = jiffies;
 	for ( ; ; ) {
 		bool ret;
 
@@ -3821,16 +3905,13 @@ static int kshrinkd(void *pgdat)
 		wait_event_freezable(p->kshrinkd_wait,
 				     (stop = kthread_should_stop()) ||
 				     atomic_long_read(&kshrinkd_waiters) ||
-				     READ_ONCE(p->kshrinkd_background));
+				     READ_ONCE(p->kshrinkd_kicked));
 		if (unlikely(stop))
 			break;
 
-		/* A single gentle pass after kswapd filled the headroom */
-		if (READ_ONCE(p->kshrinkd_background)) {
-			WRITE_ONCE(p->kshrinkd_background, false);
-			if (!atomic_long_read(&kshrinkd_waiters))
-				pri = DEF_PRIORITY - 4;
-		}
+		/* One pass that matches what kswapd has scanned meanwhile */
+		if (xchg(&p->kshrinkd_kicked, 0))
+			pri = KSHRINKD_PRIORITY;
 
 		/* Shrink slabs on both kswapd and direct reclaimers' behalf */
 		while (1) {
@@ -3850,29 +3931,6 @@ static int kshrinkd(void *pgdat)
 	current->flags &= ~PF_KSWAPD;
 
 	return 0;
-}
-
-/*
- * The node still has free memory, but it is about to run low. Wake kswapd now,
- * so that it is ahead of the allocations instead of behind them.
- */
-void __wakeup_kswapd_early(pg_data_t *pgdat)
-{
-	unsigned long retry;
-
-	if (pgdat_has_headroom(pgdat, READ_ONCE(pgdat->kswapd_headroom)))
-		return;
-
-	/* Hopeless node, leave it to direct reclaim */
-	if (pgdat->kswapd_failures >= MAX_RECLAIM_RETRIES)
-		return;
-
-	/* The last attempt was not worth it */
-	retry = READ_ONCE(pgdat->kswapd_headroom_retry);
-	if (retry && time_before(jiffies, retry))
-		return;
-
-	wake_up_interruptible(&pgdat->kswapd_wait);
 }
 
 /*
@@ -3910,7 +3968,8 @@ void wakeup_kswapd(struct zone *zone, int order, enum zone_type classzone_idx)
 
 	trace_mm_vmscan_wakeup_kswapd(pgdat->node_id, classzone_idx, order);
 	wake_up_interruptible(&pgdat->kswapd_wait);
-	wake_up_interruptible(&pgdat->kshrinkd_wait);
+	if (atomic_long_read(&kshrinkd_waiters))
+		wake_up_interruptible(&pgdat->kshrinkd_wait);
 }
 
 #ifdef CONFIG_HIBERNATION

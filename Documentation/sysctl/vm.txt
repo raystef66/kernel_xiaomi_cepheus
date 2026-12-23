@@ -33,7 +33,7 @@ Currently, these files are in /proc/sys/vm:
 - extra_free_kbytes
 - hugepages_treat_as_movable
 - hugetlb_shm_group
-- kswapd_headroom_factor
+- kswapd_headroom_kbytes
 - laptop_mode
 - legacy_va_layout
 - lowmem_reserve_ratio
@@ -309,19 +309,23 @@ shared memory segment using hugetlb page.
 
 ==============================================================
 
-kswapd_headroom_factor:
+kswapd_headroom_kbytes:
 
-This factor controls how early kswapd is woken. It is in fractions of 10,000
-of the memory. kswapd starts when fewer pages than this are free above the
-high watermarks, and it goes to sleep when twice as many are free.
+The amount of memory kswapd keeps free on top of the low watermarks of all
+zones. It starts when half of it is used, and goes to sleep once it is filled up.
 
-Without it, kswapd starts when the low watermark is breached. lmkd compares
-the free memory with the same watermark: it then kills cached apps each time
-kswapd works, no matter how much memory could still be reclaimed. In contrast
-to watermark_scale_factor, the watermarks in /proc/zoneinfo stay the same.
+Without it, kswapd starts when the low watermarks are reached. Android's lmkd
+reads the same watermarks from /proc/zoneinfo and takes less free memory for a
+sign that kswapd cannot keep up. So it kills cached apps although plenty of
+memory could still be reclaimed. In contrast to watermark_scale_factor and
+extra_free_kbytes, the headroom does not change the watermarks lmkd compares
+with.
 
-The default is 100, i.e. kswapd starts at 1% and stops at 2% of the memory
-above the high watermarks. The maximum value is 1000, 0 turns it off.
+Once less than 10% of the swap space and less than 1/16 of the memory as page
+cache are left, kswapd stops at half way between the min and low watermarks
+instead, and wakes up lmkd right away.
+
+The default is 2.5% of the memory, the maximum 1/8 of it. 0 turns it off.
 
 ==============================================================
 

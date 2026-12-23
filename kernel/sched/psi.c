@@ -581,6 +581,33 @@ static u64 update_triggers(struct psi_group *group, u64 now)
 	return now + group->poll_min_period;
 }
 
+/**
+ * psi_memory_alert - tell the pollers of partial memory stalls right away
+ *
+ * A trigger fires once enough stall time has added up. Reclaim calls this when
+ * it knows already that it is running out of memory to reclaim, so that lmkd
+ * can react before the stalls get long.
+ */
+void psi_memory_alert(void)
+{
+	struct psi_group *group = &psi_system;
+	struct psi_trigger *t;
+
+	if (static_branch_likely(&psi_disabled))
+		return;
+
+	/* Busy: the triggers are being checked or changed right now */
+	if (!mutex_trylock(&group->trigger_lock))
+		return;
+
+	list_for_each_entry(t, &group->triggers, node) {
+		if (t->state == PSI_MEM_SOME && cmpxchg(&t->event, 0, 1) == 0)
+			wake_up_interruptible(&t->event_wait);
+	}
+
+	mutex_unlock(&group->trigger_lock);
+}
+
 /* Schedule polling if it's not already scheduled or forced. */
 static void psi_schedule_poll_work(struct psi_group *group, unsigned long delay,
 				   bool force)

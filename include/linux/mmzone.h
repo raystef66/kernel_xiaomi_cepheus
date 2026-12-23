@@ -674,15 +674,10 @@ typedef struct pglist_data {
 
 	wait_queue_head_t kshrinkd_wait;
 	struct task_struct *kshrinkd;
-
-	/*
-	 * Free pages above the high watermarks at which kswapd is woken before
-	 * anyone has to enter the allocator slow path. It then reclaims until
-	 * twice as many are free. 0 = off.
-	 */
-	unsigned long kswapd_headroom;
-	unsigned long kswapd_headroom_retry;	/* no early wakeup until then */
-	bool kshrinkd_background;		/* one pass without waiters */
+	unsigned long kswapd_headroom_retry;	/* no early reclaim until then */
+	unsigned long kswapd_next_alert;	/* limits the calls to lmkd */
+	int kshrinkd_kicked;		/* kswapd asks for a slab pass */
+	unsigned long kshrinkd_scanned;	/* LRU pages scanned since then */
 
 #ifdef CONFIG_COMPACTION
 	int kcompactd_max_order;
@@ -806,8 +801,6 @@ static inline bool is_dev_zone(const struct zone *zone)
 
 void build_all_zonelists(pg_data_t *pgdat);
 void wakeup_kswapd(struct zone *zone, int order, enum zone_type classzone_idx);
-void __wakeup_kswapd_early(pg_data_t *pgdat);
-
 bool __zone_watermark_ok(struct zone *z, unsigned int order, unsigned long mark,
 			 int classzone_idx, unsigned int alloc_flags,
 			 long free_pages);
@@ -915,8 +908,6 @@ static inline int is_highmem(struct zone *zone)
 /* These two functions are used to setup the per zone pages min values */
 struct ctl_table;
 int min_free_kbytes_sysctl_handler(struct ctl_table *, int,
-					void __user *, size_t *, loff_t *);
-int kswapd_headroom_factor_sysctl_handler(struct ctl_table *, int,
 					void __user *, size_t *, loff_t *);
 int watermark_scale_factor_sysctl_handler(struct ctl_table *, int,
 					void __user *, size_t *, loff_t *);
