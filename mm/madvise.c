@@ -646,6 +646,13 @@ static int madvise_cold_or_pageout_pte_range(pmd_t *pmd, unsigned long addr,
 	if (fatal_signal_pending(current))
 		return -EINTR;
 
+	/*
+	 * Paging out a large area takes a while. Don't make a process wait for
+	 * its own mmap_sem because another one gives the advice.
+	 */
+	if (mm != current->mm && rwsem_is_contended(&mm->mmap_sem))
+		return -EINTR;
+
 	if (pmd_trans_unstable(pmd))
 		return 0;
 
@@ -774,6 +781,11 @@ static long madvise_pageout(struct vm_area_struct *vma,
 			return 0;
 		walk_private.anon_only = true;
 	}
+
+	/* without free swap, anon pages would only be put back as active */
+	if ((vma_is_anonymous(vma) || walk_private.anon_only) &&
+	    get_nr_swap_pages() <= 0)
+		return 0;
 
 	lru_add_drain();
 	return walk_page_range(start_addr, end_addr, &pageout_walk);
