@@ -322,6 +322,9 @@ int min_free_kbytes = 1024;
 int user_min_free_kbytes = -1;
 int watermark_scale_factor = 10;
 
+/* Start of the early kswapd wakeup in fractions of 10,000 of the memory */
+int kswapd_headroom_factor = 100;
+
 /*
  * Extra memory for the system to try freeing. Used to temporarily
  * free memory, to make space for new workloads. Anyone can allocate
@@ -3250,6 +3253,21 @@ static bool zone_allows_reclaim(struct zone *local_zone, struct zone *zone)
 #endif	/* CONFIG_NUMA */
 
 /*
+ * Wake kswapd before the low watermark is reached. This is only allowed for
+ * allocations which may wake kswapd: others can hold locks that the wakeup
+ * needs.
+ */
+static inline void wakeup_kswapd_early(gfp_t gfp_mask, struct zone *zone)
+{
+	pg_data_t *pgdat = zone->zone_pgdat;
+
+	if ((gfp_mask & __GFP_KSWAPD_RECLAIM) &&
+	    READ_ONCE(pgdat->kswapd_headroom) &&
+	    waitqueue_active(&pgdat->kswapd_wait))
+		__wakeup_kswapd_early(pgdat);
+}
+
+/*
  * get_page_from_freelist goes through the zonelist trying to allocate
  * a page.
  */
@@ -3347,6 +3365,8 @@ try_this_zone:
 			 */
 			if (unlikely(order && (alloc_flags & ALLOC_HARDER)))
 				reserve_highatomic_pageblock(page, zone, order);
+
+			wakeup_kswapd_early(gfp_mask, zone);
 
 			return page;
 		}
@@ -7229,11 +7249,15 @@ static void calculate_totalreserve_pages(void)
 
 	for_each_online_pgdat(pgdat) {
 
+		unsigned long managed_pages = 0;
+
 		pgdat->totalreserve_pages = 0;
 
 		for (i = 0; i < MAX_NR_ZONES; i++) {
 			struct zone *zone = pgdat->node_zones + i;
 			long max = 0;
+
+			managed_pages += zone->managed_pages;
 
 			/* Find valid and maximum lowmem_reserve in the zone */
 			for (j = i; j < MAX_NR_ZONES; j++) {
@@ -7251,6 +7275,10 @@ static void calculate_totalreserve_pages(void)
 
 			reserve_pages += max;
 		}
+
+		WRITE_ONCE(pgdat->kswapd_headroom,
+			   mult_frac(managed_pages, kswapd_headroom_factor,
+				     10000));
 	}
 	totalreserve_pages = reserve_pages;
 }
@@ -7456,6 +7484,21 @@ int min_free_kbytes_sysctl_handler(struct ctl_table *table, int write,
 }
 
 int watermark_scale_factor_sysctl_handler(struct ctl_table *table, int write,
+	void __user *buffer, size_t *length, loff_t *ppos)
+{
+	int rc;
+
+	rc = proc_dointvec_minmax(table, write, buffer, length, ppos);
+	if (rc)
+		return rc;
+
+	if (write)
+		setup_per_zone_wmarks();
+
+	return 0;
+}
+
+int kswapd_headroom_factor_sysctl_handler(struct ctl_table *table, int write,
 	void __user *buffer, size_t *length, loff_t *ppos)
 {
 	int rc;

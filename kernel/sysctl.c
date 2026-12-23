@@ -1720,6 +1720,15 @@ static struct ctl_table vm_table[] = {
 		.extra2		= &one_thousand,
 	},
 	{
+		.procname	= "kswapd_headroom_factor",
+		.data		= &kswapd_headroom_factor,
+		.maxlen		= sizeof(kswapd_headroom_factor),
+		.mode		= 0644,
+		.proc_handler	= kswapd_headroom_factor_sysctl_handler,
+		.extra1		= &zero,
+		.extra2		= &one_thousand,
+	},
+	{
 		.procname	= "extra_free_kbytes",
 		.data		= &extra_free_kbytes,
 		.maxlen		= sizeof(extra_free_kbytes),
