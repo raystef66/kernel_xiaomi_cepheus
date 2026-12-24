@@ -4826,6 +4826,17 @@ static void fts_mode_handler_work(struct work_struct *work)
 
 	info = container_of(work, struct fts_ts_info, mode_handler_work);
 
+#ifdef CONFIG_FTS_FOD_AREA_REPORT
+	/*
+	 * The fingerprint service writes fod_status several times while the
+	 * finger is on the sensor. The fingerprint mode is already set up then,
+	 * so nothing changes, but the scan would start again under the finger.
+	 * If the finger leaves at that moment, the controller never reports it,
+	 * and the touch and the sensor light stay on.
+	 */
+	if (info->fod_status_set && (info->fod_pressed || info->touch_id))
+		return;
+#endif
 	fts_mode_handler(info, 0);
 }
 
