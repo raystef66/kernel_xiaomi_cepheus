@@ -84,17 +84,6 @@ config USB_GADGET_DEBUG_FILES
 	   driver on a new board.   Enable these files by choosing "Y"
 	   here.  If in doubt, or to conserve kernel memory, say "N".
 
-config USB_GADGET_DEBUG_FS
-	bool "Debugging information files in debugfs (DEVELOPMENT)"
-	depends on DEBUG_FS
-	help
-	   Some of the drivers in the "gadget" framework can expose
-	   debugging information in files under /sys/kernel/debug/.
-	   The information in these files may help when you're
-	   troubleshooting or bringing up a driver on a new board.
-	   Enable these files by choosing "Y" here.  If in doubt, or
-	   to conserve kernel memory, say "N".
-
 config USB_GADGET_VBUS_DRAW
 	int "Maximum VBUS Power usage (2-900 mA)"
 	range 2 900
@@ -248,12 +237,6 @@ config USB_F_GSI
 	tristate
 
 config USB_F_QDSS
-	tristate
-
-config USB_F_IPC
-	tristate
-
-config USB_F_MDM_DATA
 	tristate
 
 config USB_F_RMNET_BAM
@@ -655,22 +638,6 @@ config USB_CONFIGFS_F_QDSS
 	depends on USB_CONFIGFS
 	help
 	  USB QDSS function driver to get hwtracing related data over USB.
-
-config USB_CONFIGFS_F_IPC
-	bool "USB IPC function"
-	select USB_F_IPC
-	depends on USB_CONFIGFS
-	help
-	  IPC function driver enables support for IPC messages port over USB.
-	  This driver provides USB gadget access to the QRTR USB device mode
-	  transport.
-
-config USB_CONFIGFS_F_MDM_DATA
-	bool "USB QTI Modem Data function"
-	select USB_F_MDM_DATA
-	depends on USB_CONFIGFS && USB_QTI_MDM_DATA_BRIDGE
-	help
-	  USB QTI modem data function driver.
 
 source "drivers/usb/gadget/legacy/Kconfig"
 

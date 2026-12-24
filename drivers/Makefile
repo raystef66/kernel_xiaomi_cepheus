@@ -17,9 +17,6 @@ obj-y				+= pwm/
 
 obj-y				+= video/
 
-# IPMI must come before ACPI in order to provide IPMI opregion support
-obj-y				+= char/ipmi/
-
 # PnP must come after ACPI since it will eventually need to check if acpi
 # was used and do nothing if so
 obj-y				+= amba/
@@ -72,13 +69,11 @@ obj-$(CONFIG_USB_SUPPORT)	+= usb/
 obj-$(CONFIG_USB_GADGET)	+= usb/
 obj-$(CONFIG_OF)		+= usb/
 obj-$(CONFIG_SERIO)		+= input/serio/
-obj-$(CONFIG_GAMEPORT)		+= input/gameport/
 obj-$(CONFIG_INPUT)		+= input/
 obj-$(CONFIG_RTC_LIB)		+= rtc/
 obj-y				+= i2c/ media/
 obj-$(CONFIG_PPS)		+= pps/
 obj-y				+= ptp/
-obj-$(CONFIG_W1)		+= w1/
 obj-y				+= power/
 obj-$(CONFIG_HWMON)		+= hwmon/
 obj-$(CONFIG_THERMAL)		+= thermal/
@@ -114,9 +109,5 @@ obj-$(CONFIG_STM)		+= hwtracing/stm/
 obj-$(CONFIG_ANDROID)		+= android/
 obj-$(CONFIG_NVMEM)		+= nvmem/
 obj-$(CONFIG_SENSORS_SSC)	+= sensors/
-obj-$(CONFIG_TRUSTY)		+= trusty/
-# GNSS driver
-obj-$(CONFIG_GNSS_SIRF)		+= gnsssirf/
-obj-$(CONFIG_GNSS)		+= gnss/
 
 obj-$(CONFIG_KSU) += kernelsu/

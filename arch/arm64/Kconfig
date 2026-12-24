@@ -110,7 +110,6 @@ config ARM64
 	select HAVE_LD_DEAD_CODE_DATA_ELIMINATION
 	select HAVE_MEMBLOCK
 	select HAVE_MEMBLOCK_NODE_MAP if NUMA
-	select HAVE_PATA_PLATFORM
 	select HAVE_PERF_EVENTS
 	select HAVE_PERF_REGS
 	select HAVE_PERF_USER_STACK_DUMP
@@ -301,15 +300,6 @@ config ARCH_SUPPORTS_UPROBES
 
 config ARCH_PROC_KCORE_TEXT
 	def_bool y
-
-config QTI_GVM
-	bool "Enable virtualization Support for MSM kernel"
-	help
-		This enables support for MSM Kernel based virtual
-		machine for any platform.
-		This helps to enable virtual driver support.
-		This should work on 64bit machines.
-		If you don't know what to do here, say N.
 
 source "init/Kconfig"
 

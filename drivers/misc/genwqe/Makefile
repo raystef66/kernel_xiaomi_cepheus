@@ -1,3 +1,0 @@
-#
-# Makefile for GenWQE driver
-#

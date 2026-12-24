@@ -15,15 +15,6 @@ config USB_OTG_WAKELOCK
 	  Select this to automatically hold a wakelock when USB is
 	  connected, preventing suspend.
 
-config KEYSTONE_USB_PHY
-	tristate "Keystone USB PHY Driver"
-	depends on COMPILE_TEST
-	depends on NOP_USB_XCEIV
-	help
-	  Enable this to support Keystone USB phy. This driver provides
-	  interface to interact with USB 2.0 and USB 3.0 PHY that is part
-	  of the Keystone SOC.
-
 config NOP_USB_XCEIV
 	tristate "NOP USB Transceiver Driver"
 	depends on USB_GADGET || !USB_GADGET # if USB_GADGET=m, NOP can't be built-in
@@ -32,121 +23,6 @@ config NOP_USB_XCEIV
 	  This driver is to be used by all the usb transceiver which are either
 	  built-in with usb ip or which are autonomous and doesn't require any
 	  phy programming such as ISP1x04 etc.
-
-config AM335X_CONTROL_USB
-	tristate
-
-config AM335X_PHY_USB
-	tristate "AM335x USB PHY Driver"
-	depends on COMPILE_TEST
-	depends on NOP_USB_XCEIV
-	select USB_PHY
-	select AM335X_CONTROL_USB
-	select USB_COMMON
-	help
-	  This driver provides PHY support for that phy which part for the
-	  AM335x SoC.
-
-config USB_GPIO_VBUS
-	tristate "GPIO based peripheral-only VBUS sensing 'transceiver'"
-	depends on GPIOLIB || COMPILE_TEST
-	depends on USB_GADGET || !USB_GADGET # if USB_GADGET=m, this can't be 'y'
-	select USB_PHY
-	help
-	  Provides simple GPIO VBUS sensing for controllers with an
-	  internal transceiver via the usb_phy interface, and
-	  optionally control of a D+ pullup GPIO as well as a VBUS
-	  current limit regulator.
-
-config TAHVO_USB
-	tristate "Tahvo USB transceiver driver"
-	depends on MFD_RETU
-	depends on USB_GADGET || !USB_GADGET # if USB_GADGET=m, this can't be 'y'
-	select USB_PHY
-	help
-	  Enable this to support USB transceiver on Tahvo. This is used
-	  at least on Nokia 770.
-
-config TAHVO_USB_HOST_BY_DEFAULT
-	depends on TAHVO_USB
-	bool "Device in USB host mode by default"
-	help
-	  Say Y here, if you want the device to enter USB host mode
-	  by default on bootup.
-
-config USB_ISP1301
-	tristate "NXP ISP1301 USB transceiver support"
-	depends on USB || USB_GADGET
-	depends on I2C
-	select USB_PHY
-	help
-	  Say Y here to add support for the NXP ISP1301 USB transceiver driver.
-	  This chip is typically used as USB transceiver for USB host, gadget
-	  and OTG drivers (to be selected separately).
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called phy-isp1301.
-
-config MSM_SNPS_FEMTO_PHY
-	tristate "MSM SNPS HSUSB PHY Driver"
-	depends on ARCH_QCOM
-	select USB_PHY
-	help
-	  Enable this to support the 28nm HSUSB PHY on MSM chips. This driver
-	  supports the high-speed PHY which is usually paired with either
-	  the ChipIdea or Synopsys DWC3 USB IPs on MSM SOCs. This driver expects
-	  to configure the PHY with a dedicated register I/O memory region.
-
-config USB_MSM_OTG
-	tristate "Qualcomm on-chip USB OTG controller support"
-	depends on (USB || USB_GADGET) && (ARCH_QCOM || COMPILE_TEST)
-	depends on USB_GADGET || !USB_GADGET # if USB_GADGET=m, this can't be 'y'
-	depends on RESET_CONTROLLER
-	select USB_PHY
-	help
-	  Enable this to support the USB OTG transceiver on Qualcomm chips. It
-	  handles PHY initialization, clock management, and workarounds
-	  required after resetting the hardware and power management.
-	  This driver is required even for peripheral only or host only
-	  mode configurations.
-	  This driver is not supported on boards like trout which
-	  has an external PHY.
-
-config USB_MSM_SSPHY
-        tristate "MSM SSUSB PHY Driver"
-	depends on ARCH_QCOM
-	select USB_PHY
-	help
-	  Enable this to support the SuperSpeed USB transceiver on MSM chips.
-	  This driver supports the PHY which uses the QSCRATCH-based register
-	  set for its control sequences, normally paired with newer DWC3-based
-	  SuperSpeed controllers.
-
-config USB_QCOM_8X16_PHY
-	tristate "Qualcomm APQ8016/MSM8916 on-chip USB PHY controller support"
-	depends on ARCH_QCOM || COMPILE_TEST
-	depends on RESET_CONTROLLER
-	select USB_PHY
-	select USB_ULPI_VIEWPORT
-	help
-	  Enable this to support the USB transceiver on Qualcomm 8x16 chipsets.
-	  It handles PHY initialization, clock management, power management,
-	  and workarounds required after resetting the hardware.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called phy-qcom-8x16-usb.
-
-config USB_QCOM_EMU_PHY
-	tristate "Qualcomm Technolgies, Inc. emulation USB PHY driver"
-	depends on ARCH_QCOM || COMPILE_TEST
-	select USB_PHY
-	help
-	  Enable this to support the USB transceiver used on Qualcomm
-	  Technologies, Inc. emulation platforms. It simply performs PHY
-	  initialization given a basic register write sequence.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called phy-qcom-emu.
 
 config USB_MSM_SSPHY_QMP
 	tristate "MSM SSUSB QMP PHY Driver"
@@ -158,16 +34,6 @@ config USB_MSM_SSPHY_QMP
 	  set for its control sequences, normally paired with newer DWC3-based
 	  SuperSpeed controllers.
 
-config MSM_QUSB_PHY
-	tristate "MSM QUSB2 PHY Driver"
-	depends on ARCH_QCOM
-	select USB_PHY
-	help
-	  Enable this to support the QUSB2 PHY on MSM chips. This driver supports
-	  the high-speed PHY which is usually paired with either the ChipIdea or
-	  Synopsys DWC3 USB IPs on MSM SOCs. This driver expects to configure the
-	  PHY with a dedicated register I/O memory region.
-
 config MSM_HSUSB_PHY
 	tristate "MSM HSUSB PHY Driver"
 	depends on ARCH_QCOM
@@ -177,20 +43,6 @@ config MSM_HSUSB_PHY
 	  the high-speed PHY which is usually paired with either the ChipIdea or
 	  Synopsys DWC3 USB IPs on MSM SOCs. This driver expects to configure the
 	  PHY with a dedicated register I/O memory region.
-
-config USB_ULPI
-	bool "Generic ULPI Transceiver Driver"
-	depends on ARM64
-	select USB_ULPI_VIEWPORT
-	help
-	  Enable this to support ULPI connected USB OTG transceivers which
-	  are likely found on embedded boards.
-
-config USB_ULPI_VIEWPORT
-	bool
-	help
-	  Provides read/write operations to the ULPI phy register set for
-	  controllers with a viewport register (e.g. Chipidea/ARC controllers).
 
 config DUAL_ROLE_USB_INTF
 	bool "Generic DUAL ROLE sysfs interface"

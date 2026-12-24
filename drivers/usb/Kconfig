@@ -65,11 +65,7 @@ source "drivers/usb/core/Kconfig"
 
 source "drivers/usb/mon/Kconfig"
 
-source "drivers/usb/wusbcore/Kconfig"
-
 source "drivers/usb/host/Kconfig"
-
-source "drivers/usb/renesas_usbhs/Kconfig"
 
 source "drivers/usb/class/Kconfig"
 
@@ -81,17 +77,7 @@ source "drivers/usb/usbip/Kconfig"
 
 endif
 
-source "drivers/usb/mtu3/Kconfig"
-
-source "drivers/usb/musb/Kconfig"
-
 source "drivers/usb/dwc3/Kconfig"
-
-source "drivers/usb/dwc2/Kconfig"
-
-source "drivers/usb/chipidea/Kconfig"
-
-source "drivers/usb/isp1760/Kconfig"
 
 comment "USB port drivers"
 
@@ -137,8 +123,6 @@ endif # USB
 source "drivers/usb/phy/Kconfig"
 
 source "drivers/usb/gadget/Kconfig"
-
-source "drivers/usb/typec/Kconfig"
 
 source "drivers/usb/pd/Kconfig"
 

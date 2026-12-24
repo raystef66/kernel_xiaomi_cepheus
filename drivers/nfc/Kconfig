@@ -5,18 +5,6 @@
 menu "Near Field Communication (NFC) devices"
 	depends on NFC
 
-config NFC_TRF7970A
-	tristate "Texas Instruments TRF7970a NFC driver"
-	depends on SPI && NFC_DIGITAL && GPIOLIB
-	help
-	  This option enables the NFC driver for Texas Instruments' TRF7970a
-	  device. Such device supports 5 different protocols: ISO14443A,
-	  ISO14443B, FeLiCa, ISO15693 and ISO18000-3.
-
-	  Say Y here to compile support for TRF7970a into the kernel or
-	  say M  to compile it as a module. The module will be called
-	  trf7970a.ko.
-
 config NFC_SIM
 	tristate "NFC hardware simulator driver"
 	depends on NFC_DIGITAL
@@ -38,16 +26,8 @@ config NFC_PORT100
 
 	  If unsure, say N.
 
-source "drivers/nfc/fdp/Kconfig"
-source "drivers/nfc/pn544/Kconfig"
 source "drivers/nfc/pn533/Kconfig"
-source "drivers/nfc/microread/Kconfig"
 source "drivers/nfc/nfcmrvl/Kconfig"
-source "drivers/nfc/st21nfca/Kconfig"
-source "drivers/nfc/st-nci/Kconfig"
-source "drivers/nfc/nxp-nci/Kconfig"
-source "drivers/nfc/s3fwrn5/Kconfig"
-source "drivers/nfc/st95hf/Kconfig"
 endmenu
 
 config NFC_NQ
@@ -57,13 +37,3 @@ config NFC_NQ
           This enables the NFC driver for NQx based devices.
           This is for i2c connected version. NCI protocol logic
           resides in the usermode and it has no other NFC dependencies.
-
-config NTAG_NQ
-	tristate "QTI NTAG Driver for NTAG communication"
-	depends on I2C
-	help
-          This enables NTAG driver for NTx based devices.
-          NTAG is NFC tags that combine passive NFC interface with contact i2c interface.
-          This is for i2c connected version.
-
-source "drivers/nfc/max32560/Kconfig"

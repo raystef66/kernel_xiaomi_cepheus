@@ -63,32 +63,6 @@ config REGULATOR_PROXY_CONSUMER
 	  stop working if performed before the driver managing the hardware has
 	  probed.
 
-config REGULATOR_MAX8997
-	tristate "Maxim 8997/8966 regulator"
-	depends on MFD_MAX8997
-	help
-	  This driver controls a Maxim 8997/8966 regulator
-	  via I2C bus. The provided regulator is suitable for S5PC110,
-	  S5PV210, and Exynos-4 chips to control VCC_CORE and
-	  VCC_USIM voltages.
-
-config REGULATOR_MAX8998
-	tristate "Maxim 8998 voltage regulator"
-	depends on MFD_MAX8998
-	help
-	  This driver controls a Maxim 8998 voltage output regulator
-	  via I2C bus. The provided regulator is suitable for S3C6410
-	  and S5PC1XX chips to control VCC_CORE and VCC_USIM voltages.
-
-config REGULATOR_QPNP_LCDB
-        tristate "Qualcomm Technologies, Inc. QPNP LCDB support"
-        depends on SPMI
-        help
-          Supports the LCDB module in the Qualcomm Technologies, Inc.
-          QPNP PMICs. Exposes regulators to control the positive and
-          negative voltage bias for the LCD display panel. It also
-          allows configurability for the various bias-voltage parameters.
-
 config REGULATOR_REFGEN
 	tristate "Qualcomm Technologies, Inc. REFGEN regulator driver"
 	depends on OF

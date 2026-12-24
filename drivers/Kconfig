@@ -13,8 +13,6 @@ source "drivers/base/Kconfig"
 
 source "drivers/connector/Kconfig"
 
-source "drivers/gnss/Kconfig"
-
 source "drivers/mtd/Kconfig"
 
 source "drivers/of/Kconfig"
@@ -28,8 +26,6 @@ source "drivers/block/Kconfig"
 source "drivers/misc/Kconfig"
 
 source "drivers/scsi/Kconfig"
-
-source "drivers/ata/Kconfig"
 
 source "drivers/md/Kconfig"
 
@@ -59,10 +55,6 @@ source "drivers/pinctrl/Kconfig"
 
 source "drivers/gpio/Kconfig"
 
-source "drivers/gnsssirf/Kconfig"
-
-source "drivers/w1/Kconfig"
-
 source "drivers/power/Kconfig"
 
 source "drivers/hwmon/Kconfig"
@@ -70,10 +62,6 @@ source "drivers/hwmon/Kconfig"
 source "drivers/thermal/Kconfig"
 
 source "drivers/watchdog/Kconfig"
-
-source "drivers/ssb/Kconfig"
-
-source "drivers/bcma/Kconfig"
 
 source "drivers/mfd/Kconfig"
 
@@ -152,10 +140,7 @@ source "drivers/nvmem/Kconfig"
 
 source "drivers/hwtracing/stm/Kconfig"
 
-
 source "drivers/sensors/Kconfig"
-
-source "drivers/trusty/Kconfig"
 
 source "techpack/data/drivers/Kconfig"
 

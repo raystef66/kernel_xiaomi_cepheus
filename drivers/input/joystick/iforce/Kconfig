@@ -18,15 +18,3 @@ config JOYSTICK_IFORCE_USB
 	help
 	  Say Y here if you have an I-Force joystick or steering wheel
 	  connected to your USB port.
-
-config JOYSTICK_IFORCE_232
-	bool "I-Force Serial joysticks and wheels"
-	depends on JOYSTICK_IFORCE && (JOYSTICK_IFORCE=m || SERIO=y) && SERIO
-	help
-	  Say Y here if you have an I-Force joystick or steering wheel
-	  connected to your serial (COM) port.
-
-	  You will need an additional utility called inputattach, see
-	  <file:Documentation/input/joystick.txt>
-	  and <file:Documentation/input/ff.txt>.
-

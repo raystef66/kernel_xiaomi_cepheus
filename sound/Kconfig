@@ -85,12 +85,3 @@ endif # SND
 endif # !UML
 
 endif # SOUND
-
-# AC97_BUS is used from both sound and ucb1400
-config AC97_BUS
-	tristate
-	help
-	  This is used to avoid config and link hard dependencies between the
-	  sound subsystem and other function drivers completely unrelated to
-	  sound although they're sharing the AC97 bus. Concerned drivers
-	  should "select" this.

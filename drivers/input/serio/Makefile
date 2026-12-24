@@ -6,18 +6,6 @@
 # Each configuration option enables a list of files.
 
 obj-$(CONFIG_SERIO)		+= serio.o
-obj-$(CONFIG_SERIO_I8042)	+= i8042.o
-obj-$(CONFIG_SERIO_PARKBD)	+= parkbd.o
 obj-$(CONFIG_SERIO_SERPORT)	+= serport.o
-obj-$(CONFIG_SERIO_AMBAKMI)	+= ambakmi.o
-obj-$(CONFIG_SERIO_AT32PSIF)	+= at32psif.o
-obj-$(CONFIG_SERIO_PS2MULT)	+= ps2mult.o
-obj-$(CONFIG_SERIO_LIBPS2)	+= libps2.o
 obj-$(CONFIG_SERIO_RAW)		+= serio_raw.o
-obj-$(CONFIG_SERIO_ALTERA_PS2)	+= altera_ps2.o
-obj-$(CONFIG_SERIO_ARC_PS2)	+= arc_ps2.o
-obj-$(CONFIG_SERIO_APBPS2)	+= apbps2.o
-obj-$(CONFIG_SERIO_OLPC_APSP)	+= olpc_apsp.o
-obj-$(CONFIG_SERIO_SUN4I_PS2)	+= sun4i-ps2.o
-obj-$(CONFIG_SERIO_GPIO_PS2)	+= ps2-gpio.o
 obj-$(CONFIG_USERIO)		+= userio.o
