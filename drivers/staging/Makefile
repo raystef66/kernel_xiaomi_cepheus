@@ -1,34 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0
 # Makefile for staging directory
 
-obj-y				+= media/
-obj-y				+= typec/
-obj-$(CONFIG_IRDA)		+= irda/net/
-obj-$(CONFIG_IRDA)		+= irda/drivers/
 obj-$(CONFIG_PRISM2_USB)	+= wlan-ng/
-obj-$(CONFIG_COMEDI)		+= comedi/
-obj-$(CONFIG_RTL8723BS)		+= rtl8723bs/
 obj-$(CONFIG_R8712U)		+= rtl8712/
 obj-$(CONFIG_R8188EU)		+= rtl8188eu/
 obj-$(CONFIG_VT6656)		+= vt6656/
-obj-$(CONFIG_IIO)		+= iio/
-obj-$(CONFIG_USB_EMXX)		+= emxx_udc/
-obj-$(CONFIG_SPEAKUP)		+= speakup/
-obj-$(CONFIG_MFD_NVEC)		+= nvec/
 obj-$(CONFIG_ANDROID)		+= android/
-obj-$(CONFIG_STAGING_BOARD)	+= board/
-obj-$(CONFIG_LTE_GDM724X)	+= gdm724x/
-obj-$(CONFIG_LNET)		+= lustre/
-obj-$(CONFIG_GS_FPGABOOT)	+= gs_fpgaboot/
-obj-$(CONFIG_COMMON_CLK_XLNX_CLKWZRD)	+= clocking-wizard/
-obj-$(CONFIG_FB_TFT)		+= fbtft/
-obj-$(CONFIG_FSL_MC_BUS)	+= fsl-mc/
-obj-$(CONFIG_FSL_DPAA2)		+= fsl-dpaa2/
-obj-$(CONFIG_WILC1000)		+= wilc1000/
-obj-$(CONFIG_MOST)		+= most/
-obj-$(CONFIG_KS7010)		+= ks7010/
-obj-$(CONFIG_GREYBUS)		+= greybus/
-obj-$(CONFIG_BCM2835_VCHIQ)	+= vc04_services/
-obj-$(CONFIG_CRYPTO_DEV_CCREE)	+= ccree/
-obj-$(CONFIG_PI433)		+= pi433/
 obj-$(CONFIG_QCA_CLD_WLAN)	+= qcacld-3.0/

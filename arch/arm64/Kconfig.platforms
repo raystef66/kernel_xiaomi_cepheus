@@ -1,21 +1,5 @@
 menu "Platform selection"
 
-config ARCH_BCM2835
-	bool "Broadcom BCM2835 family"
-	select TIMER_OF
-	select GPIOLIB
-	select PINCTRL
-	select ARM_AMBA
-	help
-	  This enables support for the Broadcom BCM2837 SoC.
-	  This SoC is used in the Raspberry Pi 3 device.
-
-config ARCH_LAYERSCAPE
-	bool "ARMv8 based Freescale Layerscape SoC family"
-	select EDAC_SUPPORT
-	help
-	  This enables support for the Freescale Layerscape SoC family.
-
 config ARCH_QCOM
 	bool "Qualcomm Platforms"
 	select GPIOLIB
@@ -38,22 +22,5 @@ config ARCH_SM8150
 	help
 	  This enables support for the SM8150 chipset. If you do not
 	  wish to build a kernel that runs on this chipset, say 'N' here.
-
-config ARCH_SHMOBILE
-	bool
-
-config ARCH_TEGRA
-	bool "NVIDIA Tegra SoC Family"
-	select ARCH_HAS_RESET_CONTROLLER
-	select CLKDEV_LOOKUP
-	select TIMER_OF
-	select GENERIC_CLOCKEVENTS
-	select GPIOLIB
-	select PINCTRL
-	select PM
-	select PM_GENERIC_DOMAINS
-	select RESET_CONTROLLER
-	help
-	  This enables support for the NVIDIA Tegra SoC family.
 
 endmenu
