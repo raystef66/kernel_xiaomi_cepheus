@@ -8,7 +8,6 @@ Contents:
 
    batman-adv
    kapi
-   z8530book
 
 .. only::  subproject
 

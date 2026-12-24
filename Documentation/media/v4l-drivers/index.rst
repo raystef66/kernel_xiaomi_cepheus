@@ -35,33 +35,12 @@ For more details see the file COPYING in the source distribution of Linux.
 	v4l-with-ir
 	tuners
 	cardlist
-	bttv
-	cafe_ccic
 	cpia2
-	cx18
 	cx2341x
-	cx88
-	davinci-vpbe
-	fimc
-	imx
-	ivtv
-	max2175
-	meye
-	omap3isp
-	omap4_camera
 	philips
 	pvrusb2
-	pxa_camera
-	qcom_camss
-	radiotrack
-	rcar-fdp1
-	saa7134
-	sh_mobile_ceu_camera
 	si470x
 	si4713
-	si476x
-	soc-camera
 	uvcvideo
 	vivid
-	zoran
 	zr364xx

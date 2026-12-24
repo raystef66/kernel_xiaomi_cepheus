@@ -6,4 +6,3 @@ Working-State Power Management
    :maxdepth: 2
 
    cpufreq
-   intel_pstate

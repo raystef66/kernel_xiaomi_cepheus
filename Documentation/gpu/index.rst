@@ -11,15 +11,6 @@ Linux GPU Driver Developer's Guide
    drm-kms-helpers
    drm-uapi
    drm-client
-   i915
-   meson
-   pl111
-   tegra
-   tinydrm
-   vc4
-   vga-switcheroo
-   vgaarbiter
-   bridge/dw-hdmi
    todo
 
 .. only::  subproject and html

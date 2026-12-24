@@ -10,4 +10,3 @@ Security Documentation
    keys/index
    LSM
    self-protection
-   tpm/index

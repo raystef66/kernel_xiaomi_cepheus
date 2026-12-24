@@ -30,8 +30,6 @@ For more details see the file COPYING in the source distribution of Linux.
 	:numbered:
 
 	intro
-	avermedia
-	bt8xx
 	cards
 	ci
 	dvb-usb
@@ -39,6 +37,5 @@ For more details see the file COPYING in the source distribution of Linux.
 	lmedm04
 	opera-firmware
 	technisat
-	ttusb-dec
 	udev
 	contributors

@@ -123,8 +123,6 @@ seq_file.txt
 	- how to use the seq_file API.
 sharedsubtree.txt
 	- a description of shared subtrees for namespaces.
-spufs.txt
-	- info and mount options for the SPU filesystem used on Cell.
 squashfs.txt
 	- info on the squashfs filesystem.
 sysfs-pci.txt
