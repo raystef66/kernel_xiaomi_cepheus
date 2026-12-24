@@ -2,7 +2,7 @@
 config DRM_MSM
 	tristate "MSM DRM"
 	depends on DRM
-	depends on ARCH_QCOM || (ARM && COMPILE_TEST)
+	depends on ARCH_QCOM
 	depends on OF
 	depends on MMU
 	select QCOM_MDT_LOADER if ARCH_QCOM
@@ -197,4 +197,3 @@ config DRM_SDE_RSC
 	  can vote their active state. Any active request from any client
 	  avoids the display core power collapse. A client can also register
 	  for display core power collapse events on rsc.
-

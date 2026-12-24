@@ -18,12 +18,4 @@ config MTD_QINFO_PROBE
 	    families of devices. This serves similar purpose of CFI on legacy
 	    Flash products
 
-config MTD_LPDDR2_NVM
-	# ARM dependency is only for writel_relaxed()
-	depends on MTD && ARM
-	tristate "Support for LPDDR2-NVM flash chips"
-	help
-	  This option enables support of PCM memories with a LPDDR2-NVM
-	  (Low power double data rate 2) interface.
-
 endmenu

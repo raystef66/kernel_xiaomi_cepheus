@@ -3,18 +3,6 @@ config PINCTRL_TEGRA
 	select PINMUX
 	select PINCONF
 
-config PINCTRL_TEGRA20
-	bool
-	select PINCTRL_TEGRA
-
-config PINCTRL_TEGRA30
-	bool
-	select PINCTRL_TEGRA
-
-config PINCTRL_TEGRA114
-	bool
-	select PINCTRL_TEGRA
-
 config PINCTRL_TEGRA124
 	bool
 	select PINCTRL_TEGRA

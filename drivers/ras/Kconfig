@@ -27,9 +27,3 @@ menuconfig RAS
 	  be functioning correctly. For example, a server may run forever and
 	  so have ideal availability, but may be unreliable, with frequent
 	  data corruption.
-
-if RAS
-
-source arch/x86/ras/Kconfig
-
-endif

@@ -5,14 +5,9 @@
 config RTC_LIB
 	bool
 
-config RTC_MC146818_LIB
-	bool
-	select RTC_LIB
-
 menuconfig RTC_CLASS
 	bool "Real Time Clock"
 	default n
-	depends on !S390 && !UML
 	select RTC_LIB
 	help
 	  Generic RTC class support. If you say yes here, you will
@@ -207,8 +202,8 @@ config RTC_DRV_AC100
 
 config RTC_DRV_BRCMSTB
 	tristate "Broadcom STB wake-timer"
-	depends on ARCH_BRCMSTB || BMIPS_GENERIC || COMPILE_TEST
-	default ARCH_BRCMSTB || BMIPS_GENERIC
+	depends on ARCH_BRCMSTB || COMPILE_TEST
+	default ARCH_BRCMSTB
 	help
 	  If you say yes here you get support for the wake-timer found on
 	  Broadcom STB SoCs (BCM7xxx).
@@ -482,21 +477,6 @@ config RTC_DRV_BQ32K
 
 	  This driver can also be built as a module. If so, the module
 	  will be called rtc-bq32k.
-
-config RTC_DRV_DM355EVM
-	tristate "TI DaVinci DM355 EVM RTC"
-	depends on MFD_DM355EVM_MSP
-	help
-	  Supports the RTC firmware in the MSP430 on the DM355 EVM.
-
-config RTC_DRV_TWL92330
-	bool "TI TWL92330/Menelaus"
-	depends on MENELAUS
-	help
-	  If you say yes here you get support for the RTC on the
-	  TWL92330 "Menelaus" power management chip, used with OMAP2
-	  platforms. The support is integrated with the rest of
-	  the Menelaus driver; it's not separate module.
 
 config RTC_DRV_TWL4030
 	tristate "TI TWL4030/TWL5030/TWL6030/TPS659x0"
@@ -855,53 +835,6 @@ comment "Platform RTC drivers"
 # <asm/mc146818rtc.h> defining CMOS_READ/CMOS_WRITE, and a
 # global rtc_lock ... it's not yet just another platform_device.
 
-config RTC_DRV_CMOS
-	tristate "PC-style 'CMOS'"
-	depends on X86 || ARM || M32R || PPC || MIPS || SPARC64 || MN10300
-	default y if X86
-	select RTC_MC146818_LIB
-	help
-	  Say "yes" here to get direct support for the real time clock
-	  found in every PC or ACPI-based system, and some other boards.
-	  Specifically the original MC146818, compatibles like those in
-	  PC south bridges, the DS12887 or M48T86, some multifunction
-	  or LPC bus chips, and so on.
-
-	  Your system will need to define the platform device used by
-	  this driver, otherwise it won't be accessible. This means
-	  you can safely enable this driver if you don't know whether
-	  or not your board has this kind of hardware.
-
-	  This driver can also be built as a module. If so, the module
-	  will be called rtc-cmos.
-
-config RTC_DRV_ALPHA
-	bool "Alpha PC-style CMOS"
-	depends on ALPHA
-	select RTC_MC146818_LIB
-	default y
-	help
-	  Direct support for the real-time clock found on every Alpha
-	  system, specifically MC146818 compatibles.  If in doubt, say Y.
-
-config RTC_DRV_VRTC
-	tristate "Virtual RTC for Intel MID platforms"
-	depends on X86_INTEL_MID
-	default y if X86_INTEL_MID
-
-	help
-	Say "yes" here to get direct support for the real time clock
-	found on Moorestown platforms. The VRTC is a emulated RTC that
-	derives its clock source from a real RTC in the PMIC. The MC146818
-	style programming interface is mostly conserved, but any
-	updates are done via IPC calls to the system controller FW.
-
-config RTC_DRV_DS1216
-	tristate "Dallas DS1216"
-	depends on SNI_RM
-	help
-	  If you say yes here you get support for the Dallas DS1216 RTC chips.
-
 config RTC_DRV_DS1286
 	tristate "Dallas DS1286"
 	depends on HAS_IOMEM
@@ -1066,7 +999,7 @@ config RTC_DRV_DA9063
 
 config RTC_DRV_EFI
 	tristate "EFI RTC"
-	depends on EFI && !X86
+	depends on EFI
 	help
 	  If you say yes here you will get support for the EFI
 	  Real Time Clock.
@@ -1178,7 +1111,7 @@ config RTC_DRV_WM8350
 
 config RTC_DRV_SPEAR
 	tristate "SPEAR ST RTC"
-	depends on PLAT_SPEAR || COMPILE_TEST
+	depends on COMPILE_TEST
 	default y
 	help
 	 If you say Y here you will get support for the RTC found on
@@ -1199,32 +1132,12 @@ config RTC_DRV_AB3100
 	  Select this to enable the ST-Ericsson AB3100 Mixed Signal IC RTC
 	  support. This chip contains a battery- and capacitor-backed RTC.
 
-config RTC_DRV_AB8500
-	tristate "ST-Ericsson AB8500 RTC"
-	depends on AB8500_CORE
-	select RTC_INTF_DEV
-	select RTC_INTF_DEV_UIE_EMUL
-	help
-	  Select this to enable the ST-Ericsson AB8500 power management IC RTC
-	  support. This chip contains a battery- and capacitor-backed RTC.
-
 config RTC_DRV_NUC900
 	tristate "NUC910/NUC920 RTC driver"
-	depends on ARCH_W90X900 || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  If you say yes here you get support for the RTC subsystem of the
 	  NUC910/NUC920 used in embedded systems.
-
-config RTC_DRV_OPAL
-	tristate "IBM OPAL RTC driver"
-	depends on PPC_POWERNV
-	default y
-	help
-	  If you say yes here you get support for the PowerNV platform RTC
-	  driver based on OPAL interfaces.
-
-	  This driver can also be built as a module. If so, the module
-	  will be called rtc-opal.
 
 config RTC_DRV_ZYNQMP
 	tristate "Xilinx Zynq Ultrascale+ MPSoC RTC"
@@ -1237,7 +1150,7 @@ comment "on-CPU RTC drivers"
 
 config RTC_DRV_ASM9260
 	tristate "Alphascale asm9260 RTC"
-	depends on MACH_ASM9260 || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  If you say yes here you get support for the RTC on the
 	  Alphascale asm9260 SoC.
@@ -1247,7 +1160,7 @@ config RTC_DRV_ASM9260
 
 config RTC_DRV_DAVINCI
 	tristate "TI DaVinci RTC"
-	depends on ARCH_DAVINCI_DM365 || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  If you say yes here you get support for the RTC on the
 	  DaVinci platforms (DM365).
@@ -1257,7 +1170,7 @@ config RTC_DRV_DAVINCI
 
 config RTC_DRV_DIGICOLOR
 	tristate "Conexant Digicolor RTC"
-	depends on ARCH_DIGICOLOR || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  If you say yes here you get support for the RTC on Conexant
 	  Digicolor platforms. This currently includes the CX92755 SoC.
@@ -1265,18 +1178,9 @@ config RTC_DRV_DIGICOLOR
 	  This driver can also be built as a module. If so, the module
 	  will be called rtc-digicolor.
 
-config RTC_DRV_IMXDI
-	tristate "Freescale IMX DryIce Real Time Clock"
-	depends on ARCH_MXC
-	help
-	   Support for Freescale IMX DryIce RTC
-
-	   This driver can also be built as a module, if so, the module
-	   will be called "rtc-imxdi".
-
 config RTC_DRV_OMAP
 	tristate "TI OMAP Real Time Clock"
-	depends on ARCH_OMAP || ARCH_DAVINCI || COMPILE_TEST
+	depends on COMPILE_TEST
 	depends on OF
 	depends on PINCTRL
 	select GENERIC_PINCONF
@@ -1296,7 +1200,7 @@ config HAVE_S3C_RTC
 
 config RTC_DRV_S3C
 	tristate "Samsung S3C series SoC RTC"
-	depends on ARCH_S3C64XX || HAVE_S3C_RTC || COMPILE_TEST
+	depends on HAVE_S3C_RTC || COMPILE_TEST
 	help
 	  RTC (Realtime Clock) driver for the clock inbuilt into the
 	  Samsung S3C24XX series of SoCs. This can provide periodic
@@ -1312,7 +1216,7 @@ config RTC_DRV_S3C
 
 config RTC_DRV_EP93XX
 	tristate "Cirrus Logic EP93XX"
-	depends on ARCH_EP93XX || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  If you say yes here you get support for the
 	  RTC embedded in the Cirrus Logic EP93XX processors.
@@ -1320,19 +1224,9 @@ config RTC_DRV_EP93XX
 	  This driver can also be built as a module. If so, the module
 	  will be called rtc-ep93xx.
 
-config RTC_DRV_SA1100
-	tristate "SA11x0/PXA2xx/PXA910"
-	depends on ARCH_SA1100 || ARCH_PXA || ARCH_MMP
-	help
-	  If you say Y here you will get access to the real time clock
-	  built into your SA11x0 or PXA2xx CPU.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called rtc-sa1100.
-
 config RTC_DRV_SH
 	tristate "SuperH On-Chip RTC"
-	depends on SUPERH || ARCH_RENESAS
+	depends on ARCH_RENESAS
 	help
 	  Say Y here to enable support for the on-chip RTC found in
 	  most SuperH processors. This RTC is also found in RZ/A SoCs.
@@ -1342,7 +1236,7 @@ config RTC_DRV_SH
 
 config RTC_DRV_VR41XX
 	tristate "NEC VR41XX"
-	depends on CPU_VR41XX || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  If you say Y here you will get access to the real time clock
 	  built into your NEC VR41XX CPU.
@@ -1379,7 +1273,7 @@ config RTC_DRV_AT32AP700X
 
 config RTC_DRV_AT91RM9200
 	tristate "AT91RM9200 or some AT91SAM9 RTC"
-	depends on ARCH_AT91 || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  Driver for the internal RTC (Realtime Clock) module found on
 	  Atmel AT91RM9200's and some  AT91SAM9 chips. On AT91SAM9 chips
@@ -1387,7 +1281,7 @@ config RTC_DRV_AT91RM9200
 
 config RTC_DRV_AT91SAM9
 	tristate "AT91SAM9 RTT as RTC"
-	depends on ARCH_AT91 || COMPILE_TEST
+	depends on COMPILE_TEST
 	select MFD_SYSCON
 	help
 	  Some AT91SAM9 SoCs provide an RTT (Real Time Timer) block which
@@ -1399,71 +1293,25 @@ config RTC_DRV_AT91SAM9
 	  probably want to use the real RTC block instead of the "RTT as an
 	  RTC" driver.
 
-config RTC_DRV_AU1XXX
-	tristate "Au1xxx Counter0 RTC support"
-	depends on MIPS_ALCHEMY
-	help
-	  This is a driver for the Au1xxx on-chip Counter0 (Time-Of-Year
-	  counter) to be used as a RTC.
-
-	  This driver can also be built as a module. If so, the module
-	  will be called rtc-au1xxx.
-
-config RTC_DRV_BFIN
-	tristate "Blackfin On-Chip RTC"
-	depends on BLACKFIN && !BF561
-	help
-	  If you say yes here you will get support for the
-	  Blackfin On-Chip Real Time Clock.
-
-	  This driver can also be built as a module. If so, the module
-	  will be called rtc-bfin.
-
-config RTC_DRV_RS5C313
-	tristate "Ricoh RS5C313"
-	depends on SH_LANDISK
-	help
-	  If you say yes here you get support for the Ricoh RS5C313 RTC chips.
-
 config RTC_DRV_GENERIC
 	tristate "Generic RTC support"
 	# Please consider writing a new RTC driver instead of using the generic
 	# RTC abstraction
-	depends on PARISC || M68K || PPC || SUPERH32 || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  Say Y or M here to enable RTC support on systems using the generic
 	  RTC abstraction. If you do not know what you are doing, you should
 	  just say Y.
 
-config RTC_DRV_PXA
-	tristate "PXA27x/PXA3xx"
-	depends on ARCH_PXA
-	select RTC_DRV_SA1100
-	help
-         If you say Y here you will get access to the real time clock
-         built into your PXA27x or PXA3xx CPU. This RTC is actually 2 RTCs
-         consisting of an SA1100 compatible RTC and the extended PXA RTC.
-
-	 This RTC driver uses PXA RTC registers available since pxa27x
-	 series (RDxR, RYxR) instead of legacy RCNR, RTAR.
-
 config RTC_DRV_VT8500
 	tristate "VIA/WonderMedia 85xx SoC RTC"
-	depends on ARCH_VT8500 || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  If you say Y here you will get access to the real time clock
 	  built into your VIA VT8500 SoC or its relatives.
 
-config RTC_DRV_SUN4V
-	bool "SUN4V Hypervisor RTC"
-	depends on SPARC64
-	help
-	  If you say Y here you will get support for the Hypervisor
-	  based RTC on SUN4V systems.
-
 config RTC_DRV_SUN6I
 	bool "Allwinner A31 RTC"
-	default MACH_SUN6I || MACH_SUN8I
 	depends on COMMON_CLK
 	depends on ARCH_SUNXI || COMPILE_TEST
 	help
@@ -1472,28 +1320,14 @@ config RTC_DRV_SUN6I
 
 config RTC_DRV_SUNXI
 	tristate "Allwinner sun4i/sun7i RTC"
-	depends on MACH_SUN4I || MACH_SUN7I || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  If you say Y here you will get support for the RTC found on
 	  Allwinner A10/A20.
 
-config RTC_DRV_STARFIRE
-	bool "Starfire RTC"
-	depends on SPARC64
-	help
-	  If you say Y here you will get support for the RTC found on
-	  Starfire systems.
-
-config RTC_DRV_TX4939
-	tristate "TX4939 SoC"
-	depends on SOC_TX4939
-	help
-	  Driver for the internal RTC (Realtime Clock) module found on
-	  Toshiba TX4939 SoC.
-
 config RTC_DRV_MV
 	tristate "Marvell SoC RTC"
-	depends on ARCH_DOVE || ARCH_MVEBU || COMPILE_TEST
+	depends on ARCH_MVEBU || COMPILE_TEST
 	help
 	  If you say yes here you will get support for the in-chip RTC
 	  that can be found in some of Marvell's SoC devices, such as
@@ -1515,7 +1349,6 @@ config RTC_DRV_ARMADA38X
 config RTC_DRV_FTRTC010
 	tristate "Faraday Technology FTRTC010 RTC"
 	depends on HAS_IOMEM
-	default ARCH_GEMINI
 	help
 	  If you say Y here you will get support for the
 	  Faraday Technolog FTRTC010 found on e.g. Gemini SoC's.
@@ -1523,18 +1356,9 @@ config RTC_DRV_FTRTC010
 	  This driver can also be built as a module. If so, the module
 	  will be called rtc-ftrtc010.
 
-config RTC_DRV_PS3
-	tristate "PS3 RTC"
-	depends on PPC_PS3
-	help
-	  If you say yes here you will get support for the RTC on PS3.
-
-	  This driver can also be built as a module. If so, the module
-	  will be called rtc-ps3.
-
 config RTC_DRV_COH901331
 	tristate "ST-Ericsson COH 901 331 RTC"
-	depends on ARCH_U300 || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  If you say Y here you will get access to ST-Ericsson
 	  COH 901 331 RTC clock found in some ST-Ericsson Mobile
@@ -1545,7 +1369,7 @@ config RTC_DRV_COH901331
 
 config RTC_DRV_STMP
 	tristate "Freescale STMP3xxx/i.MX23/i.MX28 RTC"
-	depends on ARCH_MXS || COMPILE_TEST
+	depends on COMPILE_TEST
 	select STMP_DEVICE
 	help
 	  If you say yes here you will get support for the onboard
@@ -1568,19 +1392,9 @@ config RTC_DRV_MC13XXX
 	  This enables support for the RTCs found on Freescale's PMICs
 	  MC13783 and MC13892.
 
-config RTC_DRV_MPC5121
-	tristate "Freescale MPC5121 built-in RTC"
-	depends on PPC_MPC512x || PPC_MPC52xx
-	help
-	  If you say yes here you will get support for the
-	  built-in RTC on MPC5121 or on MPC5200.
-
-	  This driver can also be built as a module. If so, the module
-	  will be called rtc-mpc5121.
-
 config RTC_DRV_JZ4740
 	tristate "Ingenic JZ4740 SoC"
-	depends on MACH_INGENIC || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  If you say yes here you get support for the Ingenic JZ47xx SoCs RTC
 	  controllers.
@@ -1590,7 +1404,7 @@ config RTC_DRV_JZ4740
 
 config RTC_DRV_LPC24XX
 	tristate "NXP RTC for LPC178x/18xx/408x/43xx"
-	depends on ARCH_LPC18XX || COMPILE_TEST
+	depends on COMPILE_TEST
 	depends on OF && HAS_IOMEM
 	help
 	  This enables support for the NXP RTC found which can be found on
@@ -1601,7 +1415,7 @@ config RTC_DRV_LPC24XX
 	  so, the module will be called rtc-lpc24xx.
 
 config RTC_DRV_LPC32XX
-	depends on ARCH_LPC32XX || COMPILE_TEST
+	depends on COMPILE_TEST
 	tristate "NXP LPC32XX RTC"
 	help
 	  This enables support for the NXP RTC in the LPC32XX
@@ -1611,7 +1425,7 @@ config RTC_DRV_LPC32XX
 
 config RTC_DRV_PM8XXX
 	tristate "Qualcomm PMIC8XXX RTC"
-	depends on MFD_PM8XXX || MFD_SPMI_PMIC || COMPILE_TEST
+	depends on MFD_SPMI_PMIC || COMPILE_TEST
 	help
 	  If you say yes here you get support for the
 	  Qualcomm PMIC8XXX RTC.
@@ -1638,42 +1452,6 @@ config RTC_DRV_TEGRA
 	  This drive can also be built as a module. If so, the module
 	  will be called rtc-tegra.
 
-config RTC_DRV_TILE
-	tristate "Tilera hypervisor RTC support"
-	depends on TILE
-	help
-	  Enable support for the Linux driver side of the Tilera
-	  hypervisor's real-time clock interface.
-
-config RTC_DRV_PUV3
-	tristate "PKUnity v3 RTC support"
-	depends on ARCH_PUV3
-	help
-	  This enables support for the RTC in the PKUnity-v3 SoCs.
-
-	  This drive can also be built as a module. If so, the module
-	  will be called rtc-puv3.
-
-config RTC_DRV_LOONGSON1
-	tristate "loongson1 RTC support"
-	depends on MACH_LOONGSON32
-	help
-	  This is a driver for the loongson1 on-chip Counter0 (Time-Of-Year
-	  counter) to be used as a RTC.
-
-	  This driver can also be built as a module. If so, the module
-	  will be called rtc-ls1x.
-
-config RTC_DRV_MXC
-	tristate "Freescale MXC Real Time Clock"
-	depends on ARCH_MXC
-	help
-	   If you say yes here you get support for the Freescale MXC
-	   RTC module.
-
-	   This driver can also be built as a module, if so, the module
-	   will be called "rtc-mxc".
-
 config RTC_DRV_SNVS
 	tristate "Freescale SNVS RTC support"
 	select REGMAP_MMIO
@@ -1686,27 +1464,9 @@ config RTC_DRV_SNVS
 	   This driver can also be built as a module, if so, the module
 	   will be called "rtc-snvs".
 
-config RTC_DRV_SIRFSOC
-	tristate "SiRFSOC RTC"
-	depends on ARCH_SIRF
-	help
-	  Say "yes" here to support the real time clock on SiRF SOC chips.
-	  This driver can also be built as a module called rtc-sirfsoc.
-
-config RTC_DRV_ST_LPC
-	tristate "STMicroelectronics LPC RTC"
-	depends on ARCH_STI
-	depends on OF
-	help
-	  Say Y here to include STMicroelectronics Low Power Controller
-	  (LPC) based RTC support.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called rtc-st-lpc.
-
 config RTC_DRV_MOXART
 	tristate "MOXA ART RTC"
-	depends on ARCH_MOXART || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	   If you say yes here you get support for the MOXA ART
 	   RTC module.
@@ -1736,16 +1496,6 @@ config RTC_DRV_XGENE
 	  This driver can also be built as a module, if so, the module
 	  will be called "rtc-xgene".
 
-config RTC_DRV_PIC32
-	tristate "Microchip PIC32 RTC"
-	depends on MACH_PIC32
-	default y
-	help
-	   If you say yes here you get support for the PIC32 RTC module.
-
-	   This driver can also be built as a module. If so, the module
-	   will be called rtc-pic32
-
 config RTC_DRV_R7301
 	tristate "EPSON TOYOCOM RTC-7301SF/DG"
 	select REGMAP_MMIO
@@ -1760,7 +1510,7 @@ config RTC_DRV_R7301
 config RTC_DRV_STM32
 	tristate "STM32 RTC"
 	select REGMAP_MMIO
-	depends on ARCH_STM32 || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	   If you say yes here you get support for the STM32 On-Chip
 	   Real Time Clock.
@@ -1796,14 +1546,5 @@ config RTC_DRV_HID_SENSOR_TIME
 
 	  If this driver is compiled as a module, it will be named
 	  rtc-hid-sensor-time.
-
-config RTC_DRV_GOLDFISH
-	tristate "Goldfish Real Time Clock"
-	depends on MIPS && (GOLDFISH || COMPILE_TEST)
-	help
-	  Say yes to enable RTC driver for the Goldfish based virtual platform.
-
-	  Goldfish is a code name for the virtual platform developed by Google
-	  for Android emulation.
 
 endif # RTC_CLASS

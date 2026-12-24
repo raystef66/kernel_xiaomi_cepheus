@@ -8,12 +8,9 @@ menu "Graphics support"
 config HAVE_FB_ATMEL
 	bool
 
-source "drivers/char/agp/Kconfig"
-
 source "drivers/gpu/vga/Kconfig"
 
 source "drivers/gpu/host1x/Kconfig"
-source "drivers/gpu/ipu-v3/Kconfig"
 
 source "drivers/gpu/drm/Kconfig"
 
@@ -37,7 +34,7 @@ if VT
 	source "drivers/video/console/Kconfig"
 endif
 
-if FB || SGI_NEWPORT_CONSOLE
+if FB
 	source "drivers/video/logo/Kconfig"
 
 endif

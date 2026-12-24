@@ -12,18 +12,11 @@ config NET_VENDOR_AQUANTIA
 	  This option does not build any drivers; it casues the aQuantia
 	  drivers that can be built to appear in the list of Ethernet drivers.
 
-
 if NET_VENDOR_AQUANTIA
-
-config AQTION
-	tristate "aQuantia AQtion(tm) Support"
-	depends on PCI && X86_64
-	---help---
-	  This enables the support for the aQuantia AQtion(tm) Ethernet card.
 
 config AQFWD
 	tristate "aQuantia Forwarding driver"
-	depends on PCI && (X86_64 || ARM64 || ARM)
+	depends on PCI && ARM64
 	---help---
 	  This enables the support for forwarding driver for the aQuantia AQtion(tm) Ethernet card.
 

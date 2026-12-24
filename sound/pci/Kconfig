@@ -31,20 +31,6 @@ config SND_ALS300
 	  To compile this driver as a module, choose M here: the module
 	  will be called snd-als300
 
-config SND_ALS4000
-	tristate "Avance Logic ALS4000"
-	depends on ISA_DMA_API
-	select SND_OPL3_LIB
-	select SND_MPU401_UART
-	select SND_PCM
-	select SND_SB_COMMON
-	help
-	  Say Y here to include support for soundcards based on Avance Logic
-	  ALS4000 chips.
-
-	  To compile this driver as a module, choose M here: the module
-	  will be called snd-als4000.
-
 config SND_ALI5451
 	tristate "ALi M5451 PCI Audio Controller"
 	select SND_MPU401_UART
@@ -58,18 +44,6 @@ config SND_ALI5451
 
 	  To compile this driver as a module, choose M here: the module
 	  will be called snd-ali5451.
-
-config SND_ASIHPI
-	tristate "AudioScience ASIxxxx"
-	depends on X86
-	select FW_LOADER
-	select SND_PCM
-	select SND_HWDEP
-	help
-	  Say Y here to include support for AudioScience ASI sound cards.
-
-	  To compile this driver as a module, choose M here: the module
-	  will be called snd-asihpi.
 
 config SND_ATIIXP
 	tristate "ATI IXP AC97 Controller"
@@ -145,7 +119,6 @@ config SND_AW2
 
 	  To compile this driver as a module, choose M here: the module
 	  will be called snd-aw2.
-
 
 config SND_AZT3328
 	tristate "Aztech AZF3328 / PCI168"
@@ -274,19 +247,9 @@ config SND_CS46XX_NEW_DSP
 
 	  This works better than the old code, so say Y.
 
-config SND_CS5530
-	tristate "CS5530 Audio"
-	depends on ISA_DMA_API && (X86_32 || COMPILE_TEST)
-	select SND_SB16_DSP
-	help
-	  Say Y here to include support for audio on Cyrix/NatSemi CS5530 chips.
-
-	  To compile this driver as a module, choose M here: the module
-	  will be called snd-cs5530.
-
 config SND_CS5535AUDIO
 	tristate "CS5535/CS5536 Audio"
-	depends on X86_32 || MIPS || COMPILE_TEST
+	depends on COMPILE_TEST
 	select SND_PCM
 	select SND_AC97_CODEC
 	help
@@ -705,7 +668,6 @@ config SND_LX6464ES
 	  To compile this driver as a module, choose M here: the module
 	  will be called snd-lx6464es.
 
-
 config SND_MAESTRO3
 	tristate "ESS Allegro/Maestro3"
 	select SND_AC97_CODEC
@@ -810,17 +772,6 @@ config SND_SE6X
 	select SND_MPU401_UART
 	help
 	  Say Y or M here only if you actually have this sound card.
-
-config SND_SIS7019
-	tristate "SiS 7019 Audio Accelerator"
-	depends on X86_32
-	select SND_AC97_CODEC
-	depends on ZONE_DMA
-	help
-	  Say Y here to include support for the SiS 7019 Audio Accelerator.
-
-	  To compile this driver as a module, choose M here: the module
-	  will be called snd-sis7019.
 
 config SND_SONICVIBES
 	tristate "S3 SonicVibes"

@@ -100,16 +100,6 @@ config MOUSE_PS2_CYPRESS
 
          If unsure, say Y.
 
-config MOUSE_PS2_LIFEBOOK
-	bool "Fujitsu Lifebook PS/2 mouse protocol extension" if EXPERT
-	default y
-	depends on MOUSE_PS2 && X86 && DMI
-	help
-	  Say Y here if you have a Fujitsu B-series Lifebook PS/2
-	  TouchScreen connected to your system.
-
-	  If unsure, say Y.
-
 config MOUSE_PS2_TRACKPOINT
 	bool "IBM Trackpoint PS/2 mouse protocol extension" if EXPERT
 	default y
@@ -151,16 +141,6 @@ config MOUSE_PS2_TOUCHKIT
 
 	  If unsure, say N.
 
-config MOUSE_PS2_OLPC
-	bool "OLPC PS/2 mouse protocol extension"
-	depends on MOUSE_PS2 && OLPC
-	help
-	  Say Y here if you have an OLPC XO-1 laptop (with built-in
-	  PS/2 touchpad/tablet device).  The manufacturer calls the
-	  touchpad an HGPK.
-
-	  If unsure, say N.
-
 config MOUSE_PS2_FOCALTECH
 	bool "FocalTech PS/2 mouse protocol extension" if EXPERT
 	default y
@@ -170,18 +150,6 @@ config MOUSE_PS2_FOCALTECH
 	  your system.
 
 	  If unsure, say Y.
-
-config MOUSE_PS2_VMMOUSE
-	bool "Virtual mouse (vmmouse)"
-	depends on MOUSE_PS2 && X86 && HYPERVISOR_GUEST
-	help
-	  Say Y here if you are running under control of VMware hypervisor
-	  (ESXi, Workstation or Fusion). Also make sure that when you enable
-	  this option, you remove the xf86-input-vmmouse user-space driver
-	  or upgrade it to at least xf86-input-vmmouse 13.1.0, which doesn't
-	  load in the presence of an in-kernel vmmouse driver.
-
-	  If unsure, say N.
 
 config MOUSE_PS2_SMBUS
 	bool
@@ -323,37 +291,6 @@ config MOUSE_PC110PAD
 	  To compile this driver as a module, choose M here: the
 	  module will be called pc110pad.
 
-config MOUSE_AMIGA
-	tristate "Amiga mouse"
-	depends on AMIGA
-	help
-	  Say Y here if you have an Amiga and want its native mouse
-	  supported by the kernel.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called amimouse.
-
-config MOUSE_ATARI
-	tristate "Atari mouse"
-	depends on ATARI
-	select ATARI_KBD_CORE
-	help
-	  Say Y here if you have an Atari and want its native mouse
-	  supported by the kernel.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called atarimouse.
-
-config MOUSE_RISCPC
-	tristate "Acorn RiscPC mouse"
-	depends on ARCH_ACORN
-	help
-	  Say Y here if you have the Acorn RiscPC computer and want its
-	  native mouse supported.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called rpcmouse.
-
 config MOUSE_VSXXXAA
 	tristate "DEC VSXXX-AA/GA mouse and VSXXX-AB tablet"
 	select SERIO
@@ -380,23 +317,6 @@ config MOUSE_GPIO
 
 	  To compile this driver as a module, choose M here: the
 	  module will be called gpio_mouse.
-
-config MOUSE_PXA930_TRKBALL
-	tristate "PXA930 Trackball mouse"
-	depends on CPU_PXA930 || CPU_PXA935
-	help
-	  Say Y here to support PXA930 Trackball mouse.
-
-config MOUSE_MAPLE
-	tristate "Maple mouse (for the Dreamcast)"
-	depends on MAPLE
-	help
-	  This driver supports the Maple mouse on the SEGA Dreamcast.
-
-	  Most Dreamcast users, who have a mouse, will say Y here.
-
-	  To compile this driver as a module choose M here: the module will be
-	  called maplemouse.
 
 config MOUSE_SYNAPTICS_I2C
 	tristate "Synaptics I2C Touchpad support"
@@ -432,17 +352,5 @@ config MOUSE_SYNAPTICS_USB
 
 	  To compile this driver as a module, choose M here: the
 	  module will be called synaptics_usb.
-
-config MOUSE_NAVPOINT_PXA27x
-	tristate "Synaptics NavPoint (PXA27x SSP/SPI)"
-	depends on PXA27x && PXA_SSP
-	help
-	  This driver adds support for the Synaptics NavPoint touchpad connected
-	  to a PXA27x SSP port in SPI slave mode. The device emulates a mouse;
-	  a tap or tap-and-a-half drag gesture emulates the left mouse button.
-	  For example, use the xf86-input-evdev driver for an X pointing device.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called navpoint.
 
 endif

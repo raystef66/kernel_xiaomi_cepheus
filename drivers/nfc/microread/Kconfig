@@ -17,15 +17,3 @@ config NFC_MICROREAD_I2C
 
 	  If you choose to build a module, it'll be called microread_i2c.
 	  Say N if unsure.
-
-config NFC_MICROREAD_MEI
-	tristate "Inside Secure Microread device support (MEI)"
-	depends on NFC_HCI && NFC_MEI_PHY
-	select NFC_MICROREAD
-	---help---
-	  This module adds support for the mei interface of adapters using
-	  Inside microread chipsets.  Select this if your microread chipset
-	  is handled by Intel's Management Engine Interface on your platform.
-
-	  If you choose to build a module, it'll be called microread_mei.
-	  Say N if unsure.

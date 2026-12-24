@@ -1,20 +1,9 @@
 #
 # EISA configuration
 #
-config EISA_VLB_PRIMING
-	bool "Vesa Local Bus priming"
-	depends on X86 && EISA
-	default n
-	---help---
-	  Activate this option if your system contains a Vesa Local
-	  Bus (VLB) card that identify itself as an EISA card (such as
-	  the Adaptec AHA-284x).
-
-	  When in doubt, say N.
-
 config EISA_PCI_EISA
 	bool "Generic PCI/EISA bridge"
-	depends on !PARISC && PCI && EISA
+	depends on PCI && EISA
 	default y
 	---help---
 	  Activate this option if your system contains a PCI to EISA
@@ -25,17 +14,6 @@ config EISA_PCI_EISA
 
 # Using EISA_VIRTUAL_ROOT on something other than an Alpha or
 # an X86 may lead to crashes...
-
-config EISA_VIRTUAL_ROOT
-	bool "EISA virtual root device"
-	depends on EISA && (ALPHA || X86)
-	default y
-	---help---
-	  Activate this option if your system only have EISA bus
-	  (no PCI slots). The Alpha Jensen is an example of such
-	  a system.
-
-	  When in doubt, say Y.
 
 config EISA_NAMES
 	bool "EISA device name database"
@@ -53,4 +31,3 @@ config EISA_NAMES
 	  names.
 
 	  When in doubt, say Y.
-

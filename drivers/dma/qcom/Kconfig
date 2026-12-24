@@ -1,6 +1,6 @@
 config QCOM_BAM_DMA
 	tristate "QCOM BAM DMA support"
-	depends on ARCH_QCOM || (COMPILE_TEST && OF && ARM)
+	depends on ARCH_QCOM
 	select DMA_ENGINE
 	select DMA_VIRTUAL_CHANNELS
 	---help---

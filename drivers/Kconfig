@@ -47,8 +47,6 @@ source "drivers/message/fusion/Kconfig"
 
 source "drivers/firewire/Kconfig"
 
-source "drivers/macintosh/Kconfig"
-
 source "drivers/net/Kconfig"
 
 source "drivers/isdn/Kconfig"
@@ -137,13 +135,9 @@ source "drivers/uio/Kconfig"
 
 source "drivers/vfio/Kconfig"
 
-source "drivers/vlynq/Kconfig"
-
 source "drivers/virt/Kconfig"
 
 source "drivers/virtio/Kconfig"
-
-source "drivers/hv/Kconfig"
 
 source "drivers/xen/Kconfig"
 

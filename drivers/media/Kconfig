@@ -8,9 +8,6 @@ config CEC_CORE
 config CEC_NOTIFIER
 	bool
 
-config CEC_PIN
-	bool
-
 source "drivers/media/rc/Kconfig"
 
 menuconfig MEDIA_SUPPORT

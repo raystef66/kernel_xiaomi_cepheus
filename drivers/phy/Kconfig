@@ -17,7 +17,7 @@ config GENERIC_PHY
 
 config PHY_LPC18XX_USB_OTG
 	tristate "NXP LPC18xx/43xx SoC USB OTG PHY driver"
-	depends on OF && (ARCH_LPC18XX || COMPILE_TEST)
+	depends on OF && COMPILE_TEST
 	depends on MFD_SYSCON
 	select GENERIC_PHY
 	help
@@ -25,13 +25,6 @@ config PHY_LPC18XX_USB_OTG
 
 	  This driver is need for USB0 support on LPC18xx/43xx and takes
 	  care of enabling and clock setup.
-
-config PHY_PISTACHIO_USB
-	tristate "IMG Pistachio USB2.0 PHY driver"
-	depends on MACH_PISTACHIO
-	select GENERIC_PHY
-	help
-	  Enable this to support the USB2.0 PHY on the IMG Pistachio SoC.
 
 config PHY_XGENE
 	tristate "APM X-Gene 15Gbps PHY support"

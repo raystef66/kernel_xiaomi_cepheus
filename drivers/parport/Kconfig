@@ -76,7 +76,7 @@ config PARPORT_PC_FIFO
 
 config PARPORT_PC_SUPERIO
 	bool "SuperIO chipset support"
-	depends on PARPORT_PC && !PARISC
+	depends on PARPORT_PC
 	help
 	  Saying Y here enables some probes for Super-IO chipsets in order to
 	  find out things like base addresses, IRQ lines and DMA channels.  It
@@ -89,55 +89,10 @@ config PARPORT_PC_PCMCIA
 	  Say Y here if you need PCMCIA support for your PC-style parallel
 	  ports. If unsure, say N.
 
-config PARPORT_IP32
-	tristate "SGI IP32 builtin port"
-	depends on SGI_IP32
-	select PARPORT_NOT_PC
-	help
-	  Say Y here if you need support for the parallel port on
-	  SGI O2 machines. This code is also available as a module (say M),
-	  called parport_ip32.  If in doubt, saying N is the safe plan.
-
-config PARPORT_AMIGA
-	tristate "Amiga builtin port"
-	depends on AMIGA
-	select PARPORT_NOT_PC
-	help
-	  Say Y here if you need support for the parallel port hardware on
-	  Amiga machines. This code is also available as a module (say M),
-	  called parport_amiga. If in doubt, saying N is the safe plan.
-
-config PARPORT_MFC3
-	tristate "Multiface III parallel port"
-	depends on ZORRO
-	select PARPORT_NOT_PC
-	help
-	  Say Y here if you need parallel port support for the MFC3 card.
-	  This code is also available as a module (say M), called
-	  parport_mfc3. If in doubt, saying N is the safe plan.
-
-config PARPORT_ATARI
-	tristate "Atari hardware"
-	depends on ATARI
-	select PARPORT_NOT_PC
-	help
-	  Say Y here if you need support for the parallel port hardware on
-	  Atari machines. This code is also available as a module (say M),
-	  called parport_atari. If in doubt, saying N is the safe plan.
-
 config PARPORT_GSC
 	tristate
 	default GSC
 	select PARPORT_NOT_PC
-
-config PARPORT_SUNBPP
-	tristate "Sparc hardware"
-	depends on SBUS
-	select PARPORT_NOT_PC
-	help
-	  This driver provides support for the bidirectional parallel port
-	  found on many Sun machines. Note that many of the newer Ultras
-	  actually have pc style hardware instead.
 
 config PARPORT_AX88796
 	tristate "AX88796 Parallel Port"

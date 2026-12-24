@@ -1,8 +1,7 @@
 menuconfig THUNDERBOLT
 	tristate "Thunderbolt support"
 	depends on PCI
-	depends on X86 || COMPILE_TEST
-	select APPLE_PROPERTIES if EFI_STUB && X86
+	depends on COMPILE_TEST
 	select CRC32
 	select CRYPTO
 	select CRYPTO_HASH

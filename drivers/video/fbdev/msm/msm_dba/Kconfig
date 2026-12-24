@@ -4,7 +4,7 @@
 
 config MSM_DBA
 	bool "MSM Display Bridge Abstraction support"
-	depends on ARM || ARM64
+	depends on ARM64
 	---help---
 	  Support for MSM display bridge abstraction interface. MSM display
 	  drivers can use the same interface to interact with different third

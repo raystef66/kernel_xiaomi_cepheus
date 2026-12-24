@@ -23,11 +23,7 @@ ifndef CROSS_COMPILE
 ifndef CONFIG_64BIT
 
 # s390 has -m31 flag to build 31 bit binaries
-ifndef CONFIG_S390
 MFLAG = -m32
-else
-MFLAG = -m31
-endif
 
 HOSTCFLAGS_bpf-direct.o += $(MFLAG)
 HOSTCFLAGS_dropper.o += $(MFLAG)
@@ -43,7 +39,5 @@ else
 # to the toolchain which may or may not be a valid option
 # for the host toolchain. So disable tests if target architecture
 # is MIPS but the host isn't.
-ifndef CONFIG_MIPS
 always := $(hostprogs-m)
-endif
 endif

@@ -28,14 +28,6 @@ config TRUSTY_FIQ
 	depends on TRUSTY
 	default n
 
-config TRUSTY_FIQ_ARM
-	tristate
-	depends on TRUSTY
-	depends on ARM
-	select FIQ_GLUE
-	select TRUSTY_FIQ
-	default n
-
 config TRUSTY_FIQ_ARM64
 	tristate
 	depends on TRUSTY

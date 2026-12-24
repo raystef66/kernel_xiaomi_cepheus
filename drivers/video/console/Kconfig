@@ -5,11 +5,8 @@
 menu "Console display driver support"
 
 config VGA_CONSOLE
-	bool "VGA text console" if EXPERT || !X86
-	depends on !4xx && !PPC_8xx && !SPARC && !M68K && !PARISC && !FRV && \
-		!SUPERH && !BLACKFIN && !AVR32 && !MN10300 && !CRIS && \
-		(!ARM || ARCH_FOOTBRIDGE || ARCH_INTEGRATOR || ARCH_NETWINDER) && \
-		!ARM64 && !ARC && !MICROBLAZE && !OPENRISC
+	bool "VGA text console"
+	depends on !AVR32 && !ARM64
 	default y
 	help
 	  Saying Y here will allow you to use Linux in text mode through a
@@ -23,7 +20,7 @@ config VGA_CONSOLE
 	  Say Y.
 
 config MDA_CONSOLE
-	depends on !M68K && !PARISC && ISA
+	depends on ISA
 	tristate "MDA text console (dual-headed)"
 	---help---
 	  Say Y here if you have an old MDA or monochrome Hercules graphics
@@ -37,23 +34,13 @@ config MDA_CONSOLE
 
 	  If unsure, say N.
 
-config SGI_NEWPORT_CONSOLE
-        tristate "SGI Newport Console support"
-        depends on SGI_IP22 
-        select FONT_SUPPORT
-        help
-          Say Y here if you want the console on the Newport aka XL graphics
-          card of your Indy.  Most people say Y here.
-
 config DUMMY_CONSOLE
 	bool
-	depends on VGA_CONSOLE!=y || SGI_NEWPORT_CONSOLE!=y 
 	default y
 
 config DUMMY_CONSOLE_COLUMNS
         int "Initial number of console screen columns"
-        depends on DUMMY_CONSOLE && !ARM
-        default 160 if PARISC
+        depends on DUMMY_CONSOLE
         default 80
         help
           On PA-RISC, the default value is 160, which should fit a 1280x1024
@@ -62,8 +49,7 @@ config DUMMY_CONSOLE_COLUMNS
 
 config DUMMY_CONSOLE_ROWS
         int "Initial number of console screen rows"
-        depends on DUMMY_CONSOLE && !ARM
-        default 64 if PARISC
+        depends on DUMMY_CONSOLE
         default 25
         help
           On PA-RISC, the default value is 64, which should fit a 1280x1024
@@ -72,7 +58,7 @@ config DUMMY_CONSOLE_ROWS
 
 config FRAMEBUFFER_CONSOLE
 	bool "Framebuffer Console support"
-	depends on FB && !UML
+	depends on FB
 	select VT_HW_CONSOLE_BINDING
 	select CRC32
 	select FONT_SUPPORT
@@ -105,15 +91,4 @@ config FRAMEBUFFER_CONSOLE_ROTATION
          such that other users of the framebuffer will remain normally
          oriented.
 
-config STI_CONSOLE
-        bool "STI text console"
-        depends on PARISC
-        select FONT_SUPPORT
-        default y
-        help
-          The STI console is the builtin display/keyboard on HP-PARISC
-          machines.  Say Y here to build support for it into your kernel.
-          The alternative is to use your primary serial port as a console.
-
 endmenu
-

@@ -6,17 +6,17 @@ config PINCTRL_BERLIN
 	select REGMAP_MMIO
 
 config PINCTRL_BERLIN_BG2
-	def_bool MACH_BERLIN_BG2
+	def_bool n
 	depends on OF
 	select PINCTRL_BERLIN
 
 config PINCTRL_BERLIN_BG2CD
-	def_bool MACH_BERLIN_BG2CD
+	def_bool n
 	depends on OF
 	select PINCTRL_BERLIN
 
 config PINCTRL_BERLIN_BG2Q
-	def_bool MACH_BERLIN_BG2Q
+	def_bool n
 	depends on OF
 	select PINCTRL_BERLIN
 

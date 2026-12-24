@@ -32,19 +32,6 @@ config SND_USB_UA101
 	  To compile this driver as a module, choose M here: the module
 	  will be called snd-ua101.
 
-config SND_USB_USX2Y
-	tristate "Tascam US-122, US-224 and US-428 USB driver"
-	depends on X86 || PPC || ALPHA
-	select SND_HWDEP
-	select SND_RAWMIDI
-	select SND_PCM
-	help
-	  Say Y here to include support for Tascam USB Audio/MIDI
-	  interfaces or controllers US-122, US-224 and US-428.
-
-	  To compile this driver as a module, choose M here: the module
-	  will be called snd-usb-usx2y.
-
 config SND_USB_CAIAQ
 	tristate "Native Instruments USB audio devices"
 	select SND_HWDEP
@@ -90,7 +77,7 @@ config SND_USB_CAIAQ_INPUT
 
 config SND_USB_US122L
 	tristate "Tascam US-122L USB driver"
-	depends on X86 || COMPILE_TEST
+	depends on COMPILE_TEST
 	select SND_HWDEP
 	select SND_RAWMIDI
 	help
@@ -170,4 +157,3 @@ config SND_USB_AUDIO_QMI
 	  stream on a connected USB device.
 
 endif	# SND_USB
-

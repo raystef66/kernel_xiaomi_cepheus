@@ -15,5 +15,4 @@ menuconfig GENWQE
 config GENWQE_PLATFORM_ERROR_RECOVERY
 	int "Use platform recovery procedures (0=off, 1=on)"
 	depends on GENWQE
-	default 1 if PPC64
 	default 0

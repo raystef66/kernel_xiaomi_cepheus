@@ -8,12 +8,6 @@ config SND_OPL3_LIB
 	select SND_HWDEP
 	select SND_SEQ_DEVICE if SND_SEQUENCER != n
 
-config SND_OPL4_LIB
-	tristate
-	select SND_TIMER
-	select SND_HWDEP
-	select SND_SEQ_DEVICE if SND_SEQUENCER != n
-
 # select SEQ stuff to min(SND_SEQUENCER,SND_XXX)
 config SND_OPL3_LIB_SEQ
 	def_tristate SND_SEQUENCER && SND_OPL3_LIB
@@ -21,7 +15,7 @@ config SND_OPL3_LIB_SEQ
 	select SND_SEQ_MIDI_EVENT
 
 config SND_OPL4_LIB_SEQ
-	def_tristate SND_SEQUENCER && SND_OPL4_LIB
+	def_tristate n
 	select SND_SEQ_MIDI_EMUL
 	select SND_SEQ_MIDI_EVENT
 
@@ -44,36 +38,6 @@ menuconfig SND_DRIVERS
 	  Support for generic sound devices.
   
 if SND_DRIVERS
-
-config SND_PCSP
-	tristate "PC-Speaker support (READ HELP!)"
-	depends on PCSPKR_PLATFORM && X86 && HIGH_RES_TIMERS
-	depends on INPUT
-	select SND_PCM
-	help
-	  If you don't have a sound card in your computer, you can include a
-	  driver for the PC speaker which allows it to act like a primitive
-	  sound card.
-	  This driver also replaces the pcspkr driver for beeps.
-
-	  You can compile this as a module which will be called snd-pcsp.
-
-	  WARNING: if you already have a soundcard, enabling this
-	  driver may lead to a problem. Namely, it may get loaded
-	  before the other sound driver of yours, making the
-	  pc-speaker a default sound device. Which is likely not
-	  what you want. To make this driver play nicely with other
-	  sound driver, you can add this in a configuration file under
-	  /etc/modprobe.d/ directory:
-	  options snd-pcsp index=2
-
-	  You don't need this driver if you only want your pc-speaker to beep.
-	  You don't need this driver if you have a tablet piezo beeper
-	  in your PC instead of the real speaker.
-
-	  Say N if you have a sound card.
-	  Say M if you don't.
-	  Say Y only if you really know what you do.
 
 config SND_DUMMY
 	tristate "Dummy (/dev/null) soundcard"
@@ -183,18 +147,6 @@ config SND_PORTMAN2X4
 
 	  To compile this driver as a module, choose M here: the module
 	  will be called snd-portman2x4.
-
-config SND_ML403_AC97CR
-	tristate "Xilinx ML403 AC97 Controller Reference"
-	depends on XILINX_VIRTEX
-	select SND_AC97_CODEC
-	help
-	  Say Y here to include support for the
-	  opb_ac97_controller_ref_v1_00_a ip core found in Xilinx's ML403
-	  reference design.
-
-	  To compile this driver as a module, choose M here: the module
-	  will be called snd-ml403_ac97cr.
 
 config SND_AC97_POWER_SAVE
 	bool "AC97 Power-Saving Mode"

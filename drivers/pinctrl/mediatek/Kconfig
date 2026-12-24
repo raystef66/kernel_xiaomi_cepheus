@@ -11,23 +11,20 @@ config PINCTRL_MTK
 # For ARMv7 SoCs
 config PINCTRL_MT2701
 	bool "Mediatek MT2701 pin control"
-	depends on MACH_MT7623 || MACH_MT2701 || COMPILE_TEST
+	depends on COMPILE_TEST
 	depends on OF
-	default MACH_MT2701
 	select PINCTRL_MTK
 
 config PINCTRL_MT8135
 	bool "Mediatek MT8135 pin control"
-	depends on MACH_MT8135 || COMPILE_TEST
+	depends on COMPILE_TEST
 	depends on OF
-	default MACH_MT8135
 	select PINCTRL_MTK
 
 config PINCTRL_MT8127
 	bool "Mediatek MT8127 pin control"
-	depends on MACH_MT8127 || COMPILE_TEST
+	depends on COMPILE_TEST
 	depends on OF
-	default MACH_MT8127
 	select PINCTRL_MTK
 
 # For ARMv8 SoCs

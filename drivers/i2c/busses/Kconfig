@@ -54,19 +54,6 @@ config I2C_AMD756
 	  This driver can also be built as a module.  If so, the module
 	  will be called i2c-amd756.
 
-config I2C_AMD756_S4882
-	tristate "SMBus multiplexing on the Tyan S4882"
-	depends on I2C_AMD756 && X86
-	help
-	  Enabling this option will add specific SMBus support for the Tyan
-	  S4882 motherboard.  On this 4-CPU board, the SMBus is multiplexed
-	  over 8 different channels, where the various memory module EEPROMs
-	  and temperature sensors live.  Saying yes here will give you access
-	  to these in addition to the trunk.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-amd756-s4882.
-
 config I2C_AMD8111
 	tristate "AMD 8111"
 	depends on PCI
@@ -79,7 +66,7 @@ config I2C_AMD8111
 
 config I2C_HIX5HD2
 	tristate "Hix5hd2 high-speed I2C driver"
-	depends on ARCH_HISI || ARCH_HIX5HD2 || COMPILE_TEST
+	depends on ARCH_HISI || COMPILE_TEST
 	help
 	  Say Y here to include support for the high-speed I2C controller
 	  used in HiSilicon hix5hd2 SoCs.
@@ -90,7 +77,6 @@ config I2C_HIX5HD2
 config I2C_I801
 	tristate "Intel 82801 (ICH/PCH)"
 	depends on PCI
-	select CHECK_SIGNATURE if X86 && DMI
 	select I2C_SMBUS
 	help
 	  If you say yes to this option, support will be included for the Intel
@@ -147,16 +133,6 @@ config I2C_ISCH
 	  This driver can also be built as a module. If so, the module
 	  will be called i2c-isch.
 
-config I2C_ISMT
-	tristate "Intel iSMT SMBus Controller"
-	depends on PCI && X86
-	help
-	  If you say yes to this option, support will be included for the Intel
-	  iSMT SMBus host controller interface.
-
-	  This driver can also be built as a module.  If so, the module will be
-	  called i2c-ismt.
-
 config I2C_PIIX4
 	tristate "Intel PIIX4 and compatible (ATI/AMD/Serverworks/Broadcom/SMSC)"
 	depends on PCI
@@ -207,19 +183,6 @@ config I2C_NFORCE2
 
 	  This driver can also be built as a module.  If so, the module
 	  will be called i2c-nforce2.
-
-config I2C_NFORCE2_S4985
-	tristate "SMBus multiplexing on the Tyan S4985"
-	depends on I2C_NFORCE2 && X86
-	help
-	  Enabling this option will add specific SMBus support for the Tyan
-	  S4985 motherboard.  On this 4-CPU board, the SMBus is multiplexed
-	  over 4 different channels, where the various memory module EEPROMs
-	  live.  Saying yes here will give you access to these in addition
-	  to the trunk.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-nforce2-s4985.
 
 config I2C_SIS5595
 	tristate "SiS 5595"
@@ -308,48 +271,11 @@ config I2C_SCMI
 
 endif # ACPI
 
-comment "Mac SMBus host controller drivers"
-	depends on PPC_CHRP || PPC_PMAC
-
-config I2C_HYDRA
-	tristate "CHRP Apple Hydra Mac I/O I2C interface"
-	depends on PCI && PPC_CHRP
-	select I2C_ALGOBIT
-	help
-	  This supports the use of the I2C interface in the Apple Hydra Mac
-	  I/O chip on some CHRP machines (e.g. the LongTrail).  Say Y if you
-	  have such a machine.
-
-	  This support is also available as a module.  If so, the module
-	  will be called i2c-hydra.
-
-config I2C_POWERMAC
-	tristate "Powermac I2C interface"
-	depends on PPC_PMAC
-	default y
-	help
-	  This exposes the various PowerMac i2c interfaces to the linux i2c
-	  layer and to userland. It is used by various drivers on the PowerMac
-	  platform, and should generally be enabled.
-
-	  This support is also available as a module.  If so, the module
-	  will be called i2c-powermac.
-
 comment "I2C system bus drivers (mostly embedded / system-on-chip)"
-
-config I2C_ALTERA
-	tristate "Altera Soft IP I2C"
-	depends on (ARCH_SOCFPGA || NIOS2) && OF
-	help
-	  If you say yes to this option, support will be included for the
-	  Altera Soft IP I2C interfaces on SoCFPGA and Nios2 architectures.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-altera.
 
 config I2C_ASPEED
 	tristate "Aspeed I2C Controller"
-	depends on ARCH_ASPEED || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  If you say yes to this option, support will be included for the
 	  Aspeed I2C controller.
@@ -357,38 +283,9 @@ config I2C_ASPEED
 	  This driver can also be built as a module.  If so, the module
 	  will be called i2c-aspeed.
 
-config I2C_AT91
-	tristate "Atmel AT91 I2C Two-Wire interface (TWI)"
-	depends on ARCH_AT91
-	help
-	  This supports the use of the I2C interface on Atmel AT91
-	  processors.
-
-	  A serious problem is that there is no documented way to issue
-	  repeated START conditions for more than two messages, as needed
-	  to support combined I2C messages.  Use the i2c-gpio driver
-	  unless your system can cope with this limitation.
-
-	  Caution! at91rm9200, at91sam9261, at91sam9260, at91sam9263 devices
-	  don't have clock stretching in transmission mode. For that reason,
-	  you can encounter underrun issues causing premature stop sendings if
-	  the latency to fill the transmission register is too long. If you
-	  are facing this situation, use the i2c-gpio driver.
-
-config I2C_AU1550
-	tristate "Au1550/Au1200/Au1300 SMBus interface"
-	depends on MIPS_ALCHEMY
-	help
-	  If you say yes to this option, support will be included for the
-	  Au1550/Au1200/Au1300 SMBus interface.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-au1550.
-
 config I2C_AXXIA
 	tristate "Axxia I2C controller"
-	depends on ARCH_AXXIA || COMPILE_TEST
-	default ARCH_AXXIA
+	depends on COMPILE_TEST
 	help
 	  Say yes if you want to support the I2C bus on Axxia platforms.
 
@@ -418,20 +315,9 @@ config I2C_BCM_IPROC
 
 	  If you don't know what to do here, say N.
 
-config I2C_BCM_KONA
-	tristate "BCM Kona I2C adapter"
-	depends on ARCH_BCM_MOBILE
-	default y
-	help
-	  If you say yes to this option, support will be included for the
-	  I2C interface on the Broadcom Kona family of processors.
-
-	  If you do not need KONA I2C interface, say N.
-
 config I2C_BRCMSTB
 	tristate "BRCM Settop/DSL I2C controller"
-	depends on ARCH_BRCMSTB || BMIPS_GENERIC || ARCH_BCM_63XX || \
-		   COMPILE_TEST
+	depends on ARCH_BRCMSTB || COMPILE_TEST
 	default y
 	help
 	  If you say yes to this option, support will be included for the
@@ -439,27 +325,9 @@ config I2C_BRCMSTB
 
 	  If you do not need I2C interface, say N.
 
-config I2C_BLACKFIN_TWI
-	tristate "Blackfin TWI I2C support"
-	depends on BLACKFIN
-	depends on !BF561 && !BF531 && !BF532 && !BF533
-	help
-	  This is the I2C bus driver for Blackfin on-chip TWI interface.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-bfin-twi.
-
-config I2C_BLACKFIN_TWI_CLK_KHZ
-	int "Blackfin TWI I2C clock (kHz)"
-	depends on I2C_BLACKFIN_TWI
-	range 21 400
-	default 50
-	help
-	  The unit of the TWI clock is kHz.
-
 config I2C_CADENCE
 	tristate "Cadence I2C Controller"
-	depends on ARCH_ZYNQ || ARM64 || XTENSA || COMPILE_TEST
+	depends on ARM64 || COMPILE_TEST
 	help
 	  Say yes here to select Cadence I2C Host Controller. This controller is
 	  e.g. used by Xilinx Zynq.
@@ -473,29 +341,6 @@ config I2C_CBUS_GPIO
 
 	  This driver can also be built as a module.  If so, the module
 	  will be called i2c-cbus-gpio.
-
-config I2C_CPM
-	tristate "Freescale CPM1 or CPM2 (MPC8xx/826x)"
-	depends on CPM1 || CPM2
-	help
-	  This supports the use of the I2C interface on Freescale
-	  processors with CPM1 or CPM2.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-cpm.
-
-config I2C_DAVINCI
-	tristate "DaVinci I2C driver"
-	depends on ARCH_DAVINCI || ARCH_KEYSTONE
-	help
-	  Support for TI DaVinci I2C controller driver.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-davinci.
-
-	  Please note that this driver might be needed to bring up other
-	  devices such as DaVinci NIC.
-	  For details please see http://www.ti.com/davinci
 
 config I2C_DESIGNWARE_CORE
 	tristate
@@ -533,37 +378,16 @@ config I2C_DESIGNWARE_PCI
 	  This driver can also be built as a module.  If so, the module
 	  will be called i2c-designware-pci.
 
-config I2C_DESIGNWARE_BAYTRAIL
-	bool "Intel Baytrail I2C semaphore support"
-	depends on ACPI
-	depends on (I2C_DESIGNWARE_PLATFORM=m && IOSF_MBI) || \
-		   (I2C_DESIGNWARE_PLATFORM=y && IOSF_MBI=y)
-	help
-	  This driver enables managed host access to the PMIC I2C bus on select
-	  Intel BayTrail platforms using the X-Powers AXP288 PMIC. It allows
-	  the host to request uninterrupted access to the PMIC's I2C bus from
-	  the platform firmware controlling it. You should say Y if running on
-	  a BayTrail system using the AXP288.
-
-config I2C_DIGICOLOR
-	tristate "Conexant Digicolor I2C driver"
-	depends on ARCH_DIGICOLOR
-	help
-	  Support for Conexant Digicolor SoCs (CX92755) I2C controller driver.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-digicolor.
-
 config I2C_EFM32
 	tristate "EFM32 I2C controller"
-	depends on ARCH_EFM32 || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  This driver supports the i2c block found in Energy Micro's EFM32
 	  SoCs.
 
 config I2C_EG20T
 	tristate "Intel EG20T PCH/LAPIS Semicon IOH(ML7213/ML7223/ML7831) I2C"
-	depends on PCI && (X86_32 || MIPS || COMPILE_TEST)
+	depends on PCI && COMPILE_TEST
 	help
 	  This driver is for PCH(Platform controller Hub) I2C of EG20T which
 	  is an IOH(Input/Output Hub) for x86 embedded processor.
@@ -599,31 +423,9 @@ config I2C_GPIO
 	  This is a very simple bitbanging I2C driver utilizing the
 	  arch-neutral GPIO API to control the SCL and SDA lines.
 
-config I2C_HIGHLANDER
-	tristate "Highlander FPGA SMBus interface"
-	depends on SH_HIGHLANDER
-	help
-	  If you say yes to this option, support will be included for
-	  the SMBus interface located in the FPGA on various Highlander
-	  boards, particularly the R0P7780LC0011RL and R0P7785LC0011RL
-	  FPGAs. This is wholly unrelated to the SoC I2C.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-highlander.
-
-config I2C_IBM_IIC
-	tristate "IBM PPC 4xx on-chip I2C interface"
-	depends on 4xx
-	help
-	  Say Y here if you want to use IIC peripheral found on
-	  embedded IBM PPC 4xx based systems.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-ibm_iic.
-
 config I2C_IMG
 	tristate "Imagination Technologies I2C SCB Controller"
-	depends on MIPS || METAG || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  Say Y here if you want to use the IMG I2C SCB controller,
 	  available on the TZ1090 and other IMG SoCs.
@@ -633,7 +435,7 @@ config I2C_IMG
 
 config I2C_IMX
 	tristate "IMX I2C interface"
-	depends on ARCH_MXC || ARCH_LAYERSCAPE || COLDFIRE
+	depends on ARCH_LAYERSCAPE
 	help
 	  Say Y here if you want to use the IIC bus controller on
 	  the Freescale i.MX/MXC, Layerscape or ColdFire processors.
@@ -643,7 +445,7 @@ config I2C_IMX
 
 config I2C_IMX_LPI2C
 	tristate "IMX Low Power I2C interface"
-	depends on ARCH_MXC || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
           Say Y here if you want to use the Low Power IIC bus controller
           on the Freescale i.MX processors.
@@ -651,19 +453,9 @@ config I2C_IMX_LPI2C
           This driver can also be built as a module. If so, the module
           will be called i2c-imx-lpi2c.
 
-config I2C_IOP3XX
-	tristate "Intel IOPx3xx and IXP4xx on-chip I2C interface"
-	depends on ARCH_IOP32X || ARCH_IOP33X || ARCH_IXP4XX || ARCH_IOP13XX
-	help
-	  Say Y here if you want to use the IIC bus controller on
-	  the Intel IOPx3xx I/O Processors or IXP4xx Network Processors.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-iop3xx.
-
 config I2C_JZ4780
 	tristate "JZ4780 I2C controller interface support"
-	depends on MACH_JZ4780 || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	 If you say yes to this option, support will be included for the
 	 Ingenic JZ4780 I2C controller.
@@ -682,7 +474,7 @@ config I2C_KEMPLD
 
 config I2C_LPC2K
 	tristate "I2C bus support for NXP LPC2K/LPC178x/18xx/43xx"
-	depends on OF && (ARCH_LPC18XX || COMPILE_TEST)
+	depends on OF && COMPILE_TEST
 	help
 	  This driver supports the I2C interface found several NXP
 	  devices including LPC2xxx, LPC178x/7x and LPC18xx/43xx.
@@ -697,17 +489,6 @@ config I2C_MESON
 	  If you say yes to this option, support will be included for the
 	  I2C interface on the Amlogic Meson family of SoCs.
 
-config I2C_MPC
-	tristate "MPC107/824x/85xx/512x/52xx/83xx/86xx"
-	depends on PPC
-	help
-	  If you say yes to this option, support will be included for the
-	  built-in I2C interface on the MPC107, Tsi107, MPC512x, MPC52xx,
-	  MPC8240, MPC8245, MPC83xx, MPC85xx and MPC8641 family processors.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-mpc.
-
 config I2C_MT65XX
 	tristate "MediaTek I2C adapter"
 	depends on ARCH_MEDIATEK || COMPILE_TEST
@@ -720,7 +501,7 @@ config I2C_MT65XX
 
 config I2C_MV64XXX
 	tristate "Marvell mv64xxx I2C Controller"
-	depends on MV64X60 || PLAT_ORION || ARCH_SUNXI || ARCH_MVEBU
+	depends on ARCH_SUNXI || ARCH_MVEBU
 	help
 	  If you say yes to this option, support will be included for the
 	  built-in I2C interface on the Marvell 64xxx line of host bridges.
@@ -728,17 +509,6 @@ config I2C_MV64XXX
 
 	  This driver can also be built as a module.  If so, the module
 	  will be called i2c-mv64xxx.
-
-config I2C_MXS
-	tristate "Freescale i.MX28 I2C interface"
-	depends on SOC_IMX28
-	select STMP_DEVICE
-	help
-	  Say Y here if you want to use the I2C bus controller on
-	  the Freescale i.MX28 processors.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-mxs.
 
 config I2C_NOMADIK
 	tristate "ST-Ericsson Nomadik/Ux500 I2C Controller"
@@ -758,22 +528,6 @@ config I2C_OCORES
 	  This driver can also be built as a module.  If so, the module
 	  will be called i2c-ocores.
 
-config I2C_OMAP
-	tristate "OMAP I2C adapter"
-	depends on ARCH_OMAP
-	default y if MACH_OMAP_H3 || MACH_OMAP_OSK
-	help
-	  If you say yes to this option, support will be included for the
-	  I2C interface on the Texas Instruments OMAP1/2 family of processors.
-	  Like OMAP1510/1610/1710/5912 and OMAP242x.
-	  For details see http://www.ti.com/omap.
-
-config I2C_PASEMI
-	tristate "PA Semi SMBus interface"
-	depends on PPC_PASEMI && PCI
-	help
-	  Supports the PA Semi PWRficient on-chip SMBus interfaces.
-
 config I2C_PCA_PLATFORM
 	tristate "PCA9564/PCA9665 as platform device"
 	select I2C_ALGOPCA
@@ -785,50 +539,20 @@ config I2C_PCA_PLATFORM
 	  This driver can also be built as a module.  If so, the module
 	  will be called i2c-pca-platform.
 
-config I2C_PMCMSP
-	tristate "PMC MSP I2C TWI Controller"
-	depends on PMC_MSP
-	help
-	  This driver supports the PMC TWI controller on MSP devices.
-
-	  This driver can also be built as module. If so, the module
-	  will be called i2c-pmcmsp.
-
-config I2C_PNX
-	tristate "I2C bus support for Philips PNX and NXP LPC targets"
-	depends on ARCH_LPC32XX
-	help
-	  This driver supports the Philips IP3204 I2C IP block master and/or
-	  slave controller
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-pnx.
-
-config I2C_PUV3
-	tristate "PKUnity v3 I2C bus support"
-	depends on UNICORE32 && ARCH_PUV3
-	select I2C_ALGOBIT
-	help
-	  This driver supports the I2C IP inside the PKUnity-v3 SoC.
-	  This I2C bus controller is under AMBA/AXI bus.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-puv3.
-
 config I2C_PXA
 	tristate "Intel PXA2XX I2C adapter"
-	depends on ARCH_PXA || ARCH_MMP || ARCH_MVEBU || (X86_32 && PCI && OF)
+	depends on ARCH_MVEBU
 	help
 	  If you have devices in the PXA I2C bus, say yes to this option.
 	  This driver can also be built as a module.  If so, the module
 	  will be called i2c-pxa.
 
 config I2C_PXA_PCI
-	def_bool I2C_PXA && X86_32 && PCI && OF
+	def_bool n
 
 config I2C_PXA_SLAVE
 	bool "Intel PXA2XX I2C Slave comms support"
-	depends on I2C_PXA && !X86_32
+	depends on I2C_PXA
 	help
 	  Support I2C slave mode communications on the PXA I2C bus.  This
 	  is necessary for systems where the PXA may be a target on the
@@ -888,15 +612,6 @@ config I2C_S3C2410
 	  Say Y here to include support for I2C controller in the
 	  Samsung SoCs.
 
-config I2C_SH7760
-	tristate "Renesas SH7760 I2C Controller"
-	depends on CPU_SUBTYPE_SH7760
-	help
-	  This driver supports the 2 I2C interfaces on the Renesas SH7760.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-sh7760.
-
 config I2C_SH_MOBILE
 	tristate "SuperH Mobile I2C Controller"
 	depends on HAS_DMA
@@ -920,16 +635,6 @@ config I2C_SIMTEC
 	  This driver can also be built as a module. If so, the module
 	  will be called i2c-simtec.
 
-config I2C_SIRF
-	tristate "CSR SiRFprimaII I2C interface"
-	depends on ARCH_SIRF
-	help
-	  If you say yes to this option, support will be included for the
-	  CSR SiRFprimaII I2C interface.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-sirf.
-
 config I2C_SPRD
 	bool "Spreadtrum I2C interface"
 	depends on I2C=y && ARCH_SPRD
@@ -937,19 +642,9 @@ config I2C_SPRD
 	  If you say yes to this option, support will be included for the
 	  Spreadtrum I2C interface.
 
-config I2C_ST
-	tristate "STMicroelectronics SSC I2C support"
-	depends on ARCH_STI
-	help
-	  Enable this option to add support for STMicroelectronics SoCs
-	  hardware SSC (Synchronous Serial Controller) as an I2C controller.
-
-	  This driver can also be built as module. If so, the module
-	  will be called i2c-st.
-
 config I2C_STM32F4
 	tristate "STMicroelectronics STM32F4 I2C support"
-	depends on ARCH_STM32 || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  Enable this option to add support for STM32 I2C controller embedded
 	  in STM32F4 SoCs.
@@ -959,7 +654,7 @@ config I2C_STM32F4
 
 config I2C_STM32F7
 	tristate "STMicroelectronics STM32F7 I2C support"
-	depends on ARCH_STM32 || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  Enable this option to add support for STM32 I2C controller embedded
 	  in STM32F7 SoCs.
@@ -967,23 +662,10 @@ config I2C_STM32F7
 	  This driver can also be built as module. If so, the module
 	  will be called i2c-stm32f7.
 
-config I2C_STU300
-	tristate "ST Microelectronics DDC I2C interface"
-	depends on MACH_U300
-	default y if MACH_U300
-	help
-	  If you say yes to this option, support will be included for the
-	  I2C interface from ST Microelectronics simply called "DDC I2C"
-	  supporting both I2C and DDC, used in e.g. the U300 series
-	  mobile platforms.
-
-	  This driver can also be built as a module. If so, the module
-	  will be called i2c-stu300.
-
 config I2C_SUN6I_P2WI
 	tristate "Allwinner sun6i internal P2WI controller"
 	depends on RESET_CONTROLLER
-	depends on MACH_SUN6I || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  If you say yes to this option, support will be included for the
 	  P2WI (Push/Pull 2 Wire Interface) controller embedded in some sunxi
@@ -1030,7 +712,7 @@ config I2C_UNIPHIER_F
 
 config I2C_VERSATILE
 	tristate "ARM Versatile/Realview I2C bus support"
-	depends on ARCH_MPS2 || ARCH_VERSATILE || ARCH_REALVIEW || ARCH_VEXPRESS || COMPILE_TEST
+	depends on COMPILE_TEST
 	select I2C_ALGOBIT
 	help
 	  Say yes if you want to support the I2C serial bus on ARMs Versatile
@@ -1038,26 +720,6 @@ config I2C_VERSATILE
 
 	  This driver can also be built as a module.  If so, the module
 	  will be called i2c-versatile.
-
-config I2C_WMT
-	tristate "Wondermedia WM8xxx SoC I2C bus support"
-	depends on ARCH_VT8500
-	help
-	  Say yes if you want to support the I2C bus on Wondermedia 8xxx-series
-	  SoCs.
-
-	  This driver can also be built as a module. If so, the module will be
-	  called i2c-wmt.
-
-config I2C_OCTEON
-	tristate "Cavium OCTEON I2C bus support"
-	depends on CAVIUM_OCTEON_SOC
-	help
-	  Say yes if you want to support the I2C serial bus on Cavium
-	  OCTEON SOC.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-octeon.
 
 config I2C_THUNDERX
 	tristate "Cavium ThunderX I2C bus support"
@@ -1080,19 +742,9 @@ config I2C_XILINX
 	  This driver can also be built as a module.  If so, the module
 	  will be called xilinx_i2c.
 
-config I2C_XLR
-	tristate "Netlogic XLR and Sigma Designs I2C support"
-	depends on CPU_XLR || ARCH_TANGO
-	help
-	  This driver enables support for the on-chip I2C interface of
-	  the Netlogic XLR/XLS MIPS processors and Sigma Designs SOCs.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-xlr.
-
 config I2C_XLP9XX
 	tristate "XLP9XX I2C support"
-	depends on CPU_XLP || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  This driver enables support for the on-chip I2C interface of
 	  the Broadcom XLP9xx/XLP5xx MIPS and Vulcan ARM64 processors.
@@ -1233,16 +885,6 @@ config I2C_VIPERBOARD
 
 comment "Other I2C/SMBus bus drivers"
 
-config I2C_ACORN
-	tristate "Acorn IOC/IOMD I2C bus support"
-	depends on ARCH_ACORN
-	default y
-	select I2C_ALGOBIT
-	help
-	  Say yes if you want to support the I2C bus on Acorn platforms.
-
-	  If you don't know, say Y.
-
 config I2C_ELEKTOR
 	tristate "Elektor ISA card"
 	depends on ISA && HAS_IOPORT_MAP && BROKEN_ON_SMP
@@ -1253,17 +895,6 @@ config I2C_ELEKTOR
 
 	  This support is also available as a module.  If so, the module
 	  will be called i2c-elektor.
-
-config I2C_MLXCPLD
-	tristate "Mellanox I2C driver"
-	depends on X86_64
-	help
-	  This exposes the Mellanox platform I2C busses to the linux I2C layer
-	  for X86 based systems.
-	  Controller is implemented as CPLD logic.
-
-	  This driver can also be built as a module. If so, the module will be
-	  called as i2c-mlxcpld.
 
 config I2C_PCA_ISA
 	tristate "PCA9564/PCA9665 on an ISA bus"
@@ -1282,12 +913,6 @@ config I2C_PCA_ISA
 	  delays when I2C/SMBus chip drivers are loaded (e.g. at boot
 	  time).  If unsure, say N.
 
-config I2C_SIBYTE
-	tristate "SiByte SMBus interface"
-	depends on SIBYTE_SB1xxx_SOC
-	help
-	  Supports the SiByte SOC on-chip I2C interfaces (2 channels).
-
 config I2C_CROS_EC_TUNNEL
 	tristate "ChromeOS EC tunnel I2C bus"
 	depends on MFD_CROS_EC
@@ -1305,29 +930,6 @@ config I2C_XGENE_SLIMPRO
 	  co-processor. The I2C device access the I2C bus via the X-Gene
 	  to SLIMpro (On chip coprocessor) mailbox mechanism.
 	  If unsure, say N.
-
-config SCx200_ACB
-	tristate "Geode ACCESS.bus support"
-	depends on X86_32 && PCI
-	help
-	  Enable the use of the ACCESS.bus controllers on the Geode SCx200 and
-	  SC1100 processors and the CS5535 and CS5536 Geode companion devices.
-
-	  If you don't know what to do here, say N.
-
-	  This support is also available as a module.  If so, the module
-	  will be called scx200_acb.
-
-config I2C_OPAL
-	tristate "IBM OPAL I2C driver"
-	depends on PPC_POWERNV
-	default y
-	help
-	  This exposes the PowerNV platform i2c busses to the linux i2c layer,
-	  the driver is based on the OPAL interfaces.
-
-	  This driver can also be built as a module. If so, the module will be
-	  called as i2c-opal.
 
 config I2C_MSM_V2
         tristate "I2C_MSM_V2"

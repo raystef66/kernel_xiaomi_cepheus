@@ -4,12 +4,11 @@
 
 config PINCTRL_BCM281XX
 	bool "Broadcom BCM281xx pinctrl driver"
-	depends on OF && (ARCH_BCM_MOBILE || COMPILE_TEST)
+	depends on OF && COMPILE_TEST
 	select PINMUX
 	select PINCONF
 	select GENERIC_PINCONF
 	select REGMAP_MMIO
-	default ARCH_BCM_MOBILE
 	help
 	  Say Y here to support Broadcom BCM281xx pinctrl driver, which is used
 	  for the BCM281xx SoC family, including BCM11130, BCM11140, BCM11351,
@@ -60,11 +59,10 @@ config PINCTRL_IPROC_GPIO
 
 config PINCTRL_CYGNUS_MUX
 	bool "Broadcom Cygnus IOMUX driver"
-	depends on (ARCH_BCM_CYGNUS || COMPILE_TEST)
+	depends on COMPILE_TEST
 	depends on OF
 	select PINMUX
 	select GENERIC_PINCONF
-	default ARCH_BCM_CYGNUS
 	help
 	  Say yes here to enable the Broadcom Cygnus IOMUX driver.
 
@@ -74,11 +72,10 @@ config PINCTRL_CYGNUS_MUX
 
 config PINCTRL_NSP_GPIO
 	bool "Broadcom NSP GPIO (with PINCONF) driver"
-	depends on OF_GPIO && (ARCH_BCM_NSP || COMPILE_TEST)
+	depends on OF_GPIO && COMPILE_TEST
 	select GPIOLIB_IRQCHIP
 	select PINCONF
 	select GENERIC_PINCONF
-	default ARCH_BCM_NSP
 	help
 	  Say yes here to enable the Broadcom NSP GPIO driver.
 
@@ -104,11 +101,10 @@ config PINCTRL_NS2_MUX
 
 config PINCTRL_NSP_MUX
 	bool "Broadcom NSP IOMUX driver"
-	depends on (ARCH_BCM_NSP || COMPILE_TEST)
+	depends on COMPILE_TEST
 	depends on OF
 	select PINMUX
 	select GENERIC_PINCONF
-	default ARCH_BCM_NSP
 	help
 	  Say yes here to enable the Broadcom NSP SOC IOMUX driver.
 

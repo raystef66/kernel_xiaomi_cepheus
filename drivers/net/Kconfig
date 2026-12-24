@@ -3,7 +3,6 @@
 #
 
 menuconfig NETDEVICES
-	default y if UML
 	depends on NET
 	bool "Network device support"
 	---help---
@@ -145,7 +144,6 @@ config MACVTAP
 	  To compile this driver as a module, choose M here: the module
 	  will be called macvtap.
 
-
 config IPVLAN
     tristate "IP-VLAN support"
     depends on INET
@@ -272,20 +270,6 @@ config RMNET_IPLO
 	   rmnet_iplo supports most of the IOCTL's which will be defined by
 	   a physical device which uses rmnet_data. rmnet_iplo will
 	   loopback any data which is sent to it.
-
-config RIONET
-	tristate "RapidIO Ethernet over messaging driver support"
-	depends on RAPIDIO
-
-config RIONET_TX_SIZE
-	int "Number of outbound queue entries"
-	depends on RIONET
-	default "128"
-
-config RIONET_RX_SIZE
-	int "Number of inbound queue entries"
-	depends on RIONET
-	default "128"
 
 config TUN
 	tristate "Universal TUN/TAP device driver support"
@@ -424,8 +408,6 @@ source "drivers/net/ppp/Kconfig"
 
 source "drivers/net/slip/Kconfig"
 
-source "drivers/s390/net/Kconfig"
-
 source "drivers/net/usb/Kconfig"
 
 source "drivers/net/wireless/Kconfig"
@@ -478,9 +460,7 @@ config XEN_NETDEV_BACKEND
 config VMXNET3
 	tristate "VMware VMXNET3 ethernet driver"
 	depends on PCI && INET
-	depends on !(PAGE_SIZE_64KB || ARM64_64K_PAGES || \
-		     IA64_PAGE_SIZE_64KB || MICROBLAZE_64K_PAGES || \
-		     PARISC_PAGE_SIZE_64KB || PPC_64K_PAGES)
+	depends on !ARM64_64K_PAGES
 	help
 	  This driver supports VMware's vmxnet3 virtual ethernet NIC.
 	  To compile this driver as a module, choose M here: the
@@ -492,7 +472,5 @@ config FUJITSU_ES
 	help
 	  This driver provides support for Extended Socket network device
           on Extended Partitioning of FUJITSU PRIMEQUEST 2000 E2 series.
-
-source "drivers/net/hyperv/Kconfig"
 
 endif # NETDEVICES

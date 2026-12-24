@@ -3,7 +3,6 @@
 #
 config ARMADA375_USBCLUSTER_PHY
 	bool "Armada 375 USB cluster PHY support" if COMPILE_TEST
-	default y if MACH_ARMADA_375
 	depends on OF && HAS_IOMEM
 	select GENERIC_PHY
 
@@ -31,12 +30,6 @@ config PHY_MVEBU_CP110_COMPHY
 	  shared serdes PHYs on Marvell Armada 7k/8k (in the CP110). Its serdes
 	  lanes can be used by various controllers (Ethernet, sata, usb,
 	  PCIe...).
-
-config PHY_MVEBU_SATA
-	def_bool y
-	depends on ARCH_DOVE || MACH_DOVE || MACH_KIRKWOOD
-	depends on OF
-	select GENERIC_PHY
 
 config PHY_PXA_28NM_HSIC
 	tristate "Marvell USB HSIC 28nm PHY Driver"

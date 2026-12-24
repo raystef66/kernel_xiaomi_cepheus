@@ -11,7 +11,6 @@ if TTY
 
 config VT
 	bool "Virtual terminal" if EXPERT
-	depends on !S390 && !UML
 	select INPUT
 	default y
 	---help---
@@ -80,7 +79,7 @@ config VT_CONSOLE_SLEEP
 
 config HW_CONSOLE
 	bool
-	depends on VT && !UML
+	depends on VT
 	default y
 
 config VT_HW_CONSOLE_BINDING
@@ -140,7 +139,6 @@ config LEGACY_PTYS
 	  security.  This option enables these legacy devices; on most
 	  systems, it is safe to say N.
 
-
 config LEGACY_PTY_COUNT
 	int "Maximum number of legacy PTY in use"
 	depends on LEGACY_PTYS
@@ -153,19 +151,6 @@ config LEGACY_PTY_COUNT
 
 	  When not in use, each legacy PTY occupies 12 bytes on 32-bit
 	  architectures and 24 bytes on 64-bit architectures.
-
-config BFIN_JTAG_COMM
-	tristate "Blackfin JTAG Communication"
-	depends on BLACKFIN
-	help
-	  Add support for emulating a TTY device over the Blackfin JTAG.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called bfin_jtag_comm.
-
-config BFIN_JTAG_COMM_CONSOLE
-	bool "Console on Blackfin JTAG"
-	depends on BFIN_JTAG_COMM=y
 
 config SERIAL_NONSTANDARD
 	bool "Non-standard serial port support"
@@ -250,19 +235,6 @@ config MOXA_SMARTIO
 
 	  This driver can also be built as a module. The module will be called
 	  mxser. If you want to do that, say M here.
-
-config SYNCLINK
-	tristate "Microgate SyncLink card support"
-	depends on SERIAL_NONSTANDARD && PCI && ISA_DMA_API
-	help
-	  Provides support for the SyncLink ISA and PCI multiprotocol serial
-	  adapters. These adapters support asynchronous and HDLC bit
-	  synchronous communication up to 10Mbps (PCI adapter).
-
-	  This driver can only be built as a module ( = code which can be
-	  inserted in and removed from the running kernel whenever you want).
-	  The module will be called synclink.  If you want to do that, say M
-	  here.
 
 config SYNCLINKMP
 	tristate "SyncLink Multiport support"
@@ -357,41 +329,6 @@ config TRACE_SINK
 	  If you select this option, you need to select
 	  "Trace data router for MIPI P1149.7 cJTAG standard".
 
-config PPC_EPAPR_HV_BYTECHAN
-	bool "ePAPR hypervisor byte channel driver"
-	depends on PPC
-	select EPAPR_PARAVIRT
-	help
-	  This driver creates /dev entries for each ePAPR hypervisor byte
-	  channel, thereby allowing applications to communicate with byte
-	  channels as if they were serial ports.
-
-config PPC_EARLY_DEBUG_EHV_BC
-	bool "Early console (udbg) support for ePAPR hypervisors"
-	depends on PPC_EPAPR_HV_BYTECHAN=y
-	help
-	  Select this option to enable early console (a.k.a. "udbg") support
-	  via an ePAPR byte channel.  You also need to choose the byte channel
-	  handle below.
-
-config PPC_EARLY_DEBUG_EHV_BC_HANDLE
-	int "Byte channel handle for early console (udbg)"
-	depends on PPC_EARLY_DEBUG_EHV_BC
-	default 0
-	help
-	  If you want early console (udbg) output through a byte channel,
-	  specify the handle of the byte channel to use.
-
-	  For this to work, the byte channel driver must be compiled
-	  in-kernel, not as a module.
-
-	  Note that only one early console driver can be enabled, so don't
-	  enable any others if you enable this one.
-
-	  If the number you specify is not a valid byte channel handle, then
-	  there simply will be no early console output.  This is true also
-	  if you don't boot under a hypervisor at all.
-
 config GOLDFISH_TTY
 	tristate "Goldfish TTY Driver"
 	depends on GOLDFISH
@@ -404,72 +341,6 @@ config GOLDFISH_TTY_EARLY_CONSOLE
 	bool
 	default y if GOLDFISH_TTY=y
 	select SERIAL_EARLYCON
-
-config DA_TTY
-	bool "DA TTY"
-	depends on METAG_DA
-	select SERIAL_NONSTANDARD
-	help
-	  This enables a TTY on a Dash channel.
-
-config DA_CONSOLE
-	bool "DA Console"
-	depends on DA_TTY
-	help
-	  This enables a console on a Dash channel.
-
-config MIPS_EJTAG_FDC_TTY
-	bool "MIPS EJTAG Fast Debug Channel TTY"
-	depends on MIPS_CDMM
-	help
-	  This enables a TTY and console on the MIPS EJTAG Fast Debug Channels,
-	  if they are present. This can be useful when working with an EJTAG
-	  probe which supports it, to get console output and a login prompt via
-	  EJTAG without needing to connect a serial cable.
-
-	  TTY devices are named e.g. ttyFDC3c2 (for FDC channel 2 of the FDC on
-	  CPU3).
-
-	  The console can be enabled with console=fdc1 (for FDC channel 1 on all
-	  CPUs). Do not use the console unless there is a debug probe attached
-	  to drain the FDC TX FIFO.
-
-	  If unsure, say N.
-
-config MIPS_EJTAG_FDC_EARLYCON
-	bool "Early FDC console"
-	depends on MIPS_EJTAG_FDC_TTY
-	help
-	  This registers a console on FDC channel 1 very early during boot (from
-	  MIPS arch code). This is useful for bring-up and debugging early boot
-	  issues.
-
-	  Do not enable unless there is a debug probe attached to drain the FDC
-	  TX FIFO.
-
-	  If unsure, say N.
-
-config MIPS_EJTAG_FDC_KGDB
-	bool "Use KGDB over an FDC channel"
-	depends on MIPS_EJTAG_FDC_TTY && KGDB
-	default y
-	help
-          This enables the use of KGDB over an FDC channel, allowing KGDB to be
-          used remotely or when a serial port isn't available.
-
-config MIPS_EJTAG_FDC_KGDB_CHAN
-	int "KGDB FDC channel"
-	depends on MIPS_EJTAG_FDC_KGDB
-	range 2 15
-	default 3
-	help
-	  FDC channel number to use for KGDB.
-
-config VCC
-	tristate "Sun Virtual Console Concentrator"
-	depends on SUN_LDOMS
-	help
-	  Support for Sun logical domain consoles.
 
 config OKL4_VTTY
 	bool "Virtual TTY on the OKL4 Microvisor"

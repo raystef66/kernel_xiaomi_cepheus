@@ -53,7 +53,7 @@ config AD525X_DPOT_SPI
 
 config ATMEL_TCLIB
 	bool "Atmel AT32/AT91 Timer/Counter Library"
-	depends on (AVR32 || ARCH_AT91)
+	depends on AVR32
 	help
 	  Select this if you want a library to allocate the Timer/Counter
 	  blocks found on many Atmel processors.  This facilitates using
@@ -92,28 +92,6 @@ config DUMMY_IRQ
 	  The sole purpose of this module is to help with debugging of systems on
 	  which spurious IRQs would happen on disabled IRQ vector.
 
-config IBM_ASM
-	tristate "Device driver for IBM RSA service processor"
-	depends on X86 && PCI && INPUT
-	depends on SERIAL_8250 || SERIAL_8250=n
-	---help---
-	  This option enables device driver support for in-band access to the
-	  IBM RSA (Condor) service processor in eServer xSeries systems.
-	  The ibmasm device driver allows user space application to access
-	  ASM (Advanced Systems Management) functions on the service
-	  processor. The driver is meant to be used in conjunction with
-	  a user space API.
-	  The ibmasm driver also enables the OS to use the UART on the
-	  service processor board as a regular serial port. To make use of
-	  this feature serial driver support (CONFIG_SERIAL_8250) must be
-	  enabled.
-
-	  WARNING: This software may not be supported or function
-	  correctly on your IBM server. Please consult the IBM ServerProven
-	  website <http://www-03.ibm.com/systems/info/x86servers/serverproven/compat/us/>
-	  for information on the specific driver level and support statement
-	  for your IBM server.
-
 config PHANTOM
 	tristate "Sensable PHANToM (PCI)"
 	depends on PCI
@@ -127,7 +105,7 @@ config PHANTOM
 
 config INTEL_MID_PTI
 	tristate "Parallel Trace Interface for MIPI P1149.7 cJTAG standard"
-	depends on PCI && TTY && (X86_INTEL_MID || COMPILE_TEST)
+	depends on PCI && TTY && COMPILE_TEST
 	default n
 	help
 	  The PTI (Parallel Trace Interface) driver directs
@@ -192,7 +170,7 @@ config ICS932S401
 
 config ATMEL_SSC
 	tristate "Device driver for Atmel SSC peripheral"
-	depends on HAS_IOMEM && (AVR32 || ARCH_AT91 || COMPILE_TEST)
+	depends on HAS_IOMEM && (AVR32 || COMPILE_TEST)
 	---help---
 	  This option enables device driver support for Atmel Synchronized
 	  Serial Communication peripheral (SSC).
@@ -210,53 +188,6 @@ config ENCLOSURE_SERVICES
 	  contain storage devices).  You also need either a host
 	  driver (SCSI/ATA) which supports enclosures
 	  or a SCSI enclosure device (SES) to use these services.
-
-config SGI_XP
-	tristate "Support communication between SGI SSIs"
-	depends on NET
-	depends on (IA64_GENERIC || IA64_SGI_SN2 || IA64_SGI_UV || X86_UV) && SMP
-	select IA64_UNCACHED_ALLOCATOR if IA64_GENERIC || IA64_SGI_SN2
-	select GENERIC_ALLOCATOR if IA64_GENERIC || IA64_SGI_SN2
-	select SGI_GRU if X86_64 && SMP
-	---help---
-	  An SGI machine can be divided into multiple Single System
-	  Images which act independently of each other and have
-	  hardware based memory protection from the others.  Enabling
-	  this feature will allow for direct communication between SSIs
-	  based on a network adapter and DMA messaging.
-
-config CS5535_MFGPT
-	tristate "CS5535/CS5536 Geode Multi-Function General Purpose Timer (MFGPT) support"
-	depends on MFD_CS5535
-	default n
-	help
-	  This driver provides access to MFGPT functionality for other
-	  drivers that need timers.  MFGPTs are available in the CS5535 and
-	  CS5536 companion chips that are found in AMD Geode and several
-	  other platforms.  They have a better resolution and max interval
-	  than the generic PIT, and are suitable for use as high-res timers.
-	  You probably don't want to enable this manually; other drivers that
-	  make use of it should enable it.
-
-config CS5535_MFGPT_DEFAULT_IRQ
-	int
-	depends on CS5535_MFGPT
-	default 7
-	help
-	  MFGPTs on the CS5535 require an interrupt.  The selected IRQ
-	  can be overridden as a module option as well as by driver that
-	  use the cs5535_mfgpt_ API; however, different architectures might
-	  want to use a different IRQ by default.  This is here for
-	  architectures to set as necessary.
-
-config CS5535_CLOCK_EVENT_SRC
-	tristate "CS5535/CS5536 high-res timer (MFGPT) events"
-	depends on GENERIC_CLOCKEVENTS && CS5535_MFGPT
-	help
-	  This driver provides a clock event source based on the MFGPT
-	  timer(s) in the CS5535 and CS5536 companion chips.
-	  MFGPTs have a better resolution and max interval than the
-	  generic PIT, and are suitable for use as high-res timers.
 
 config HP_ILO
 	tristate "Channel interface driver for the HP iLO processor"
@@ -281,29 +212,6 @@ config QCOM_COINCELL
 	  charge a coincell battery or backup capacitor which is used
 	  to maintain PMIC register and RTC state in the absence of
 	  external power.
-
-config SGI_GRU
-	tristate "SGI GRU driver"
-	depends on X86_UV && SMP
-	default n
-	select MMU_NOTIFIER
-	---help---
-	The GRU is a hardware resource located in the system chipset. The GRU
-	contains memory that can be mmapped into the user address space. This memory is
-	used to communicate with the GRU to perform functions such as load/store,
-	scatter/gather, bcopy, AMOs, etc.  The GRU is directly accessed by user
-	instructions using user virtual addresses. GRU instructions (ex., bcopy) use
-	user virtual addresses for operands.
-
-	If you are not running on a SGI UV system, say N.
-
-config SGI_GRU_DEBUG
-	bool  "SGI GRU driver debug"
-	depends on SGI_GRU
-	default n
-	---help---
-	This option enables additional debugging code for the SGI GRU driver.
-	If you are unsure, say N.
 
 config APDS9802ALS
 	tristate "Medfield Avago APDS9802 ALS Sensor module"
@@ -383,16 +291,6 @@ config DS1682
 	  This driver can also be built as a module.  If so, the module
 	  will be called ds1682.
 
-config SPEAR13XX_PCIE_GADGET
-	bool "PCIe gadget support for SPEAr13XX platform"
-	depends on ARCH_SPEAR13XX && BROKEN
-	default n
-	help
-	 This option enables gadget support for PCIe controller. If
-	 board file defines any controller as PCIe endpoint then a sysfs
-	 entry will be created for that controller. User can use these
-	 sysfs node to configure PCIe EP as per his requirements.
-
 config TI_DAC7512
 	tristate "Texas Instruments DAC7512"
 	depends on SPI && SYSFS
@@ -403,26 +301,10 @@ config TI_DAC7512
 	  This driver can also be built as a module. If so, the module
 	  will be called ti_dac7512.
 
-config VMWARE_BALLOON
-	tristate "VMware Balloon Driver"
-	depends on VMWARE_VMCI && X86 && HYPERVISOR_GUEST
-	help
-	  This is VMware physical memory management driver which acts
-	  like a "balloon" that can be inflated to reclaim physical pages
-	  by reserving them in the guest and invalidating them in the
-	  monitor, freeing up the underlying machine pages so they can
-	  be allocated to other guests. The balloon can also be deflated
-	  to allow the guest to use more physical memory.
-
-	  If unsure, say N.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called vmw_balloon.
-
 config PCH_PHUB
 	tristate "Intel EG20T PCH/LAPIS Semicon IOH(ML7213/ML7223/ML7831) PHUB"
 	select GENERIC_NET_UTILS
-	depends on PCI && (X86_32 || MIPS || COMPILE_TEST)
+	depends on PCI && COMPILE_TEST
 	help
 	  This driver is for PCH(Platform controller Hub) PHUB(Packet Hub) of
 	  Intel Topcliff which is an IOH(Input/Output Hub) for x86 embedded
@@ -464,14 +346,10 @@ config SRAM
 	bool "Generic on-chip SRAM driver"
 	depends on HAS_IOMEM
 	select GENERIC_ALLOCATOR
-	select SRAM_EXEC if ARM
 	help
 	  This driver allows you to declare a memory region to be managed by
 	  the genalloc API. It is supposed to be used for small on-chip SRAM
 	  areas found on many SoCs.
-
-config SRAM_EXEC
-	bool
 
 config HDCP_QSEECOM
 	tristate "QTI High-Bandwidth Digital Content Protection Module"
@@ -508,7 +386,7 @@ config VEXPRESS_SYSCFG
 	  of generating transactions on this bus.
 
 config ASPEED_LPC_CTRL
-	depends on (ARCH_ASPEED || COMPILE_TEST) && REGMAP && MFD_SYSCON
+	depends on COMPILE_TEST && REGMAP && MFD_SYSCON
 	tristate "Aspeed ast2400/2500 HOST LPC to BMC bridge control"
 	---help---
 	  Control Aspeed ast2400/2500 HOST LPC to BMC mappings through
@@ -517,7 +395,7 @@ config ASPEED_LPC_CTRL
 
 config ASPEED_LPC_SNOOP
 	tristate "Aspeed ast2500 HOST LPC snoop support"
-	depends on (ARCH_ASPEED || COMPILE_TEST) && REGMAP && MFD_SYSCON
+	depends on COMPILE_TEST && REGMAP && MFD_SYSCON
 	help
 	  Provides a driver to control the LPC snoop interface which
 	  allows the BMC to listen on and save the data written by
@@ -601,8 +479,6 @@ source "drivers/misc/cb710/Kconfig"
 source "drivers/misc/ti-st/Kconfig"
 source "drivers/misc/lis3lv02d/Kconfig"
 source "drivers/misc/altera-stapl/Kconfig"
-source "drivers/misc/mei/Kconfig"
-source "drivers/misc/vmw_vmci/Kconfig"
 source "drivers/misc/mic/Kconfig"
 source "drivers/misc/genwqe/Kconfig"
 source "drivers/misc/echo/Kconfig"

@@ -5,8 +5,7 @@
 config NET_VENDOR_BROADCOM
 	bool "Broadcom devices"
 	default y
-	depends on (SSB_POSSIBLE && HAS_DMA) || PCI || BCM63XX || \
-		   SIBYTE_SB1xxx_SOC
+	depends on SSB_POSSIBLE && HAS_DMA || PCI
 	---help---
 	  If you have a network (Ethernet) chipset belonging to this class,
 	  say Y.
@@ -50,15 +49,6 @@ config B44_PCI
 	depends on B44_PCI_AUTOSELECT && B44_PCICORE_AUTOSELECT
 	default y
 
-config BCM63XX_ENET
-	tristate "Broadcom 63xx internal mac support"
-	depends on BCM63XX
-	select MII
-	select PHYLIB
-	help
-	  This driver supports the ethernet MACs in the Broadcom 63xx
-	  MIPS chipset family (BCM63XX).
-
 config BCMGENET
 	tristate "Broadcom GENET internal MAC support"
 	depends on OF && HAS_IOMEM
@@ -93,19 +83,6 @@ config CNIC
 
 	  To compile this driver as a module, choose M here: the module
 	  will be called cnic.  This is recommended.
-
-config SB1250_MAC
-	tristate "SB1250 Gigabit Ethernet support"
-	depends on SIBYTE_SB1xxx_SOC
-	select PHYLIB
-	---help---
-	  This driver supports Gigabit Ethernet interfaces based on the
-	  Broadcom SiByte family of System-On-a-Chip parts.  They include
-	  the BCM1120, BCM1125, BCM1125H, BCM1250, BCM1255, BCM1280, BCM1455
-	  and BCM1480 chips.
-
-	  To compile this driver as a module, choose M here: the module
-	  will be called sb1250-mac.
 
 config TIGON3
 	tristate "Broadcom Tigon3 support"
@@ -158,7 +135,7 @@ config BGMAC_BCMA
 	tristate "Broadcom iProc GBit BCMA support"
 	depends on BCMA && BCMA_HOST_SOC
 	depends on HAS_DMA
-	depends on BCM47XX || ARCH_BCM_5301X || COMPILE_TEST
+	depends on COMPILE_TEST
 	select BGMAC
 	select PHYLIB
 	select FIXED_PHY

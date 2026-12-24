@@ -27,13 +27,6 @@ config LCD_CLASS_DEVICE
 
 if LCD_CLASS_DEVICE
 
-config LCD_CORGI
-	tristate "LCD Panel support for SHARP corgi/spitz model"
-	depends on SPI_MASTER && PXA_SHARPSL && BACKLIGHT_CLASS_DEVICE
-	help
-	  Say y here to support the LCD panels usually found on SHARP
-	  corgi (C7x0) and spitz (Cxx00) models.
-
 config LCD_L4F00242T03
 	tristate "Epson L4F00242T03 LCD"
 	depends on SPI_MASTER
@@ -95,21 +88,6 @@ config LCD_PLATFORM
 	help
 	  This driver provides a platform-device registered LCD power
 	  control interface.
-
-config LCD_TOSA
-	tristate "Sharp SL-6000 LCD Driver"
-	depends on I2C && SPI && MACH_TOSA
-	help
-	  If you have an Sharp SL-6000 Zaurus say Y to enable a driver
-	  for its LCD.
-
-config LCD_HP700
-	tristate "HP Jornada 700 series LCD Driver"
-	depends on SA1100_JORNADA720_SSP && !PREEMPT
-	default n
-	help
-	  If you have an HP Jornada 700 series handheld (710/720/728)
-	  say Y to enable LCD control driver.
 
 config LCD_S6E63M0
 	tristate "S6E63M0 AMOLED LCD Driver"
@@ -179,16 +157,6 @@ config BACKLIGHT_ATMEL_LCDC
 	  If in doubt, it's safe to enable this option; it doesn't kick
 	  in unless the board's description says it's wired that way.
 
-config BACKLIGHT_EP93XX
-	tristate "Cirrus EP93xx Backlight Driver"
-	depends on FB_EP93XX
-	help
-	  If you have a LCD backlight connected to the BRIGHT output of
-	  the EP93xx, say Y here to enable this driver.
-
-	  To compile this driver as a module, choose M here: the module will
-	  be called ep93xx_bl.
-
 config BACKLIGHT_GENERIC
 	tristate "Generic (aka Sharp Corgi) Backlight Driver"
 	default n
@@ -196,15 +164,6 @@ config BACKLIGHT_GENERIC
 	  Say y to enable the generic platform backlight driver previously
 	  known as the Corgi backlight driver. If you have a Sharp Zaurus
 	  SL-C7xx, SL-Cxx00 or SL-6000x say y.
-
-config BACKLIGHT_IPAQ_MICRO
-	tristate "iPAQ microcontroller backlight driver"
-	depends on MFD_IPAQ_MICRO
-	default n
-	help
-	  Say y to enable the backlight driver for Compaq iPAQ handheld
-	  computers. Say yes if you have one of the h3100/h3600/h3700
-	  machines.
 
 config BACKLIGHT_LM3533
 	tristate "Backlight Driver for LM3533"
@@ -217,46 +176,6 @@ config BACKLIGHT_LM3533
 	  The backlights can be controlled directly, through PWM input, or by
 	  the ambient-light-sensor interface. The chip supports 256 brightness
 	  levels.
-
-config BACKLIGHT_LOCOMO
-	tristate "Sharp LOCOMO LCD/Backlight Driver"
-	depends on SHARP_LOCOMO
-	default n
-	help
-	  If you have a Sharp Zaurus SL-5500 (Collie) or SL-5600 (Poodle) say y to
-	  enable the LCD/backlight driver.
-
-config BACKLIGHT_OMAP1
-	tristate "OMAP1 PWL-based LCD Backlight"
-	depends on ARCH_OMAP1
-	default n
-	help
-	  This driver controls the LCD backlight level and power for
-	  the PWL module of OMAP1 processors.  Say Y if your board
-	  uses this hardware.
-
-config BACKLIGHT_HP680
-	tristate "HP Jornada 680 Backlight Driver"
-	depends on SH_HP6XX
-	default n
-	help
-	  If you have a HP Jornada 680, say y to enable the
-	  backlight driver.
-
-config BACKLIGHT_HP700
-	tristate "HP Jornada 700 series Backlight Driver"
-	depends on SA1100_JORNADA720_SSP && !PREEMPT
-	default n
-	help
-	  If you have an HP Jornada 700 series,
-	  say Y to include backlight control driver.
-
-config BACKLIGHT_CARILLO_RANCH
-	tristate "Intel Carillo Ranch Backlight Driver"
-	depends on LCD_CLASS_DEVICE && PCI && X86 && FB_LE80578
-	help
-	  If you have a Intel LE80578 (Carillo Ranch) say Y to enable the
-	  backlight driver.
 
 config BACKLIGHT_PWM
 	tristate "Generic PWM based Backlight Driver"
@@ -285,20 +204,6 @@ config BACKLIGHT_MAX8925
 	  If you have a LCD backlight connected to the WLED output of MAX8925
 	  WLED output, say Y here to enable this driver.
 
-config BACKLIGHT_APPLE
-       tristate "Apple Backlight Driver"
-       depends on X86 && ACPI
-       help
-         If you have an Intel-based Apple say Y to enable a driver for its
-	 backlight.
-
-config BACKLIGHT_TOSA
-	tristate "Sharp SL-6000 Backlight Driver"
-	depends on I2C && MACH_TOSA && LCD_TOSA
-	help
-	  If you have an Sharp SL-6000 Zaurus say Y to enable a driver
-	  for its backlight
-
 config BACKLIGHT_PM8941_WLED
 	tristate "Qualcomm PM8941 WLED Driver"
 	select REGMAP
@@ -314,13 +219,6 @@ config BACKLIGHT_QCOM_SPMI_WLED
 	  control, say Y to enable a driver for the  WLED block. This driver
 	  provides the interface to the display driver to adjust the brightness
 	  of the display backlight. This supports PMI8998 currently.
-
-config BACKLIGHT_SAHARA
-	tristate "Tabletkiosk Sahara Touch-iT Backlight Driver"
-	depends on X86
-	help
-	  If you have a Tabletkiosk Sahara Touch-iT, say y to enable the
-	  backlight driver.
 
 config BACKLIGHT_WM831X
 	tristate "WM831x PMIC Backlight Driver"
@@ -411,13 +309,6 @@ config BACKLIGHT_LP8788
 	depends on BACKLIGHT_CLASS_DEVICE && MFD_LP8788 && PWM
 	help
 	  This supports TI LP8788 backlight driver.
-
-config BACKLIGHT_OT200
-	tristate "Backlight driver for ot200 visualisation device"
-	depends on BACKLIGHT_CLASS_DEVICE && CS5535_MFGPT && GPIO_CS5535
-	help
-	  To compile this driver as a module, choose M here: the module will be
-	  called ot200_bl.
 
 config BACKLIGHT_PANDORA
 	tristate "Backlight driver for Pandora console"

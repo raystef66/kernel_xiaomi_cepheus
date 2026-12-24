@@ -3,7 +3,7 @@
 #
 
 menuconfig IRDA
-	depends on NET && !S390
+	depends on NET
 	tristate "IrDA (infrared) subsystem support"
 	select CRC_CCITT
 	---help---
@@ -93,4 +93,3 @@ config IRDA_DEBUG
 	  If unsure, say Y (since it makes it easier to find the bugs).
 
 source "drivers/staging/irda/drivers/Kconfig"
-

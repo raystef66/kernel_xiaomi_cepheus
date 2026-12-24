@@ -150,7 +150,6 @@ config QCOM_LLCC_PERFMON
 config QCOM_PM
 	bool "Qualcomm Power Management"
 	depends on ARCH_QCOM && !ARM64
-	select ARM_CPU_SUSPEND
 	select QCOM_SCM
 	help
 	  QCOM Platform specific power driver to manage cores and L2 low power
@@ -681,7 +680,7 @@ config MSM_SPCOM
 	  or server is allowed per logical channel.
 
 config MSM_TZ_SMMU
-	depends on ARCH_MSM8953 || ARCH_QCS405 || ARCH_QCS403 || ARCH_SDM429W
+	depends on ARCH_MSM8953
 	bool "Helper functions for SMMU configuration through TZ"
 	help
 	  Say 'Y' here for targets that need to call into TZ to configure
@@ -916,7 +915,7 @@ config MSM_DRM_NOTIFY
 config MSM_DRM_TECHPACK
 	bool "Enable MSM DRM from techpack"
 	depends on DRM
-	depends on ARCH_QCOM || (ARM && COMPILE_TEST)
+	depends on ARCH_QCOM
 	depends on OF
 	depends on MMU
 	depends on !DRM_MSM

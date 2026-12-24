@@ -39,48 +39,6 @@ config HWMON_DEBUG_CHIP
 
 comment "Native drivers"
 
-config SENSORS_AB8500
-	tristate "AB8500 thermal monitoring"
-	depends on AB8500_GPADC && AB8500_BM
-	default n
-	help
-	  If you say yes here you get support for the thermal sensor part
-	  of the AB8500 chip. The driver includes thermal management for
-	  AB8500 die and two GPADC channels. The GPADC channel are preferably
-	  used to access sensors outside the AB8500 chip.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called abx500-temp.
-
-config SENSORS_ABITUGURU
-	tristate "Abit uGuru (rev 1 & 2)"
-	depends on X86 && DMI
-	help
-	  If you say yes here you get support for the sensor part of the first
-	  and second revision of the Abit uGuru chip. The voltage and frequency
-	  control parts of the Abit uGuru are not supported. The Abit uGuru
-	  chip can be found on Abit uGuru featuring motherboards (most modern
-	  Abit motherboards from before end 2005). For more info and a list
-	  of which motherboards have which revision see
-	  Documentation/hwmon/abituguru
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called abituguru.
-
-config SENSORS_ABITUGURU3
-	tristate "Abit uGuru (rev 3)"
-	depends on X86 && DMI
-	help
-	  If you say yes here you get support for the sensor part of the
-	  third revision of the Abit uGuru chip. Only reading the sensors
-	  and their settings is supported. The third revision of the Abit
-	  uGuru chip can be found on recent Abit motherboards (since end
-	  2005). For more info and a list of which motherboards have which
-	  revision see Documentation/hwmon/abituguru3
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called abituguru3.
-
 config SENSORS_AD7314
 	tristate "Analog Devices AD7314 and compatibles"
 	depends on SPI
@@ -261,66 +219,6 @@ config SENSORS_ASC7621
 	  This driver can also be built as a module.  If so, the module
 	  will be called asc7621.
 
-config SENSORS_K8TEMP
-	tristate "AMD Athlon64/FX or Opteron temperature sensor"
-	depends on X86 && PCI
-	help
-	  If you say yes here you get support for the temperature
-	  sensor(s) inside your CPU. Supported is whole AMD K8
-	  microarchitecture. Please note that you will need at least
-	  lm-sensors 2.10.1 for proper userspace support.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called k8temp.
-
-config SENSORS_K10TEMP
-	tristate "AMD Family 10h+ temperature sensor"
-	depends on X86 && PCI
-	help
-	  If you say yes here you get support for the temperature
-	  sensor(s) inside your CPU. Supported are later revisions of
-	  the AMD Family 10h and all revisions of the AMD Family 11h,
-	  12h (Llano), 14h (Brazos), 15h (Bulldozer/Trinity/Kaveri/Carrizo)
-	  and 16h (Kabini/Mullins) microarchitectures.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called k10temp.
-
-config SENSORS_FAM15H_POWER
-	tristate "AMD Family 15h processor power"
-	depends on X86 && PCI && CPU_SUP_AMD
-	help
-	  If you say yes here you get support for processor power
-	  information of your AMD family 15h CPU.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called fam15h_power.
-
-config SENSORS_APPLESMC
-	tristate "Apple SMC (Motion sensor, light sensor, keyboard backlight)"
-	depends on INPUT && X86
-	select NEW_LEDS
-	select LEDS_CLASS
-	select INPUT_POLLDEV
-	default n
-	help
-	  This driver provides support for the Apple System Management
-	  Controller, which provides an accelerometer (Apple Sudden Motion
-	  Sensor), light sensors, temperature sensors, keyboard backlight
-	  control and fan control.
-
-	  Only Intel-based Apple's computers are supported (MacBook Pro,
-	  MacBook, MacMini).
-
-	  Data from the different sensors, keyboard backlight control and fan
-	  control are accessible via sysfs.
-
-	  This driver also provides an absolute input class device, allowing
-	  the laptop to act as a pinball machine-esque joystick.
-
-	  Say Y here if you have an applicable laptop and want to experience
-	  the awesome power of applesmc.
-
 config SENSORS_ARM_SCPI
 	tristate "ARM SCPI Sensors"
 	depends on ARM_SCPI_PROTOCOL
@@ -329,17 +227,6 @@ config SENSORS_ARM_SCPI
 	  This driver provides support for temperature, voltage, current
 	  and power sensors available on ARM Ltd's SCP based platforms. The
 	  actual number and type of sensors exported depend on the platform.
-
-config SENSORS_ASB100
-	tristate "Asus ASB100 Bach"
-	depends on X86 && I2C
-	select HWMON_VID
-	help
-	  If you say yes here you get support for the ASB100 Bach sensor
-	  chip found on some Asus mainboards.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called asb100.
 
 config SENSORS_ASPEED
 	tristate "ASPEED AST2400/AST2500 PWM and Fan tach driver"
@@ -391,17 +278,6 @@ config SENSORS_DS1621
 	  This driver can also be built as a module.  If so, the module
 	  will be called ds1621.
 
-config SENSORS_DELL_SMM
-	tristate "Dell laptop SMM BIOS hwmon driver"
-	depends on X86
-	help
-	  This hwmon driver adds support for reporting temperature of different
-	  sensors and controls the fans on Dell laptops via System Management
-	  Mode provided by Dell BIOS.
-
-	  When option I8K is also enabled this driver provides legacy /proc/i8k
-	  userspace interface for i8kutils package.
-
 config SENSORS_DA9052_ADC
 	tristate "Dialog DA9052/DA9053 ADC"
 	depends on PMIC_DA9052
@@ -434,7 +310,6 @@ config SENSORS_I5K_AMB
 
 config SENSORS_F71805F
 	tristate "Fintek F71805F/FG, F71806F/FG and F71872F/FG"
-	depends on !PPC
 	help
 	  If you say yes here you get support for hardware monitoring
 	  features of the Fintek F71805F/FG, F71806F/FG and F71872F/FG
@@ -445,7 +320,6 @@ config SENSORS_F71805F
 
 config SENSORS_F71882FG
 	tristate "Fintek F71882FG and compatibles"
-	depends on !PPC
 	help
 	  If you say yes here you get support for hardware monitoring
 	  features of many Fintek Super-I/O (LPC) chips. The currently
@@ -480,22 +354,6 @@ config SENSORS_MC13783_ADC
         depends on MFD_MC13XXX
         help
           Support for the A/D converter on MC13783 and MC13892 PMIC.
-
-config SENSORS_FSCHMD
-	tristate "Fujitsu Siemens Computers sensor chips"
-	depends on X86 && I2C
-	help
-	  If you say yes here you get support for the following Fujitsu
-	  Siemens Computers (FSC) sensor chips: Poseidon, Scylla, Hermes,
-	  Heimdall, Heracles, Hades and Syleus including support for the
-	  integrated watchdog.
-
-	  This is a merged driver for FSC sensor chips replacing the fscpos,
-	  fscscy and fscher drivers and adding support for several other FSC
-	  sensor chips.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called fschmd.
 
 config SENSORS_FTSTEUTATES
 	tristate "Fujitsu Technology Solutions sensor chip Teutates"
@@ -598,17 +456,6 @@ config SENSORS_IBMPEX
 	  This driver can also be built as a module.  If so, the module
 	  will be called ibmpex.
 
-config SENSORS_IBMPOWERNV
-	tristate "IBM POWERNV platform sensors"
-	depends on PPC_POWERNV
-	default y
-	help
-	  If you say yes here you get support for the temperature/fan/power
-	  sensors on your PowerNV platform.
-
-	  This driver can also be built as a module. If so, the module
-	  will be called ibmpowernv.
-
 config SENSORS_IIO_HWMON
 	tristate "Hwmon driver that uses channels specified via iio maps"
 	depends on IIO
@@ -618,27 +465,8 @@ config SENSORS_IIO_HWMON
 	  for those channels specified in the map.  This map can be provided
 	  either via platform data or the device tree bindings.
 
-config SENSORS_I5500
-	tristate "Intel 5500/5520/X58 temperature sensor"
-	depends on X86 && PCI
-	help
-	  If you say yes here you get support for the temperature
-	  sensor inside the Intel 5500, 5520 and X58 chipsets.
-
-	  This driver can also be built as a module. If so, the module
-	  will be called i5500_temp.
-
-config SENSORS_CORETEMP
-	tristate "Intel Core/Core2/Atom temperature sensor"
-	depends on X86
-	help
-	  If you say yes here you get support for the temperature
-	  sensor inside your CPU. Most of the family 6 CPUs
-	  are supported. Check Documentation/hwmon/coretemp for details.
-
 config SENSORS_IT87
 	tristate "ITE IT87xx and compatibles"
-	depends on !PPC
 	select HWMON_VID
 	help
 	  If you say yes here you get support for ITE IT8705F, IT8712F, IT8716F,
@@ -649,16 +477,6 @@ config SENSORS_IT87
 
 	  This driver can also be built as a module.  If so, the module
 	  will be called it87.
-
-config SENSORS_JZ4740
-	tristate "Ingenic JZ4740 SoC ADC driver"
-	depends on MACH_JZ4740 && MFD_JZ4740_ADC
-	help
-	  If you say yes here you get support for reading adc values from the ADCIN
-	  pin on Ingenic JZ4740 SoC based boards.
-
-	  This driver can also be build as a module. If so, the module will be
-	  called jz4740-hwmon.
 
 config SENSORS_JC42
 	tristate "JEDEC JC42.4 compliant memory module temperature sensors"
@@ -790,13 +608,6 @@ config SENSORS_LTC4261
 
 	  This driver can also be built as a module. If so, the module will
 	  be called ltc4261.
-
-config SENSORS_LTQ_CPUTEMP
-	bool "Lantiq cpu temperature sensor driver"
-	depends on SOC_XWAY
-	help
-	  If you say yes here you get support for the temperature
-	  sensor inside your CPU.
 
 config SENSORS_MAX1111
 	tristate "Maxim MAX1111 Serial 8-bit ADC chip and compatibles"
@@ -1157,7 +968,6 @@ config SENSORS_LM95245
 
 config SENSORS_PC87360
 	tristate "National Semiconductor PC87360 family"
-	depends on !PPC
 	select HWMON_VID
 	help
 	  If you say yes here you get access to the hardware monitoring
@@ -1171,7 +981,6 @@ config SENSORS_PC87360
 
 config SENSORS_PC87427
 	tristate "National Semiconductor PC87427"
-	depends on !PPC
 	help
 	  If you say yes here you get access to the hardware monitoring
 	  functions of the National Semiconductor PC87427 Super-I/O chip.
@@ -1201,7 +1010,6 @@ config SENSORS_NTC_THERMISTOR
 
 config SENSORS_NCT6683
 	tristate "Nuvoton NCT6683D"
-	depends on !PPC
 	help
 	  If you say yes here you get support for the hardware monitoring
 	  functionality of the Nuvoton NCT6683D eSIO chip.
@@ -1211,7 +1019,6 @@ config SENSORS_NCT6683
 
 config SENSORS_NCT6775
 	tristate "Nuvoton NCT6775F and compatibles"
-	depends on !PPC
 	select HWMON_VID
 	help
 	  If you say yes here you get support for the hardware monitoring
@@ -1246,7 +1053,7 @@ config SENSORS_NCT7904
 config SENSORS_NSA320
 	tristate "ZyXEL NSA320 and compatible fan speed and temperature sensors"
 	depends on GPIOLIB && OF
-	depends on MACH_KIRKWOOD || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  If you say yes here you get support for hardware monitoring
 	  for the ZyXEL NSA320 Media Server and other compatible devices
@@ -1328,23 +1135,6 @@ config SENSORS_SHTC1
 	  This driver can also be built as a module.  If so, the module
 	  will be called shtc1.
 
-config SENSORS_S3C
-	tristate "Samsung built-in ADC"
-	depends on S3C_ADC
-	help
-	  If you say yes here you get support for the on-board ADCs of
-	  the Samsung S3C24XX, S3C64XX and other series of SoC
-
-	  This driver can also be built as a module. If so, the module
-	  will be called s3c-hwmon.
-
-config SENSORS_S3C_RAW
-	bool "Include raw channel attributes in sysfs"
-	depends on SENSORS_S3C
-	help
-	  Say Y here if you want to include raw copies of all the ADC
-	  channels in sysfs.
-
 config SENSORS_SIS5595
 	tristate "Silicon Integrated Systems Corp. SiS5595"
 	depends on PCI
@@ -1357,7 +1147,7 @@ config SENSORS_SIS5595
 
 config SENSORS_DME1737
 	tristate "SMSC DME1737, SCH311x and compatibles"
-	depends on I2C && !PPC
+	depends on I2C
 	select HWMON_VID
 	help
 	  If you say yes here you get support for the hardware monitoring
@@ -1400,7 +1190,6 @@ config SENSORS_EMC6W201
 
 config SENSORS_SMSC47M1
 	tristate "SMSC LPC47M10x and compatibles"
-	depends on !PPC
 	help
 	  If you say yes here you get support for the integrated fan
 	  monitoring and control capabilities of the SMSC LPC47B27x,
@@ -1434,7 +1223,6 @@ config SENSORS_SMSC47M192
 
 config SENSORS_SMSC47B397
 	tristate "SMSC LPC47B397-NC"
-	depends on !PPC
 	help
 	  If you say yes here you get support for the SMSC LPC47B397-NC
 	  sensor chip.
@@ -1448,7 +1236,7 @@ config SENSORS_SCH56XX_COMMON
 
 config SENSORS_SCH5627
 	tristate "SMSC SCH5627"
-	depends on !PPC && WATCHDOG
+	depends on WATCHDOG
 	select SENSORS_SCH56XX_COMMON
 	select WATCHDOG_CORE
 	help
@@ -1461,7 +1249,7 @@ config SENSORS_SCH5627
 
 config SENSORS_SCH5636
 	tristate "SMSC SCH5636"
-	depends on !PPC && WATCHDOG
+	depends on WATCHDOG
 	select SENSORS_SCH56XX_COMMON
 	select WATCHDOG_CORE
 	help
@@ -1669,15 +1457,6 @@ config SENSORS_VEXPRESS
 	  the ARM Ltd's Versatile Express platform. It can provide wide
 	  range of information like temperature, power, energy.
 
-config SENSORS_VIA_CPUTEMP
-	tristate "VIA CPU temperature sensor"
-	depends on X86
-	select HWMON_VID
-	help
-	  If you say yes here you get support for the temperature
-	  sensor inside your CPU. Supported are all known variants of
-	  the VIA C7 and Nano.
-
 config SENSORS_VIA686A
 	tristate "VIA686A"
 	depends on PCI
@@ -1690,7 +1469,6 @@ config SENSORS_VIA686A
 
 config SENSORS_VT1211
 	tristate "VIA VT1211"
-	depends on !PPC
 	select HWMON_VID
 	help
 	  If you say yes here then you get support for hardware monitoring
@@ -1804,7 +1582,6 @@ config SENSORS_W83L786NG
 
 config SENSORS_W83627HF
 	tristate "Winbond W83627HF, W83627THF, W83637HF, W83687THF, W83697HF"
-	depends on !PPC
 	select HWMON_VID
 	help
 	  If you say yes here you get support for the Winbond W836X7 series
@@ -1816,7 +1593,6 @@ config SENSORS_W83627HF
 
 config SENSORS_W83627EHF
 	tristate "Winbond W83627EHF/EHG/DHG/UHG, W83667HG, NCT6775F, NCT6776F"
-	depends on !PPC
 	select HWMON_VID
 	help
 	  If you say yes here you get support for the hardware
@@ -1855,13 +1631,6 @@ config SENSORS_WM8350
 	  This driver can also be built as a module.  If so, the module
 	  will be called wm8350-hwmon.
 
-config SENSORS_ULTRA45
-	tristate "Sun Ultra45 PIC16F747"
-	depends on SPARC64
-	help
-	  This driver provides support for the Ultra45 workstation environmental
-	  sensors.
-
 config SENSORS_XGENE
 	tristate "APM X-Gene SoC hardware monitoring driver"
 	depends on XGENE_SLIMPRO_MBOX || PCC
@@ -1882,18 +1651,6 @@ config SENSORS_ACPI_POWER
 
 	  To compile this driver as a module, choose M here:
 	  the module will be called acpi_power_meter.
-
-config SENSORS_ATK0110
-	tristate "ASUS ATK0110"
-	depends on X86
-	help
-	  If you say yes here you get support for the ACPI hardware
-	  monitoring interface found in many ASUS motherboards. This
-	  driver will provide readings of fans, voltages and temperatures
-	  through the system firmware.
-
-	  This driver can also be built as a module. If so, the module
-	  will be called asus_atk0110.
 
 endif # ACPI
 

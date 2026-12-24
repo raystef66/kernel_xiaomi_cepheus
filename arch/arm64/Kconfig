@@ -692,7 +692,6 @@ config QCOM_FALKOR_ERRATUM_E1041
 
 endmenu
 
-
 choice
 	prompt "Page size"
 	default ARM64_4K_PAGES
@@ -907,7 +906,6 @@ source "mm/Kconfig"
 
 config ARM64_DMA_USE_IOMMU
 	bool "ARM64 DMA iommu integration"
-	select ARM_HAS_SG_CHAIN
 	select NEED_SG_DMA_LENGTH
 	help
 	  Enable using iommu through the standard dma apis.

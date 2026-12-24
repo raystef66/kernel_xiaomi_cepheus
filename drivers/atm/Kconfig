@@ -328,7 +328,7 @@ config ATM_IA_DEBUG
 
 config ATM_FORE200E
 	tristate "FORE Systems 200E-series"
-	depends on (PCI || SBUS)
+	depends on PCI
 	select FW_LOADER
 	---help---
 	  This is a driver for the FORE Systems 200E-series ATM adapter

@@ -1,6 +1,6 @@
 config SND_SOC_SIRF
 	tristate "SoC Audio for the SiRF SoC chips"
-	depends on ARCH_SIRF || COMPILE_TEST
+	depends on COMPILE_TEST
 	select SND_SOC_GENERIC_DMAENGINE_PCM
 
 config SND_SOC_SIRF_AUDIO

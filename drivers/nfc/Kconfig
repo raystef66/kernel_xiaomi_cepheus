@@ -17,16 +17,6 @@ config NFC_TRF7970A
 	  say M  to compile it as a module. The module will be called
 	  trf7970a.ko.
 
-config NFC_MEI_PHY
-	tristate "MEI bus NFC device support"
-	depends on INTEL_MEI && NFC_HCI
-	help
-	  This adds support to use an mei bus nfc device. Select this if you
-	  will use an HCI NFC driver for an NFC chip connected behind an
-	  Intel's Management Engine chip.
-
-	  If unsure, say N.
-
 config NFC_SIM
 	tristate "NFC hardware simulator driver"
 	depends on NFC_DIGITAL

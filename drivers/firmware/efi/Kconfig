@@ -20,7 +20,7 @@ config EFI_VARS
 
 config EFI_ESRT
 	bool
-	depends on EFI && !IA64
+	depends on EFI
 	default y
 
 config EFI_VARS_PSTORE
@@ -40,39 +40,6 @@ config EFI_VARS_PSTORE_DEFAULT_DISABLE
 	  Saying Y here will disable the use of efivars as a storage
 	  backend for pstore by default. This setting can be overridden
 	  using the efivars module's pstore_disable parameter.
-
-config EFI_RUNTIME_MAP
-	bool "Export efi runtime maps to sysfs"
-	depends on X86 && EFI && KEXEC_CORE
-	default y
-	help
-	  Export efi runtime memory maps to /sys/firmware/efi/runtime-map.
-	  That memory map is used for example by kexec to set up efi virtual
-	  mapping the 2nd kernel, but can also be used for debugging purposes.
-
-	  See also Documentation/ABI/testing/sysfs-firmware-efi-runtime-map.
-
-config EFI_FAKE_MEMMAP
-	bool "Enable EFI fake memory map"
-	depends on EFI && X86
-	default n
-	help
-	  Saying Y here will enable "efi_fake_mem" boot option.
-	  By specifying this parameter, you can add arbitrary attribute
-	  to specific memory range by updating original (firmware provided)
-	  EFI memmap.
-	  This is useful for debugging of EFI memmap related feature.
-	  e.g. Address Range Mirroring feature.
-
-config EFI_MAX_FAKE_MEM
-	int "maximum allowable number of ranges in efi_fake_mem boot option"
-	depends on EFI_FAKE_MEMMAP
-	range 1 128
-	default 8
-	help
-	  Maximum allowable number of ranges in efi_fake_mem boot option.
-	  Ranges can be set up to this value using comma-separated list.
-	  The default value is 8.
 
 config EFI_PARAMS_FROM_FDT
 	bool
@@ -112,15 +79,6 @@ config EFI_CAPSULE_LOADER
 
 	  Most users should say N.
 
-config EFI_CAPSULE_QUIRK_QUARK_CSH
-	boolean "Add support for Quark capsules with non-standard headers"
-	depends on X86 && !64BIT
-	select EFI_CAPSULE_LOADER
-	default y
-	help
-	  Add support for processing Quark X1000 EFI capsules, whose header
-	  layout deviates from the layout mandated by the UEFI specification.
-
 config EFI_TEST
 	tristate "EFI Runtime Service Tests Support"
 	depends on EFI
@@ -137,19 +95,6 @@ config EFI_TEST
 
 	  Say Y here to enable the runtime services support via /dev/efi_test.
 	  If unsure, say N.
-
-config APPLE_PROPERTIES
-	bool "Apple Device Properties"
-	depends on EFI_STUB && X86
-	select EFI_DEV_PATH_PARSER
-	select UCS2_STRING
-	help
-	  Retrieve properties from EFI on Apple Macs and assign them to
-	  devices, allowing for improved support of Apple hardware.
-	  Properties that would otherwise be missing include the
-	  Thunderbolt Device ROM and GPU configuration data.
-
-	  If unsure, say Y if you have a Mac.  Otherwise N.
 
 config RESET_ATTACK_MITIGATION
 	bool "Reset memory attack mitigation"

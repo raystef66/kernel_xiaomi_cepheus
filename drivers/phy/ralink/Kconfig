@@ -3,7 +3,7 @@
 #
 config PHY_RALINK_USB
 	tristate "Ralink USB PHY driver"
-	depends on RALINK || COMPILE_TEST
+	depends on COMPILE_TEST
 	select GENERIC_PHY
 	select MFD_SYSCON
 	help

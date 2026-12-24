@@ -32,16 +32,6 @@ config INPUT_88PM80X_ONKEY
 	  To compile this driver as a module, choose M here: the module
 	  will be called 88pm80x_onkey.
 
-config INPUT_AB8500_PONKEY
-	tristate "AB8500 Pon (PowerOn) Key"
-	depends on AB8500_CORE
-	help
-	  Say Y here to use the PowerOn Key for ST-Ericsson's AB8500
-	  Mix-Sig PMIC.
-
-	  To compile this driver as a module, choose M here: the module
-	  will be called ab8500-ponkey.
-
 config INPUT_AD714X
 	tristate "Analog Devices AD714x Capacitance Touch Sensor"
 	help
@@ -154,7 +144,7 @@ config INPUT_PM8941_PWRKEY
 
 config INPUT_PM8XXX_VIBRATOR
 	tristate "Qualcomm PM8XXX vibrator support"
-	depends on MFD_PM8XXX || MFD_SPMI_PMIC
+	depends on MFD_SPMI_PMIC
 	select INPUT_FF_MEMLESS
 	help
 	  This option enables device driver support for the vibrator
@@ -163,17 +153,6 @@ config INPUT_PM8XXX_VIBRATOR
 
 	  To compile this driver as module, choose M here: the
 	  module will be called pm8xxx-vibrator.
-
-config INPUT_PMIC8XXX_PWRKEY
-	tristate "PMIC8XXX power key support"
-	depends on MFD_PM8XXX
-	help
-	  Say Y here if you want support for the PMIC8XXX power key.
-
-	  If unsure, say N.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called pmic8xxx-pwrkey.
 
 config INPUT_QPNP_POWER_ON
 	tristate "QPNP PMIC Power-on support"
@@ -192,22 +171,6 @@ config INPUT_QTI_HAPTICS
 	  found on Qualcomm Technologies, Inc. PMICs.  The haptics peripheral
 	  is capable of driving both LRA and ERM vibrators.  This module provides
 	  haptic feedback for user actions such as a long press on the touch screen.
-
-config INPUT_SPARCSPKR
-	tristate "SPARC Speaker support"
-	depends on PCI && SPARC64
-	help
-	  Say Y here if you want the standard Speaker on Sparc PCI systems
-	  to be used for bells and whistles.
-
-	  If unsure, say Y.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called sparcspkr.
-
-config INPUT_M68K_BEEP
-	tristate "M68k Beeper support"
-	depends on M68K
 
 config INPUT_MAX77693_HAPTIC
 	tristate "MAXIM MAX77693/MAX77843 haptic controller support"
@@ -263,20 +226,6 @@ config INPUT_MMA8450
 	  To compile this driver as a module, choose M here: the
 	  module will be called mma8450.
 
-config INPUT_APANEL
-	tristate "Fujitsu Lifebook Application Panel buttons"
-	depends on X86 && I2C && LEDS_CLASS
-	select INPUT_POLLDEV
-	select CHECK_SIGNATURE
-	help
-	 Say Y here for support of the Application Panel buttons, used on
-	 Fujitsu Lifebook. These are attached to the mainboard through
-	 an SMBus interface managed by the I2C Intel ICH (i801) driver,
-	 which you should also build for this kernel.
-
-	 To compile this driver as a module, choose M here: the module will
-	 be called apanel.
-
 config INPUT_GP2A
 	tristate "Sharp GP2AP002A00F I2C Proximity/Opto sensor driver"
 	depends on I2C
@@ -323,28 +272,6 @@ config INPUT_GPIO_DECODER
 	 To compile this driver as a module, choose M here: the module
 	 will be called gpio_decoder.
 
-config INPUT_IXP4XX_BEEPER
-	tristate "IXP4XX Beeper support"
-	depends on ARCH_IXP4XX
-	help
-	  If you say yes here, you can connect a beeper to the
-	  ixp4xx gpio pins. This is used by the LinkSys NSLU2.
-
-	  If unsure, say Y.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called ixp4xx-beeper.
-
-config INPUT_COBALT_BTNS
-	tristate "Cobalt button interface"
-	depends on MIPS_COBALT
-	select INPUT_POLLDEV
-	help
-	  Say Y here if you want to support MIPS Cobalt button interface.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called cobalt_btns.
-
 config INPUT_CPCAP_PWRBUTTON
 	tristate "CPCAP OnKey"
 	depends on MFD_CPCAP
@@ -354,32 +281,6 @@ config INPUT_CPCAP_PWRBUTTON
 
 	  To compile this driver as a module, choose M here. The module will
 	  be called cpcap-pwrbutton.
-
-config INPUT_WISTRON_BTNS
-	tristate "x86 Wistron laptop button interface"
-	depends on X86_32
-	select INPUT_POLLDEV
-	select INPUT_SPARSEKMAP
-	select NEW_LEDS
-	select LEDS_CLASS
-	select CHECK_SIGNATURE
-	help
-	  Say Y here for support of Wistron laptop button interfaces, used on
-	  laptops of various brands, including Acer and Fujitsu-Siemens. If
-	  available, mail and wifi LEDs will be controllable via /sys/class/leds.
-
-	  To compile this driver as a module, choose M here: the module will
-	  be called wistron_btns.
-
-config INPUT_ATLAS_BTNS
-	tristate "x86 Atlas button interface"
-	depends on X86 && ACPI
-	help
-	  Say Y here for support of Atlas wallmount touchscreen buttons.
-	  The events will show up as scancodes F1 through F9 via evdev.
-
-	  To compile this driver as a module, choose M here: the module will
-	  be called atlas_btns.
 
 config INPUT_ATI_REMOTE2
 	tristate "ATI / Philips USB RF remote control"
@@ -513,7 +414,6 @@ config INPUT_AXP20X_PEK
 	  To compile this driver as a module, choose M here. The module will
 	  be called axp20x-pek.
 
-
 config INPUT_TWL4030_PWRBUTTON
 	tristate "TWL4030 Power button Driver"
 	depends on TWL4030_CORE
@@ -554,16 +454,6 @@ config INPUT_UINPUT
 	  To compile this driver as a module, choose M here: the
 	  module will be called uinput.
 
-config INPUT_SGI_BTNS
-	tristate "SGI Indy/O2 volume button interface"
-	depends on SGI_IP22 || SGI_IP32
-	select INPUT_POLLDEV
-	help
-	  Say Y here if you want to support SGI Indy/O2 volume button interface.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called sgi_btns.
-
 config INPUT_GPIO
 	tristate "GPIO driver support"
 	help
@@ -571,7 +461,7 @@ config INPUT_GPIO
 
 config HP_SDC_RTC
 	tristate "HP SDC Real Time Clock"
-	depends on (GSC || HP300) && SERIO
+	depends on GSC && SERIO
 	select HP_SDC
 	help
 	  Say Y here if you want to support the built-in real time clock
@@ -649,18 +539,6 @@ config INPUT_GPIO_ROTARY_ENCODER
 	  To compile this driver as a module, choose M here: the
 	  module will be called rotary_encoder.
 
-config INPUT_RB532_BUTTON
-	tristate "Mikrotik Routerboard 532 button interface"
-	depends on MIKROTIK_RB532
-	depends on GPIOLIB
-	select INPUT_POLLDEV
-	help
-	  Say Y here if you want support for the S1 button built into
-	  Mikrotik's Routerboard 532.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called rb532_button.
-
 config INPUT_DA9052_ONKEY
 	tristate "Dialog DA9052/DA9053 Onkey"
 	depends on PMIC_DA9052
@@ -691,26 +569,6 @@ config INPUT_DA9063_ONKEY
 
 	  To compile this driver as a module, choose M here: the module
 	  will be called da9063_onkey.
-
-config INPUT_DM355EVM
-	tristate "TI DaVinci DM355 EVM Keypad and IR Remote"
-	depends on MFD_DM355EVM_MSP
-	select INPUT_SPARSEKMAP
-	help
-	  Supports the pushbuttons and IR remote used with
-	  the DM355 EVM board.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called dm355evm_keys.
-
-config INPUT_BFIN_ROTARY
-	tristate "Blackfin Rotary support"
-	depends on BF54x || BF52x
-	help
-	  Say Y here if you want to use the Blackfin Rotary.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called bfin-rotary.
 
 config INPUT_WM831X_ON
 	tristate "WM831X ON pin"
@@ -815,16 +673,6 @@ config INPUT_XEN_KBDDEV_FRONTEND
 
 	  To compile this driver as a module, choose M here: the
 	  module will be called xen-kbdfront.
-
-config INPUT_SIRFSOC_ONKEY
-	tristate "CSR SiRFSoC power on/off/suspend key support"
-	depends on ARCH_SIRF && OF
-	default y
-	help
-	  Say Y here if you want to support for the SiRFSoC power on/off/suspend key
-	  in Linux, after you press the onkey, system will suspend.
-
-	  If unsure, say N.
 
 config INPUT_IDEAPAD_SLIDEBAR
 	tristate "IdeaPad Laptop Slidebar"

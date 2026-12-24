@@ -4,10 +4,6 @@
 # See the README file in this directory for more info. <paulsch@us.ibm.com>
 #
 
-obj-$(CONFIG_MWAVE) += mwave.o
-
-mwave-y := mwavedd.o smapi.o tp3780i.o 3780i.o
-
 # To have the mwave driver disable other uarts if necessary
 # ccflags-y := -DMWAVE_FUTZ_WITH_OTHER_DEVICES
 

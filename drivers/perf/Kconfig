@@ -6,7 +6,7 @@ menu "Performance monitor support"
 	depends on PERF_EVENTS
 
 config ARM_PMU
-	depends on ARM || ARM64
+	depends on ARM64
 	bool "ARM PMU framework"
 	default y
 	help

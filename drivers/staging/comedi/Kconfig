@@ -85,7 +85,7 @@ config COMEDI_SERIAL2002
 
 config COMEDI_SSV_DNP
 	tristate "SSV Embedded Systems DIL/Net-PC support"
-	depends on X86_32 || COMPILE_TEST
+	depends on COMPILE_TEST
 	---help---
 	  Enable support for SSV Embedded Systems DIL/Net-PC
 
@@ -168,7 +168,6 @@ config COMEDI_PCL730
 
 config COMEDI_PCL812
 	tristate "Advantech PCL-812/813 and ADlink ACL-8112/8113/8113/8216"
-	select COMEDI_ISADMA if ISA_DMA_API
 	select COMEDI_8254
 	---help---
 	  Enable support for Advantech PCL-812/PG, PCL-813/B, ADLink
@@ -180,7 +179,6 @@ config COMEDI_PCL812
 
 config COMEDI_PCL816
 	tristate "Advantech PCL-814 and PCL-816 ISA card support"
-	select COMEDI_ISADMA if ISA_DMA_API
 	select COMEDI_8254
 	---help---
 	  Enable support for Advantech PCL-814 and PCL-816 ISA cards
@@ -190,7 +188,6 @@ config COMEDI_PCL816
 
 config COMEDI_PCL818
 	tristate "Advantech PCL-718 and PCL-818 ISA card support"
-	select COMEDI_ISADMA if ISA_DMA_API
 	select COMEDI_8254
 	---help---
 	  Enable support for Advantech PCL-818 ISA cards
@@ -285,7 +282,6 @@ config COMEDI_DAS08_ISA
 
 config COMEDI_DAS16
 	tristate "DAS-16 compatible ISA and PC/104 card support"
-	select COMEDI_ISADMA if ISA_DMA_API
 	select COMEDI_8254
 	select COMEDI_8255
 	---help---
@@ -315,7 +311,6 @@ config COMEDI_DAS800
 
 config COMEDI_DAS1800
 	tristate "DAS1800 and compatible ISA card support"
-	select COMEDI_ISADMA if ISA_DMA_API
 	select COMEDI_8254
 	---help---
 	  Enable support for DAS1800 and compatible ISA cards
@@ -380,7 +375,6 @@ config COMEDI_DT2817
 
 config COMEDI_DT282X
 	tristate "Data Translation DT2821 series and DT-EZ ISA card support"
-	select COMEDI_ISADMA if ISA_DMA_API
 	---help---
 	  Enable support for Data Translation DT2821 series including DT-EZ
 	  DT2821, DT2821-F-16SE, DT2821-F-8DI, DT2821-G-16SE, DT2821-G-8DI,
@@ -463,7 +457,6 @@ config COMEDI_ADQ12B
 
 config COMEDI_NI_AT_A2150
 	tristate "NI AT-A2150 ISA card support"
-	select COMEDI_ISADMA if ISA_DMA_API
 	select COMEDI_8254
 	---help---
 	  Enable support for National Instruments AT-A2150 cards
@@ -1304,20 +1297,10 @@ config COMEDI_DAS08
 	select COMEDI_8254
 	select COMEDI_8255
 
-config COMEDI_ISADMA
-	tristate
-
 config COMEDI_NI_LABPC
 	tristate
 	select COMEDI_8254
 	select COMEDI_8255
-
-config COMEDI_NI_LABPC_ISADMA
-	tristate
-	default COMEDI_NI_LABPC
-	depends on COMEDI_NI_LABPC_ISA != n
-	depends on ISA_DMA_API
-	select COMEDI_ISADMA
 
 config COMEDI_NI_TIO
 	tristate

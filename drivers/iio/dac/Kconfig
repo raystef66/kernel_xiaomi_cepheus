@@ -192,15 +192,6 @@ config AD7303
 	  To compile this driver as module choose M here: the module will be called
 	  ad7303.
 
-config CIO_DAC
-	tristate "Measurement Computing CIO-DAC IIO driver"
-	depends on X86 && ISA_BUS_API
-	help
-	  Say yes here to build support for the Measurement Computing CIO-DAC
-	  analog output device family (CIO-DAC16, CIO-DAC08, PC104-DAC06). The
-	  base port addresses for the devices may be configured via the base
-	  array module parameter.
-
 config AD8801
 	tristate "Analog Devices AD8801/AD8803 DAC driver"
 	depends on SPI_MASTER
@@ -223,7 +214,7 @@ config DPOT_DAC
 
 config LPC18XX_DAC
 	tristate "NXP LPC18xx DAC driver"
-	depends on ARCH_LPC18XX || COMPILE_TEST
+	depends on COMPILE_TEST
 	depends on OF && HAS_IOMEM
 	help
 	  Say yes here to build support for NXP LPC18XX DAC.
@@ -287,7 +278,7 @@ config MCP4922
 
 config STM32_DAC
 	tristate "STMicroelectronics STM32 DAC"
-	depends on (ARCH_STM32 && OF) || COMPILE_TEST
+	depends on COMPILE_TEST
 	depends on REGULATOR
 	select STM32_DAC_CORE
 	help

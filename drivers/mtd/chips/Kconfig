@@ -228,13 +228,4 @@ config MTD_ABSENT
 	  the system regardless of media presence.  Device nodes created
 	  with this driver will return -ENODEV upon access.
 
-config MTD_XIP
-	bool "XIP aware MTD support"
-	depends on !SMP && (MTD_CFI_INTELEXT || MTD_CFI_AMDSTD) && ARCH_MTD_XIP
-	default y if XIP_KERNEL
-	help
-	  This allows MTD support to work with flash memory which is also
-	  used for XIP purposes.  If you're not sure what this is all about
-	  then say N.
-
 endmenu

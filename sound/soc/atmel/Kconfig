@@ -35,7 +35,7 @@ config SND_ATMEL_SOC_SSC
 
 config SND_AT91_SOC_SAM9G20_WM8731
 	tristate "SoC Audio support for WM8731-based At91sam9g20 evaluation board"
-	depends on ARCH_AT91 || COMPILE_TEST
+	depends on COMPILE_TEST
 	depends on ATMEL_SSC && SND_SOC_I2C_AND_SPI
 	select SND_ATMEL_SOC_SSC_PDC
 	select SND_SOC_WM8731
@@ -45,7 +45,7 @@ config SND_AT91_SOC_SAM9G20_WM8731
 
 config SND_ATMEL_SOC_WM8904
 	tristate "Atmel ASoC driver for boards using WM8904 codec"
-	depends on ARCH_AT91 || COMPILE_TEST
+	depends on COMPILE_TEST
 	depends on ATMEL_SSC && I2C
 	select SND_ATMEL_SOC_SSC_DMA
 	select SND_SOC_WM8904
@@ -55,7 +55,7 @@ config SND_ATMEL_SOC_WM8904
 
 config SND_AT91_SOC_SAM9X5_WM8731
 	tristate "SoC Audio support for WM8731-based at91sam9x5 board"
-	depends on ARCH_AT91 || COMPILE_TEST
+	depends on COMPILE_TEST
 	depends on ATMEL_SSC && SND_SOC_I2C_AND_SPI
 	select SND_ATMEL_SOC_SSC_DMA
 	select SND_SOC_WM8731
@@ -65,7 +65,7 @@ config SND_AT91_SOC_SAM9X5_WM8731
 
 config SND_ATMEL_SOC_CLASSD
 	tristate "Atmel ASoC driver for boards using CLASSD"
-	depends on ARCH_AT91 || COMPILE_TEST
+	depends on COMPILE_TEST
 	select SND_ATMEL_SOC_DMA
 	select REGMAP_MMIO
 	help
@@ -74,20 +74,11 @@ config SND_ATMEL_SOC_CLASSD
 
 config SND_ATMEL_SOC_PDMIC
 	tristate "Atmel ASoC driver for boards using PDMIC"
-	depends on OF && (ARCH_AT91 || COMPILE_TEST)
+	depends on OF && COMPILE_TEST
 	select SND_SOC_GENERIC_DMAENGINE_PCM
 	select REGMAP_MMIO
 	help
 	  Say Y if you want to add support for Atmel ASoC driver for boards using
 	  PDMIC.
 
-config SND_ATMEL_SOC_TSE850_PCM5142
-	tristate "ASoC driver for the Axentia TSE-850"
-	depends on ARCH_AT91 && OF
-	depends on ATMEL_SSC && I2C
-	select SND_ATMEL_SOC_SSC_DMA
-	select SND_SOC_PCM512x_I2C
-	help
-	  Say Y if you want to add support for the ASoC driver for the
-	  Axentia TSE-850 with a PCM5142 codec.
 endif

@@ -246,16 +246,6 @@ config JOYSTICK_TURBOGRAFX
 	  To compile this driver as a module, choose M here: the
 	  module will be called turbografx.
 
-config JOYSTICK_AMIGA
-	tristate "Amiga joysticks"
-	depends on AMIGA
-	help
-	  Say Y here if you have an Amiga with a digital joystick connected
-	  to it.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called amijoy.
-
 config JOYSTICK_AS5011
 	tristate "Austria Microsystem AS5011 joystick"
 	depends on I2C
@@ -317,18 +307,6 @@ config JOYSTICK_WALKERA0701
 
 	  To compile this driver as a module, choose M here: the
 	  module will be called walkera0701.
-
-config JOYSTICK_MAPLE
-	tristate "Dreamcast control pad"
-	depends on MAPLE
-	help
-	  Say Y here if you have a SEGA Dreamcast and want to use your
-	  controller as a joystick.
-
-	  Most Dreamcast users will say Y.
-
-	  To compile this as a module choose M here: the module will be called
-	  maplecontrol.
 
 config JOYSTICK_PSXPAD_SPI
 	tristate "PlayStation 1/2 joypads via SPI interface"

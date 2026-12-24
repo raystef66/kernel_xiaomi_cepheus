@@ -34,7 +34,7 @@ config TCG_TIS_CORE
 
 config TCG_TIS
 	tristate "TPM Interface Specification 1.2 Interface / TPM 2.0 FIFO Interface"
-	depends on X86 || OF
+	depends on OF
 	select TCG_TIS_CORE
 	---help---
 	  If you have a TPM security chip that is compliant with the
@@ -85,18 +85,9 @@ config TCG_TIS_I2C_NUVOTON
 	  To compile this driver as a module, choose M here; the module
 	  will be called tpm_i2c_nuvoton.
 
-config TCG_NSC
-	tristate "National Semiconductor TPM Interface"
-	depends on X86
-	---help---
-	  If you have a TPM security chip from National Semiconductor 
-	  say Yes and it will be accessible from within Linux.  To 
-	  compile this driver as a module, choose M here; the module 
-	  will be called tpm_nsc.
-
 config TCG_ATMEL
 	tristate "Atmel TPM Interface"
-	depends on PPC64 || HAS_IOPORT_MAP
+	depends on HAS_IOPORT_MAP
 	---help---
 	  If you have a TPM security chip from Atmel say Yes and it 
 	  will be accessible from within Linux.  To compile this driver 
@@ -113,14 +104,6 @@ config TCG_INFINEON
 	  will be called tpm_infineon.
 	  Further information on this driver and the supported hardware
 	  can be found at http://www.trust.rub.de/projects/linux-device-driver-infineon-tpm/ 
-
-config TCG_IBMVTPM
-	tristate "IBM VTPM Interface"
-	depends on PPC_PSERIES
-	---help---
-	  If you have IBM virtual TPM (VTPM) support say Yes and it
-	  will be accessible from within Linux.  To compile this driver
-	  as a module, choose M here; the module will be called tpm_ibmvtpm.
 
 config TCG_XEN
 	tristate "XEN TPM Interface"
@@ -151,7 +134,6 @@ config TCG_VTPM_PROXY
 	  A device /dev/vtpmx is provided that creates a device pair
 	  /dev/vtpmX and a server-side file descriptor on which the vTPM
 	  can receive commands.
-
 
 source "drivers/char/tpm/st33zp24/Kconfig"
 endif # TCG_TPM

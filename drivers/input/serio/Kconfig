@@ -54,23 +54,6 @@ config SERIO_SERPORT
 	  To compile this driver as a module, choose M here: the
 	  module will be called serport.
 
-config SERIO_CT82C710
-	tristate "ct82c710 Aux port controller"
-	depends on X86
-	help
-	  Say Y here if you have a Texas Instruments TravelMate notebook
-	  equipped with the ct82c710 chip and want to use a mouse connected
-	  to the "QuickPort".
-
-	  If unsure, say N.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called ct82c710.
-
-config SERIO_Q40KBD
-	tristate "Q40 keyboard controller"
-	depends on Q40
-
 config SERIO_PARKBD
 	tristate "Parallel port keyboard adapter"
 	depends on PARPORT
@@ -85,17 +68,6 @@ config SERIO_PARKBD
 	  To compile this driver as a module, choose M here: the
 	  module will be called parkbd.
 
-config SERIO_RPCKBD
-	tristate "Acorn RiscPC keyboard controller"
-	depends on ARCH_ACORN
-	default y
-	help
-	  Say Y here if you have the Acorn RiscPC and want to use an AT
-	  keyboard connected to its keyboard controller.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called rpckbd.
-
 config SERIO_AT32PSIF
 	tristate "AVR32 PSIF PS/2 keyboard and mouse controller"
 	depends on AVR32
@@ -109,10 +81,6 @@ config SERIO_AT32PSIF
 config SERIO_AMBAKMI
 	tristate "AMBA KMI keyboard controller"
 	depends on ARM_AMBA
-
-config SERIO_SA1111
-	tristate "Intel SA1111 keyboard controller"
-	depends on SA1111
 
 config SERIO_GSCPS2
 	tristate "HP GSC PS/2 keyboard and PS/2 mouse controller"
@@ -130,7 +98,7 @@ config SERIO_GSCPS2
 
 config HP_SDC
 	tristate "HP System Device Controller i8042 Support"
-	depends on (GSC || HP300) && SERIO
+	depends on GSC && SERIO
 	default y
 	help
 	  This option enables support for the "System Device
@@ -164,16 +132,6 @@ config SERIO_PCIPS2
 	  To compile this driver as a module, choose M here: the
 	  module will be called pcips2.
 
-config SERIO_MACEPS2
-	tristate "SGI O2 MACE PS/2 controller"
-	depends on SGI_IP32
-	help
-	  Say Y here if you have SGI O2 workstation and want to use its
-	  PS/2 ports.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called maceps2.
-
 config SERIO_LIBPS2
 	tristate "PS/2 driver library"
 	depends on SERIO_I8042 || SERIO_I8042=n
@@ -199,16 +157,6 @@ config SERIO_RAW
 	  To compile this driver as a module, choose M here: the
 	  module will be called serio_raw.
 
-config SERIO_XILINX_XPS_PS2
-	tristate "Xilinx XPS PS/2 Controller Support"
-	depends on PPC || MICROBLAZE
-	help
-	  This driver supports XPS PS/2 IP from the Xilinx EDK on
-	  PowerPC platform.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called xilinx_ps2.
-
 config SERIO_ALTERA_PS2
 	tristate "Altera UP PS/2 controller"
 	depends on HAS_IOMEM
@@ -217,21 +165,6 @@ config SERIO_ALTERA_PS2
 
 	  To compile this driver as a module, choose M here: the
 	  module will be called altera_ps2.
-
-config SERIO_AMS_DELTA
-	tristate "Amstrad Delta (E3) mailboard support"
-	depends on MACH_AMS_DELTA
-	default y
-	---help---
-	  Say Y here if you have an E3 and want to use its mailboard,
-	  or any standard AT keyboard connected to the mailboard port.
-
-	  When used for the E3 mailboard, a non-standard key table
-	  must be loaded from userspace, possibly using udev extras
-	  provided keymap helper utility.
-
-	  To compile this driver as a module, choose M here;
-	  the module will be called ams_delta_serio.
 
 config SERIO_PS2MULT
 	tristate "TQC PS/2 multiplexer"
@@ -264,23 +197,13 @@ config SERIO_APBPS2
 
 config SERIO_OLPC_APSP
 	tristate "OLPC AP-SP input support"
-	depends on OLPC || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  Say Y here if you want support for the keyboard and touchpad included
 	  in the OLPC XO-1.75 and XO-4 laptops.
 
 	  To compile this driver as a module, choose M here: the module will
 	  be called olpc_apsp.
-
-config HYPERV_KEYBOARD
-	tristate "Microsoft Synthetic Keyboard driver"
-	depends on HYPERV
-	default HYPERV
-	help
-	  Select this option to enable the Hyper-V Keyboard driver.
-
-	  To compile this driver as a module, choose M here: the module will
-	  be called hyperv_keyboard.
 
 config SERIO_SUN4I_PS2
 	tristate "Allwinner A10 PS/2 controller support"

@@ -1,6 +1,6 @@
 config PINCTRL_ASPEED
 	bool
-	depends on (ARCH_ASPEED || COMPILE_TEST) && OF
+	depends on COMPILE_TEST && OF
 	depends on MFD_SYSCON
 	select PINMUX
 	select PINCONF
@@ -9,7 +9,7 @@ config PINCTRL_ASPEED
 
 config PINCTRL_ASPEED_G4
 	bool "Aspeed G4 SoC pin control"
-	depends on (MACH_ASPEED_G4 || COMPILE_TEST) && OF
+	depends on COMPILE_TEST && OF
 	select PINCTRL_ASPEED
 	help
 	  Say Y here to enable pin controller support for Aspeed's 4th
@@ -17,7 +17,7 @@ config PINCTRL_ASPEED_G4
 
 config PINCTRL_ASPEED_G5
 	bool "Aspeed G5 SoC pin control"
-	depends on (MACH_ASPEED_G5 || COMPILE_TEST) && OF
+	depends on COMPILE_TEST && OF
 	select PINCTRL_ASPEED
 	help
 	  Say Y here to enable pin controller support for Aspeed's 5th

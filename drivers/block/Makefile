@@ -6,20 +6,10 @@
 # Rewritten to use lists instead of if-statements.
 # 
 
-obj-$(CONFIG_MAC_FLOPPY)	+= swim3.o
-obj-$(CONFIG_BLK_DEV_SWIM)	+= swim_mod.o
-obj-$(CONFIG_BLK_DEV_FD)	+= floppy.o
-obj-$(CONFIG_AMIGA_FLOPPY)	+= amiflop.o
-obj-$(CONFIG_PS3_DISK)		+= ps3disk.o
-obj-$(CONFIG_PS3_VRAM)		+= ps3vram.o
-obj-$(CONFIG_ATARI_FLOPPY)	+= ataflop.o
-obj-$(CONFIG_AMIGA_Z2RAM)	+= z2ram.o
 obj-$(CONFIG_BLK_DEV_RAM)	+= brd.o
 obj-$(CONFIG_BLK_DEV_LOOP)	+= loop.o
 obj-$(CONFIG_BLK_DEV_DAC960)	+= DAC960.o
-obj-$(CONFIG_XILINX_SYSACE)	+= xsysace.o
 obj-$(CONFIG_CDROM_PKTCDVD)	+= pktcdvd.o
-obj-$(CONFIG_SUNVDC)		+= sunvdc.o
 obj-$(CONFIG_BLK_DEV_SKD)	+= skd.o
 
 obj-$(CONFIG_BLK_DEV_UMEM)	+= umem.o
@@ -38,7 +28,6 @@ obj-$(CONFIG_BLK_DEV_NULL_BLK)	+= null_blk.o
 obj-$(CONFIG_ZRAM) += zram/
 
 skd-y		:= skd_main.o
-swim_mod-y	:= swim.o swim_asm.o
 
 obj-$(CONFIG_VSERVICES_BLOCK_SERVER)     += vs_block_server.o
 CFLAGS_vs_block_server.o += -Werror

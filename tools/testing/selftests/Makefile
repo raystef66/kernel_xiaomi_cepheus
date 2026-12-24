@@ -22,7 +22,6 @@ TARGETS += mqueue
 TARGETS += net
 TARGETS += netfilter
 TARGETS += nsfs
-TARGETS += powerpc
 TARGETS += pstore
 TARGETS += ptrace
 TARGETS += seccomp
@@ -37,7 +36,6 @@ TARGETS += timers
 endif
 TARGETS += user
 TARGETS += vm
-TARGETS += x86
 TARGETS += zram
 #Please keep the TARGETS list alphabetically sorted
 # Run "make quicktest=1 run_tests" or

@@ -342,14 +342,6 @@ source "drivers/scsi/cxgbi/Kconfig"
 source "drivers/scsi/bnx2i/Kconfig"
 source "drivers/scsi/bnx2fc/Kconfig"
 source "drivers/scsi/be2iscsi/Kconfig"
-source "drivers/scsi/cxlflash/Kconfig"
-
-config SGIWD93_SCSI
-	tristate "SGI WD93C93 SCSI Driver"
-	depends on SGI_HAS_WD93 && SCSI
-  	help
-	  If you have a Western Digital WD93 SCSI controller on
-	  an SGI MIPS system, say Y.  Otherwise, say N.
 
 config BLK_DEV_3W_XXXX_RAID
 	tristate "3ware 5/6/7/8xxx ATA-RAID support"
@@ -424,20 +416,6 @@ config SCSI_AHA152X
 	  To compile this driver as a module, choose M here: the
 	  module will be called aha152x.
 
-config SCSI_AHA1542
-	tristate "Adaptec AHA1542 support"
-	depends on ISA && SCSI && ISA_DMA_API
-	---help---
-	  This is support for a SCSI host adapter.  It is explained in section
-	  3.4 of the SCSI-HOWTO, available from
-	  <http://www.tldp.org/docs.html#howto>.  Note that Trantor was
-	  purchased by Adaptec, and some former Trantor products are being
-	  sold under the Adaptec name.  If it doesn't work out of the box, you
-	  may have to change some settings in <file:drivers/scsi/aha1542.h>.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called aha1542.
-
 config SCSI_AHA1740
 	tristate "Adaptec AHA1740 support"
 	depends on EISA && SCSI
@@ -461,7 +439,6 @@ config SCSI_AACRAID
 
 	  To compile this driver as a module, choose M here: the module
 	  will be called aacraid.
-
 
 source "drivers/scsi/aic7xxx/Kconfig.aic7xxx"
 source "drivers/scsi/aic7xxx/Kconfig.aic79xx"
@@ -493,7 +470,7 @@ config SCSI_ADVANSYS
 	tristate "AdvanSys SCSI support"
 	depends on SCSI
 	depends on ISA || EISA || PCI
-	depends on ISA_DMA_API || !ISA
+	depends on !ISA
 	help
 	  This is a driver for all SCSI host adapters manufactured by
 	  AdvanSys. It is documented in the kernel source in
@@ -531,38 +508,6 @@ config SCSI_HPTIOP
 	  To compile this driver as a module, choose M here; the module
 	  will be called hptiop. If unsure, say N.
 
-config SCSI_BUSLOGIC
-	tristate "BusLogic SCSI support"
-	depends on (PCI || ISA || MCA) && SCSI && ISA_DMA_API && VIRT_TO_BUS
-	---help---
-	  This is support for BusLogic MultiMaster and FlashPoint SCSI Host
-	  Adapters. Consult the SCSI-HOWTO, available from
-	  <http://www.tldp.org/docs.html#howto>, and the files
-	  <file:Documentation/scsi/BusLogic.txt> and
-	  <file:Documentation/scsi/FlashPoint.txt> for more information.
-	  Note that support for FlashPoint is only available for 32-bit
-	  x86 configurations.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called BusLogic.
-
-config SCSI_FLASHPOINT
-	bool "FlashPoint support"
-	depends on SCSI_BUSLOGIC && PCI
-	help
-	  This option allows you to add FlashPoint support to the
-	  BusLogic SCSI driver. The FlashPoint SCCB Manager code is
-	  substantial, so users of MultiMaster Host Adapters may not
-	  wish to include it.
-
-config VMWARE_PVSCSI
-	tristate "VMware PVSCSI driver support"
-	depends on PCI && SCSI && X86
-	help
-	  This driver supports VMware's para virtualized SCSI HBA.
-	  To compile this driver as a module, choose M here: the
-	  module will be called vmw_pvscsi.
-
 config XEN_SCSI_FRONTEND
 	tristate "XEN SCSI frontend driver"
 	depends on SCSI && XEN
@@ -572,14 +517,6 @@ config XEN_SCSI_FRONTEND
 	  within another guest OS (usually Dom0).
 	  Only needed if the kernel is running in a XEN guest and generic
 	  SCSI access to a device is needed.
-
-config HYPERV_STORAGE
-	tristate "Microsoft Hyper-V virtual storage driver"
-	depends on SCSI && HYPERV
-	depends on m || SCSI_FC_ATTRS != m
-	default HYPERV
-	help
-	  Select this option to enable the Hyper-V virtual storage driver.
 
 config LIBFC
 	tristate "LibFC module"
@@ -600,17 +537,6 @@ config FCOE
 	depends on LIBFCOE
 	---help---
 	  Fibre Channel over Ethernet module
-
-config FCOE_FNIC
-	tristate "Cisco FNIC Driver"
-	depends on PCI && X86
-	depends on LIBFCOE
-	help
-	  This is support for the Cisco PCI-Express FCoE HBA.
-
-	  To compile this driver as a module, choose M here and read
-	  <file:Documentation/scsi/scsi.txt>.
-	  The module will be called fnic.
 
 config SCSI_SNIC
 	tristate "Cisco SNIC Driver"
@@ -638,54 +564,6 @@ config SCSI_DMX3191D
 
 	  To compile this driver as a module, choose M here: the
 	  module will be called dmx3191d.
-
-config SCSI_EATA
-	tristate "EATA ISA/EISA/PCI (DPT and generic EATA/DMA-compliant boards) support"
-	depends on (ISA || EISA || PCI) && SCSI && ISA_DMA_API
-	---help---
-	  This driver supports all EATA/DMA-compliant SCSI host adapters.  DPT
-	  ISA and all EISA I/O addresses are probed looking for the "EATA"
-	  signature. The addresses of all the PCI SCSI controllers reported
-          by the PCI subsystem are probed as well.
-
-	  You want to read the start of <file:drivers/scsi/eata.c> and the
-	  SCSI-HOWTO, available from
-	  <http://www.tldp.org/docs.html#howto>.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called eata.
-
-config SCSI_EATA_TAGGED_QUEUE
-	bool "enable tagged command queueing"
-	depends on SCSI_EATA
-	help
-	  This is a feature of SCSI-2 which improves performance: the host
-	  adapter can send several SCSI commands to a device's queue even if
-	  previous commands haven't finished yet.
-	  This is equivalent to the "eata=tc:y" boot option.
-
-config SCSI_EATA_LINKED_COMMANDS
-	bool "enable elevator sorting"
-	depends on SCSI_EATA
-	help
-	  This option enables elevator sorting for all probed SCSI disks and
-	  CD-ROMs. It definitely reduces the average seek distance when doing
-	  random seeks, but this does not necessarily result in a noticeable
-	  performance improvement: your mileage may vary...
-	  This is equivalent to the "eata=lc:y" boot option.
-
-config SCSI_EATA_MAX_TAGS
-	int "maximum number of queued commands"
-	depends on SCSI_EATA
-	default "16"
-	help
-	  This specifies how many SCSI commands can be maximally queued for
-	  each probed SCSI device. You should reduce the default value of 16
-	  only if you have disks with buggy or limited tagged command support.
-	  Minimum is 2 and maximum is 62. This value is also the window size
-	  used by the elevator sorting option above. The effective value used
-	  by the driver for each probed SCSI device is reported at boot time.
-	  This is equivalent to the "eata=mq:8" boot option.
 
 config SCSI_EATA_PIO
 	tristate "EATA-PIO (old DPT PM2001, PM2012A) support"
@@ -721,29 +599,6 @@ config SCSI_FUTURE_DOMAIN
 	  To compile this driver as a module, choose M here: the
 	  module will be called fdomain.
 
-config SCSI_GDTH
-	tristate "Intel/ICP (former GDT SCSI Disk Array) RAID Controller support"
-	depends on (ISA || EISA || PCI) && SCSI && ISA_DMA_API
-	---help---
-	  Formerly called GDT SCSI Disk Array Controller Support.
-
-	  This is a driver for RAID/SCSI Disk Array Controllers (EISA/ISA/PCI) 
-	  manufactured by Intel Corporation/ICP vortex GmbH. It is documented
-	  in the kernel source in <file:drivers/scsi/gdth.c> and
-	  <file:drivers/scsi/gdth.h>.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called gdth.
-
-config SCSI_ISCI
-	tristate "Intel(R) C600 Series Chipset SAS Controller"
-	depends on PCI && SCSI
-	depends on X86
-	select SCSI_SAS_LIBSAS
-	---help---
-	  This driver supports the 6Gb/s SAS capabilities of the storage
-	  control unit found in the Intel(R) C600 series chipset.
-
 config SCSI_GENERIC_NCR5380
 	tristate "Generic NCR5380/53c400 SCSI ISA card support"
 	depends on ISA && SCSI && HAS_IOPORT_MAP
@@ -770,52 +625,6 @@ config SCSI_IPS
 
 	  To compile this driver as a module, choose M here: the
 	  module will be called ips.
-
-config SCSI_IBMVSCSI
-	tristate "IBM Virtual SCSI support"
-	depends on PPC_PSERIES
-	select SCSI_SRP_ATTRS
-	help
-	  This is the IBM POWER Virtual SCSI Client
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called ibmvscsi.
-
-config SCSI_IBMVSCSIS
-	tristate "IBM Virtual SCSI Server support"
-	depends on PPC_PSERIES && TARGET_CORE && SCSI && PCI
-	help
-	  This is the IBM POWER Virtual SCSI Target Server
-	  This driver uses the SRP protocol for communication betwen servers
-	  guest and/or the host that run on the same server.
-	  More information on VSCSI protocol can be found at www.power.org
-
-	  The userspace configuration needed to initialize the driver can be
-	  be found here:
-
-	  https://github.com/powervm/ibmvscsis/wiki/Configuration
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called ibmvscsis.
-
-config SCSI_IBMVFC
-	tristate "IBM Virtual FC support"
-	depends on PPC_PSERIES && SCSI
-	depends on SCSI_FC_ATTRS
-	help
-	  This is the IBM POWER Virtual FC Client
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called ibmvfc.
-
-config SCSI_IBMVFC_TRACE
-	bool "enable driver internal trace"
-	depends on SCSI_IBMVFC
-	default y
-	help
-	  If you say Y here, the driver will trace all commands issued
-	  to the adapter. Performance impact is minimal. Trace can be
-	  dumped using /sys/class/scsi_host/hostXX/trace.
 
 config SCSI_INITIO
 	tristate "Initio 9100U(W) support"
@@ -934,18 +743,6 @@ config SCSI_NCR53C406A
 	  To compile this driver as a module, choose M here: the
 	  module will be called NCR53c406.
 
-config SCSI_NCR_D700
-	tristate "NCR Dual 700 MCA SCSI support"
-	depends on MCA && SCSI
-	select SCSI_SPI_ATTRS
-	help
-	  This is a driver for the MicroChannel Dual 700 card produced by
-	  NCR and commonly used in 345x/35xx/4100 class machines.  It always
-	  tries to negotiate sync and uses tag command queueing.
-
-	  Unless you have an NCR manufactured machine, the chances are that
-	  you do not have this SCSI card, so say N.
-
 config SCSI_LASI700
 	tristate "HP Lasi SCSI support for 53c700/710"
 	depends on GSC && SCSI
@@ -955,18 +752,9 @@ config SCSI_LASI700
 	  many PA-RISC workstations & servers.  If you do not know whether you
 	  have a Lasi chip, it is safe to say "Y" here.
 
-config SCSI_SNI_53C710
-	tristate "SNI RM SCSI support for 53c710"
-	depends on SNI_RM && SCSI
-	select SCSI_SPI_ATTRS
-	select 53C700_LE_ON_BE
-	help
-	  This is a driver for the onboard SCSI controller found in older
-	  SNI RM workstations & servers.
-
 config 53C700_LE_ON_BE
 	bool
-	depends on SCSI_LASI700 || SCSI_SNI_53C710
+	depends on SCSI_LASI700
 	default y
 
 config SCSI_STEX
@@ -980,11 +768,6 @@ config SCSI_STEX
 
 	  To compile this driver as a module, choose M here: the
 	  module will be called stex.
-
-config 53C700_BE_BUS
-	bool
-	depends on SCSI_A4000T || SCSI_ZORRO7XX || MVME16x_SCSI || BVME6000_SCSI
-	default y
 
 config SCSI_SYM53C8XX_2
 	tristate "SYM53C8XX Version 2 SCSI support"
@@ -1092,21 +875,9 @@ config SCSI_ZALON
 	  used on the add-in Bluefish, Barracuda & Shrike SCSI cards.
 	  Say Y here if you have one of these machines or cards.
 
-config SCSI_NCR_Q720
-	tristate "NCR Quad 720 MCA SCSI support"
-	depends on MCA && SCSI
-	select SCSI_SPI_ATTRS
-	help
-	  This is a driver for the MicroChannel Quad 720 card produced by
-	  NCR and commonly used in 345x/35xx/4100 class machines.  It always
-	  tries to negotiate sync and uses tag command queueing.
-
-	  Unless you have an NCR manufactured machine, the chances are that
-	  you do not have this SCSI card, so say N.
-
 config SCSI_NCR53C8XX_DEFAULT_TAGS
 	int "default tagged command queue depth"
-	depends on SCSI_ZALON || SCSI_NCR_Q720
+	depends on SCSI_ZALON
 	default "8"
 	---help---
 	  "Tagged command queuing" is a feature of SCSI-2 which improves
@@ -1132,7 +903,7 @@ config SCSI_NCR53C8XX_DEFAULT_TAGS
 
 config SCSI_NCR53C8XX_MAX_TAGS
 	int "maximum number of queued commands"
-	depends on SCSI_ZALON || SCSI_NCR_Q720
+	depends on SCSI_ZALON
 	default "32"
 	---help---
 	  This option allows you to specify the maximum number of commands
@@ -1149,7 +920,7 @@ config SCSI_NCR53C8XX_MAX_TAGS
 
 config SCSI_NCR53C8XX_SYNC
 	int "synchronous transfers frequency in MHz"
-	depends on SCSI_ZALON || SCSI_NCR_Q720
+	depends on SCSI_ZALON
 	default "20"
 	---help---
 	  The SCSI Parallel Interface-2 Standard defines 5 classes of transfer
@@ -1183,7 +954,7 @@ config SCSI_NCR53C8XX_SYNC
 
 config SCSI_NCR53C8XX_NO_DISCONNECT
 	bool "not allow targets to disconnect"
-	depends on (SCSI_ZALON || SCSI_NCR_Q720) && SCSI_NCR53C8XX_DEFAULT_TAGS=0
+	depends on SCSI_ZALON && SCSI_NCR53C8XX_DEFAULT_TAGS=0
 	help
 	  This option is only provided for safety if you suspect some SCSI
 	  device of yours to not support properly the target-disconnect
@@ -1220,18 +991,6 @@ config SCSI_QLOGIC_1280
 	  To compile this driver as a module, choose M here: the
 	  module will be called qla1280.
 
-config SCSI_QLOGICPTI
-	tristate "PTI Qlogic, ISP Driver"
-	depends on SBUS && SCSI
-	help
-	  This driver supports SBUS SCSI controllers from PTI or QLogic. These
-	  controllers are known under Solaris as qpti and in the openprom as
-	  PTI,ptisp or QLGC,isp. Note that PCI QLogic SCSI controllers are
-	  driven by a different driver.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called qlogicpti.
-
 source "drivers/scsi/qla2xxx/Kconfig"
 source "drivers/scsi/qla4xxx/Kconfig"
 source "drivers/scsi/qedi/Kconfig"
@@ -1257,7 +1016,7 @@ config SCSI_LPFC_DEBUG_FS
 
 config SCSI_SIM710
 	tristate "Simple 53c710 SCSI support (Compaq, NCR machines)"
-	depends on (EISA || MCA) && SCSI
+	depends on EISA && SCSI
 	select SCSI_SPI_ATTRS
 	---help---
 	  This driver is for NCR53c710 based SCSI host adapters.
@@ -1346,231 +1105,6 @@ config SCSI_DEBUG
 	  directory can be tweaked at run time.
 	  See <http://sg.danny.cz/sg/sdebug26.html> for more information.
 	  Mainly used for testing and best as a module. If unsure, say N.
-
-config SCSI_MESH
-	tristate "MESH (Power Mac internal SCSI) support"
-	depends on PPC32 && PPC_PMAC && SCSI
-	help
-	  Many Power Macintoshes and clones have a MESH (Macintosh Enhanced
-	  SCSI Hardware) SCSI bus adaptor (the 7200 doesn't, but all of the
-	  other Power Macintoshes do). Say Y to include support for this SCSI
-	  adaptor.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called mesh.
-
-config SCSI_MESH_SYNC_RATE
-	int "maximum synchronous transfer rate (MB/s) (0 = async)"
-	depends on SCSI_MESH
-	default "5"
-	help
-	  On Power Macintoshes (and clones) where the MESH SCSI bus adaptor
-	  drives a bus which is entirely internal to the machine (such as the
-	  7500, 7600, 8500, etc.), the MESH is capable of synchronous
-	  operation at up to 10 MB/s. On machines where the SCSI bus
-	  controlled by the MESH can have external devices connected, it is
-	  usually rated at 5 MB/s. 5 is a safe value here unless you know the
-	  MESH SCSI bus is internal only; in that case you can say 10. Say 0
-	  to disable synchronous operation.
-
-config SCSI_MESH_RESET_DELAY_MS
-	int "initial bus reset delay (ms) (0 = no reset)"
-	depends on SCSI_MESH
-	default "4000"
-
-config SCSI_MAC53C94
-	tristate "53C94 (Power Mac external SCSI) support"
-	depends on PPC32 && PPC_PMAC && SCSI
-	help
-	  On Power Macintoshes (and clones) with two SCSI buses, the external
-	  SCSI bus is usually controlled by a 53C94 SCSI bus adaptor. Older
-	  machines which only have one SCSI bus, such as the 7200, also use
-	  the 53C94. Say Y to include support for the 53C94.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called mac53c94.
-
-source "drivers/scsi/arm/Kconfig"
-
-config JAZZ_ESP
-	bool "MIPS JAZZ FAS216 SCSI support"
-	depends on MACH_JAZZ && SCSI=y
-	select SCSI_SPI_ATTRS
-	help
-	  This is the driver for the onboard SCSI host adapter of MIPS Magnum
-	  4000, Acer PICA, Olivetti M700-10 and a few other identical OEM
-	  systems.
-
-config A3000_SCSI
-	tristate "A3000 WD33C93A support"
-	depends on AMIGA && SCSI
-	help
-	  If you have an Amiga 3000 and have SCSI devices connected to the
-	  built-in SCSI controller, say Y. Otherwise, say N.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called a3000.
-
-config A2091_SCSI
-	tristate "A2091/A590 WD33C93A support"
-	depends on ZORRO && SCSI
-	help
-	  If you have a Commodore A2091 SCSI controller, say Y. Otherwise,
-	  say N.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called a2091.
-
-config GVP11_SCSI
-	tristate "GVP Series II WD33C93A support"
-	depends on ZORRO && SCSI
-	---help---
-	  If you have a Great Valley Products Series II SCSI controller,
-	  answer Y. Also say Y if you have a later model of GVP SCSI
-	  controller (such as the GVP A4008 or a Combo board). Otherwise,
-	  answer N. This driver does NOT work for the T-Rex series of
-	  accelerators from TekMagic and GVP-M.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called gvp11.
-
-config SCSI_A4000T
-	tristate "A4000T NCR53c710 SCSI support"
-	depends on AMIGA && SCSI
-	select SCSI_SPI_ATTRS
-	help
-	  If you have an Amiga 4000T and have SCSI devices connected to the
-	  built-in SCSI controller, say Y. Otherwise, say N.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called a4000t.
-
-config SCSI_ZORRO7XX
-	tristate "Zorro NCR53c710 SCSI support"
-	depends on ZORRO && SCSI
-	select SCSI_SPI_ATTRS
-	help
-	  Support for various NCR53c710-based SCSI controllers on Zorro
-	  expansion boards for the Amiga.
-	  This includes:
-	    - the Amiga 4091 Zorro III SCSI-2 controller,
-	    - the MacroSystem Development's WarpEngine Amiga SCSI-2 controller
-	      (info at
-	      <http://www.lysator.liu.se/amiga/ar/guide/ar310.guide?FEATURE5>),
-	    - the SCSI controller on the Phase5 Blizzard PowerUP 603e+
-	      accelerator card for the Amiga 1200,
-	    - the SCSI controller on the GVP Turbo 040/060 accelerator.
-
-config ATARI_SCSI
-	tristate "Atari native SCSI support"
-	depends on ATARI && SCSI
-	select SCSI_SPI_ATTRS
-	select NVRAM
-	---help---
-	  If you have an Atari with built-in NCR5380 SCSI controller (TT,
-	  Falcon, ...) say Y to get it supported. Of course also, if you have
-	  a compatible SCSI controller (e.g. for Medusa).
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called atari_scsi.
-
-	  This driver supports both styles of NCR integration into the
-	  system: the TT style (separate DMA), and the Falcon style (via
-	  ST-DMA, replacing ACSI).  It does NOT support other schemes, like
-	  in the Hades (without DMA).
-
-config MAC_SCSI
-	tristate "Macintosh NCR5380 SCSI"
-	depends on MAC && SCSI
-	select SCSI_SPI_ATTRS
-	help
-	  This is the NCR 5380 SCSI controller included on most of the 68030
-	  based Macintoshes.  If you have one of these say Y and read the
-	  SCSI-HOWTO, available from
-	  <http://www.tldp.org/docs.html#howto>.
-
-config SCSI_MAC_ESP
-	tristate "Macintosh NCR53c9[46] SCSI"
-	depends on MAC && SCSI
-	select SCSI_SPI_ATTRS
-	help
-	  This is the NCR 53c9x SCSI controller found on most of the 68040
-	  based Macintoshes.
-
-	  To compile this driver as a module, choose M here: the module
-	  will be called mac_esp.
-
-config MVME147_SCSI
-	bool "WD33C93 SCSI driver for MVME147"
-	depends on MVME147 && SCSI=y
-	select SCSI_SPI_ATTRS
-	help
-	  Support for the on-board SCSI controller on the Motorola MVME147
-	  single-board computer.
-
-config MVME16x_SCSI
-	tristate "NCR53C710 SCSI driver for MVME16x"
-	depends on MVME16x && SCSI
-	select SCSI_SPI_ATTRS
-	help
-	  The Motorola MVME162, 166, 167, 172 and 177 boards use the NCR53C710
-	  SCSI controller chip.  Almost everyone using one of these boards
-	  will want to say Y to this question.
-
-config BVME6000_SCSI
-	tristate "NCR53C710 SCSI driver for BVME6000"
-	depends on BVME6000 && SCSI
-	select SCSI_SPI_ATTRS
-	help
-	  The BVME4000 and BVME6000 boards from BVM Ltd use the NCR53C710
-	  SCSI controller chip.  Almost everyone using one of these boards
-	  will want to say Y to this question.
-
-config SUN3_SCSI
-	tristate "Sun3 NCR5380 SCSI"
-	depends on SUN3 && SCSI
-	select SCSI_SPI_ATTRS
-	help
-	  This option will enable support for the OBIO (onboard io) NCR5380
-	  SCSI controller found in the Sun 3/50 and 3/60, as well as for
-	  "Sun3" type VME scsi controllers also based on the NCR5380.
-	  General Linux information on the Sun 3 series (now discontinued)
-	  is at <http://www.angelfire.com/ca2/tech68k/sun3.html>.
-
-config SUN3X_ESP
-	bool "Sun3x ESP SCSI"
-	depends on SUN3X && SCSI=y
-	select SCSI_SPI_ATTRS
-	help
-	  The ESP was an on-board SCSI controller used on Sun 3/80
-	  machines.  Say Y here to compile in support for it.
-
-config SCSI_SUNESP
-	tristate "Sparc ESP Scsi Driver"
-	depends on SBUS && SCSI
-	select SCSI_SPI_ATTRS
-	help
-	  This is the driver for the Sun ESP SCSI host adapter. The ESP
-	  chipset is present in most SPARC SBUS-based computers and
-	  supports the Emulex family of ESP SCSI chips (esp100, esp100A,
-	  esp236, fas101, fas236) as well as the Qlogic fas366 SCSI chip.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called sun_esp.
-
-config ZFCP
-	tristate "FCP host bus adapter driver for IBM eServer zSeries"
-	depends on S390 && QDIO && SCSI
-	depends on SCSI_FC_ATTRS
-	help
-          If you want to access SCSI devices attached to your IBM eServer
-          zSeries by means of Fibre Channel interfaces say Y.
-          For details please refer to the documentation provided by IBM at
-          <http://oss.software.ibm.com/developerworks/opensource/linux390>
-
-          This driver is also available as a module. This module will be
-          called zfcp. If you want to compile it as a module, say M here
-          and read <file:Documentation/kbuild/modules.txt>.
 
 config SCSI_PMCRAID
 	tristate "PMC SIERRA Linux MaxRAID adapter support"

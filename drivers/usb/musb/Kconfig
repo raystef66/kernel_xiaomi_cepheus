@@ -72,54 +72,26 @@ config USB_MUSB_SUNXI
 	depends on GENERIC_PHY
 	select SUNXI_SRAM
 
-config USB_MUSB_DAVINCI
-	tristate "DaVinci"
-	depends on ARCH_DAVINCI_DMx
-	depends on NOP_USB_XCEIV
-	depends on BROKEN
-
-config USB_MUSB_DA8XX
-	tristate "DA8xx/OMAP-L1x"
-	depends on ARCH_DAVINCI_DA8XX
-	depends on NOP_USB_XCEIV
-	select PHY_DA8XX_USB
-
 config USB_MUSB_TUSB6010
 	tristate "TUSB6010"
 	depends on HAS_IOMEM
-	depends on (ARCH_OMAP2PLUS || COMPILE_TEST) && !BLACKFIN
+	depends on COMPILE_TEST
 	depends on NOP_USB_XCEIV = USB_MUSB_HDRC # both built-in or both modules
-
-config USB_MUSB_OMAP2PLUS
-	tristate "OMAP2430 and onwards"
-	depends on ARCH_OMAP2PLUS && USB
-	depends on OMAP_CONTROL_PHY || !OMAP_CONTROL_PHY
-	select GENERIC_PHY
-
-config USB_MUSB_AM35X
-	tristate "AM35x"
-	depends on ARCH_OMAP
-	depends on NOP_USB_XCEIV
 
 config USB_MUSB_DSPS
 	tristate "TI DSPS platforms"
 	select USB_MUSB_AM335X_CHILD
-	depends on ARCH_OMAP2PLUS || COMPILE_TEST
+	depends on COMPILE_TEST
 	depends on OF_IRQ
-
-config USB_MUSB_BLACKFIN
-	tristate "Blackfin"
-	depends on (BF54x && !BF544) || (BF52x && ! BF522 && !BF523)
-	depends on NOP_USB_XCEIV
 
 config USB_MUSB_UX500
 	tristate "Ux500 platforms"
-	depends on ARCH_U8500 || COMPILE_TEST
+	depends on COMPILE_TEST
 
 config USB_MUSB_JZ4740
 	tristate "JZ4740"
 	depends on NOP_USB_XCEIV
-	depends on MACH_JZ4740 || COMPILE_TEST
+	depends on COMPILE_TEST
 	depends on USB_MUSB_GADGET
 	depends on USB_OTG_BLACKLIST_HUB
 
@@ -146,30 +118,6 @@ config USB_UX500_DMA
 	depends on USB_MUSB_UX500
 	help
 	  Enable DMA transfers on UX500 platforms.
-
-config USB_INVENTRA_DMA
-	bool 'Inventra'
-	depends on USB_MUSB_OMAP2PLUS || USB_MUSB_BLACKFIN
-	help
-	  Enable DMA transfers using Mentor's engine.
-
-config USB_TI_CPPI_DMA
-	bool 'TI CPPI (Davinci)'
-	depends on USB_MUSB_DAVINCI
-	help
-	  Enable DMA transfers when TI CPPI DMA is available.
-
-config USB_TI_CPPI41_DMA
-	bool 'TI CPPI 4.1'
-	depends on (ARCH_OMAP || ARCH_DAVINCI_DA8XX) && DMADEVICES
-	select TI_CPPI41
-
-config USB_TUSB_OMAP_DMA
-	bool 'TUSB 6010'
-	depends on USB_MUSB_TUSB6010 = USB_MUSB_HDRC # both built-in or both modules
-	depends on ARCH_OMAP
-	help
-	  Enable DMA transfers on TUSB 6010 when OMAP DMA is available.
 
 endif # !MUSB_PIO_ONLY
 

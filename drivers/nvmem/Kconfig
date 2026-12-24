@@ -15,7 +15,7 @@ if NVMEM
 
 config NVMEM_IMX_IIM
 	tristate "i.MX IC Identification Module support"
-	depends on ARCH_MXC || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  This is a driver for the IC Identification Module (IIM) available on
 	  i.MX SoCs, providing access to 4 Kbits of programmable
@@ -26,7 +26,7 @@ config NVMEM_IMX_IIM
 
 config NVMEM_IMX_OCOTP
 	tristate "i.MX6 On-Chip OTP Controller support"
-	depends on SOC_IMX6 || COMPILE_TEST
+	depends on COMPILE_TEST
 	depends on HAS_IOMEM
 	help
 	  This is a driver for the On-Chip OTP Controller (OCOTP) available on
@@ -38,7 +38,7 @@ config NVMEM_IMX_OCOTP
 
 config NVMEM_LPC18XX_EEPROM
 	tristate "NXP LPC18XX EEPROM Memory Support"
-	depends on ARCH_LPC18XX || COMPILE_TEST
+	depends on COMPILE_TEST
 	depends on HAS_IOMEM
 	help
 	  Say Y here to include support for NXP LPC18xx EEPROM memory found in
@@ -48,7 +48,7 @@ config NVMEM_LPC18XX_EEPROM
 
 config NVMEM_LPC18XX_OTP
 	tristate "NXP LPC18XX OTP Memory Support"
-	depends on ARCH_LPC18XX || COMPILE_TEST
+	depends on COMPILE_TEST
 	depends on HAS_IOMEM
 	help
 	  Say Y here to include support for NXP LPC18xx OTP memory found on
@@ -58,7 +58,7 @@ config NVMEM_LPC18XX_OTP
 
 config NVMEM_MXS_OCOTP
 	tristate "Freescale MXS On-Chip OTP Memory Support"
-	depends on ARCH_MXS || COMPILE_TEST
+	depends on COMPILE_TEST
 	depends on HAS_IOMEM
 	help
 	  If you say Y here, you will get readonly access to the
@@ -133,7 +133,7 @@ config NVMEM_SUNXI_SID
 
 config NVMEM_VF610_OCOTP
 	tristate "VF610 SoC OCOTP support"
-	depends on SOC_VF610 || COMPILE_TEST
+	depends on COMPILE_TEST
 	depends on HAS_IOMEM
 	help
 	  This is a driver for the 'OCOTP' peripheral available on Vybrid

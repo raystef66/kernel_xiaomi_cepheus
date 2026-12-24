@@ -132,7 +132,7 @@ config AD799X
 
 config ASPEED_ADC
 	tristate "Aspeed ADC"
-	depends on ARCH_ASPEED || COMPILE_TEST
+	depends on COMPILE_TEST
 	depends on COMMON_CLK
 	help
 	  If you say yes here you get support for the ADC included in Aspeed
@@ -141,22 +141,9 @@ config ASPEED_ADC
 	  To compile this driver as a module, choose M here: the module will be
 	  called aspeed_adc.
 
-config AT91_ADC
-	tristate "Atmel AT91 ADC"
-	depends on ARCH_AT91
-	depends on INPUT
-	select IIO_BUFFER
-	select IIO_TRIGGERED_BUFFER
-	select SYSFS
-	help
-	  Say yes here to build support for Atmel AT91 ADC.
-
-	  To compile this driver as a module, choose M here: the module will be
-	  called at91_adc.
-
 config AT91_SAMA5D2_ADC
 	tristate "Atmel AT91 SAMA5D2 ADC"
-	depends on ARCH_AT91 || COMPILE_TEST
+	depends on COMPILE_TEST
 	depends on HAS_IOMEM
 	select IIO_BUFFER
 	select IIO_TRIGGERED_BUFFER
@@ -192,7 +179,6 @@ config BCM_IPROC_ADC
 	tristate "Broadcom IPROC ADC driver"
 	depends on ARCH_BCM_IPROC || COMPILE_TEST
 	depends on MFD_SYSCON
-	default ARCH_BCM_CYGNUS
 	help
 	  Say Y here if you want to add support for the Broadcom static
 	  ADC driver.
@@ -262,20 +248,9 @@ config ENVELOPE_DETECTOR
 	  To compile this driver as a module, choose M here: the module will be
 	  called envelope-detector.
 
-config EP93XX_ADC
-	tristate "Cirrus Logic EP93XX ADC driver"
-	depends on ARCH_EP93XX
-	help
-	  Driver for the ADC module on the EP93XX series of SoC from Cirrus Logic.
-	  It's recommended to switch on CONFIG_HIGH_RES_TIMERS option, in this
-	  case driver will reduce its CPU usage by 90% in some use cases.
-
-	  To compile this driver as a module, choose M here: the module will be
-	  called ep93xx_adc.
-
 config EXYNOS_ADC
 	tristate "Exynos ADC driver support"
-	depends on ARCH_EXYNOS || ARCH_S3C24XX || ARCH_S3C64XX || (OF && COMPILE_TEST)
+	depends on ARCH_EXYNOS || OF && COMPILE_TEST
 	depends on HAS_IOMEM
 	help
 	  Core support for the ADC block found in the Samsung EXYNOS series
@@ -347,7 +322,7 @@ config INA2XX_ADC
 
 config IMX7D_ADC
 	tristate "Freescale IMX7D ADC driver"
-	depends on ARCH_MXC || COMPILE_TEST
+	depends on COMPILE_TEST
 	depends on HAS_IOMEM
 	help
 	  Say yes here to build support for IMX7D ADC.
@@ -366,7 +341,7 @@ config LP8788_ADC
 
 config LPC18XX_ADC
 	tristate "NXP LPC18xx ADC driver"
-	depends on ARCH_LPC18XX || COMPILE_TEST
+	depends on COMPILE_TEST
 	depends on OF && HAS_IOMEM
 	help
 	  Say yes here to build support for NXP LPC18XX ADC.
@@ -376,7 +351,7 @@ config LPC18XX_ADC
 
 config LPC32XX_ADC
 	tristate "NXP LPC32XX ADC"
-	depends on ARCH_LPC32XX || COMPILE_TEST
+	depends on COMPILE_TEST
 	depends on HAS_IOMEM
 	help
 	  Say yes here to build support for the integrated ADC inside the
@@ -554,17 +529,6 @@ config PALMAS_GPADC
 config QCOM_VADC_COMMON
 	tristate
 
-config QCOM_PM8XXX_XOADC
-	tristate "Qualcomm SSBI PM8xxx PMIC XOADCs"
-	depends on MFD_PM8XXX
-	select QCOM_VADC_COMMON
-	help
-	  ADC driver for the XOADC portions of the Qualcomm PM8xxx PMICs
-	  using SSBI transport: PM8018, PM8038, PM8058, PM8921.
-
-	  To compile this driver as a module, choose M here: the module
-	  will be called qcom-pm8xxx-xoadc.
-
 config QCOM_SPMI_IADC
 	tristate "Qualcomm SPMI PMIC current ADC"
 	depends on SPMI
@@ -636,22 +600,9 @@ config QCOM_RRADC
 	  To compile this driver as a module, choose M here: the module will
 	  be called qcom-rradc.
 
-config RCAR_GYRO_ADC
-	tristate "Renesas R-Car GyroADC driver"
-	depends on ARCH_RCAR_GEN2 || (ARM && COMPILE_TEST)
-	help
-	  Say yes here to build support for the GyroADC found in Renesas
-	  R-Car Gen2 SoCs. This block is a simple SPI offload engine for
-	  reading data out of attached compatible ADCs in a round-robin
-	  fashion. Up to 4 or 8 ADC channels are supported by this block,
-	  depending on which ADCs are attached.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called rcar-gyroadc.
-
 config ROCKCHIP_SARADC
 	tristate "Rockchip SARADC driver"
-	depends on ARCH_ROCKCHIP || (ARM && COMPILE_TEST)
+	depends on ARCH_ROCKCHIP
 	depends on RESET_CONTROLLER
 	help
 	  Say yes here to build support for the SARADC found in SoCs from
@@ -662,7 +613,7 @@ config ROCKCHIP_SARADC
 
 config SPEAR_ADC
 	tristate "ST SPEAr ADC"
-	depends on PLAT_SPEAR || COMPILE_TEST
+	depends on COMPILE_TEST
 	depends on HAS_IOMEM
 	help
 	  Say yes here to build support for the integrated ADC inside the
@@ -673,7 +624,7 @@ config SPEAR_ADC
 
 config STM32_ADC_CORE
 	tristate "STMicroelectronics STM32 adc core"
-	depends on ARCH_STM32 || COMPILE_TEST
+	depends on COMPILE_TEST
 	depends on HAS_DMA
 	depends on OF
 	depends on REGULATOR
@@ -699,25 +650,10 @@ config STM32_ADC
 	  This driver can also be built as a module.  If so, the module
 	  will be called stm32-adc.
 
-config STX104
-	tristate "Apex Embedded Systems STX104 driver"
-	depends on PC104 && X86 && ISA_BUS_API
-	select GPIOLIB
-	help
-	  Say yes here to build support for the Apex Embedded Systems STX104
-	  integrated analog PC/104 card.
-
-	  This driver supports the 16 channels of single-ended (8 channels of
-	  differential) analog inputs, 2 channels of analog output, 4 digital
-	  inputs, and 4 digital outputs provided by the STX104.
-
-	  The base port addresses for the devices may be configured via the base
-	  array module parameter.
-
 config SUN4I_GPADC
 	tristate "Support for the Allwinner SoCs GPADC"
 	depends on IIO
-	depends on MFD_SUN4I_GPADC || MACH_SUN8I
+	depends on MFD_SUN4I_GPADC
 	depends on THERMAL || !THERMAL_OF
 	help
 	  Say yes here to build support for Allwinner (A10, A13 and A31) SoCs
@@ -923,7 +859,7 @@ config VIPERBOARD_ADC
 
 config XILINX_XADC
 	tristate "Xilinx XADC driver"
-	depends on ARCH_ZYNQ || MICROBLAZE || COMPILE_TEST
+	depends on COMPILE_TEST
 	depends on HAS_IOMEM
 	select IIO_BUFFER
 	select IIO_TRIGGERED_BUFFER

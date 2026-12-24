@@ -102,43 +102,16 @@ config SATA_AHCI_PLATFORM
 
 config AHCI_BRCM
 	tristate "Broadcom AHCI SATA support"
-	depends on ARCH_BRCMSTB || BMIPS_GENERIC || ARCH_BCM_NSP || \
-		   ARCH_BCM_63XX
+	depends on ARCH_BRCMSTB
 	help
 	  This option enables support for the AHCI SATA3 controller found on
 	  Broadcom SoC's.
 
 	  If unsure, say N.
 
-config AHCI_DA850
-	tristate "DaVinci DA850 AHCI SATA support"
-	depends on ARCH_DAVINCI_DA850
-	help
-	  This option enables support for the DaVinci DA850 SoC's
-	  onboard AHCI SATA.
-
-	  If unsure, say N.
-
-config AHCI_DM816
-	tristate "DaVinci DM816 AHCI SATA support"
-	depends on ARCH_OMAP2PLUS
-	help
-	  This option enables support for the DaVinci DM816 SoC's
-	  onboard AHCI SATA controller.
-
-	  If unsure, say N.
-
-config AHCI_ST
-	tristate "ST AHCI SATA support"
-	depends on ARCH_STI
-	help
-	  This option enables support for ST AHCI SATA controller.
-
-	  If unsure, say N.
-
 config AHCI_IMX
 	tristate "Freescale i.MX AHCI SATA support"
-	depends on MFD_SYSCON && (ARCH_MXC || COMPILE_TEST)
+	depends on MFD_SYSCON && COMPILE_TEST
 	depends on (HWMON && (THERMAL || !THERMAL_OF)) || !HWMON
 	help
 	  This option enables support for the Freescale i.MX SoC's
@@ -171,15 +144,6 @@ config AHCI_MVEBU
 	help
 	  This option enables support for the Marvebu EBU SoC's
 	  onboard AHCI SATA.
-
-	  If unsure, say N.
-
-config AHCI_OCTEON
-	tristate "Cavium Octeon Soc Serial ATA"
-	depends on SATA_AHCI_PLATFORM && CAVIUM_OCTEON_SOC
-	default y
-	help
-	  This option enables support for Cavium Octeon SoC Serial ATA.
 
 	  If unsure, say N.
 
@@ -216,19 +180,9 @@ config AHCI_QORIQ
 
 	  If unsure, say N.
 
-config SATA_FSL
-	tristate "Freescale 3.0Gbps SATA support"
-	depends on FSL_SOC
-	help
-	  This option enables support for Freescale 3.0Gbps SATA controller.
-	  It can be found on MPC837x and MPC8315.
-
-	  If unsure, say N.
-
 config SATA_GEMINI
 	tristate "Gemini SATA bridge support"
-	depends on ARCH_GEMINI || COMPILE_TEST
-	default ARCH_GEMINI
+	depends on COMPILE_TEST
 	help
 	  This enabled support for the FTIDE010 to SATA bridge
 	  found in Cortina Systems Gemini platform.
@@ -297,15 +251,6 @@ config PDC_ADMA
 
 	  If unsure, say N.
 
-config PATA_OCTEON_CF
-	tristate "OCTEON Boot Bus Compact Flash support"
-	depends on CAVIUM_OCTEON_SOC
-	help
-	  This option enables a polled compact flash driver for use with
-	  compact flash cards attached to the OCTEON boot bus.
-
-	  If unsure, say N.
-
 config SATA_QSTOR
 	tristate "Pacific Digital SATA QStor support"
 	depends on PCI
@@ -361,7 +306,6 @@ config SATA_DWC_OLD_DMA
 	bool "Support old device trees"
 	depends on SATA_DWC
 	select DW_DMAC_CORE
-	default y if 460EX
 	help
 	  This option enables support for old device trees without the
 	  "dmas" property.
@@ -381,7 +325,7 @@ config SATA_DWC_VDEBUG
 config SATA_HIGHBANK
 	tristate "Calxeda Highbank SATA support"
 	depends on HAS_DMA
-	depends on ARCH_HIGHBANK || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  This option enables support for the Calxeda Highbank SoC's
 	  onboard SATA.
@@ -391,8 +335,7 @@ config SATA_HIGHBANK
 config SATA_MV
 	tristate "Marvell SATA support"
 	depends on HAS_DMA
-	depends on PCI || ARCH_DOVE || ARCH_MV78XX0 || \
-		   ARCH_MVEBU || ARCH_ORION5X || COMPILE_TEST
+	depends on PCI || ARCH_MVEBU || COMPILE_TEST
 	select GENERIC_PHY
 	help
 	  This option enables support for the Marvell Serial ATA family.
@@ -499,7 +442,7 @@ config PATA_AMD
 
 config PATA_ARASAN_CF
 	tristate "ARASAN CompactFlash PATA Controller Support"
-	depends on ARCH_SPEAR13XX || COMPILE_TEST
+	depends on COMPILE_TEST
 	depends on DMADEVICES
 	select DMA_ENGINE
 	help
@@ -531,24 +474,6 @@ config PATA_ATP867X
 
 	  If unsure, say N.
 
-config PATA_BF54X
-	tristate "Blackfin 54x ATAPI support"
-	depends on BF542 || BF548 || BF549
-	help
-	  This option enables support for the built-in ATAPI controller on
-	  Blackfin 54x family chips.
-
-	  If unsure, say N.
-
-config PATA_BK3710
-	tristate "Palmchip BK3710 PATA support"
-	depends on ARCH_DAVINCI
-	help
-	  This option enables support for the integrated IDE controller on
-	  the TI DaVinci SoC.
-
-	  If unsure, say N.
-
 config PATA_CMD64X
 	tristate "CMD64x PATA support"
 	depends on PCI
@@ -560,7 +485,7 @@ config PATA_CMD64X
 
 config PATA_CS5520
 	tristate "CS5510/5520 PATA support"
-	depends on PCI && (X86_32 || COMPILE_TEST)
+	depends on PCI && COMPILE_TEST
 	help
 	  This option enables support for the Cyrix 5510/5520
 	  companion chip used with the MediaGX/Geode processor family.
@@ -569,25 +494,16 @@ config PATA_CS5520
 
 config PATA_CS5530
 	tristate "CS5530 PATA support"
-	depends on PCI && (X86_32 || COMPILE_TEST)
+	depends on PCI && COMPILE_TEST
 	help
 	  This option enables support for the Cyrix/NatSemi/AMD CS5530
 	  companion chip used with the MediaGX/Geode processor family.
 
 	  If unsure, say N.
 
-config PATA_CS5535
-	tristate "CS5535 PATA support (Experimental)"
-	depends on PCI && X86_32
-	help
-	  This option enables support for the NatSemi/AMD CS5535
-	  companion chip used with the Geode processor family.
-
-	  If unsure, say N.
-
 config PATA_CS5536
 	tristate "CS5536 PATA support"
-	depends on PCI && (X86_32 || MIPS || COMPILE_TEST)
+	depends on PCI && COMPILE_TEST
 	help
 	  This option enables support for the AMD CS5536
 	  companion chip used with the Geode LX processor family.
@@ -609,26 +525,6 @@ config PATA_EFAR
 	help
 	  This option enables support for the EFAR SLC90E66
 	  IDE controller found on some older machines.
-
-	  If unsure, say N.
-
-config PATA_EP93XX
-	tristate "Cirrus Logic EP93xx PATA support"
-	depends on ARCH_EP93XX
-	help
-	  This option enables support for the PATA controller in
-	  the Cirrus Logic EP9312 and EP9315 ARM CPU.
-
-	  If unsure, say N.
-
-config PATA_FTIDE010
-	tristate "Faraday Technology FTIDE010 PATA support"
-	depends on OF
-	depends on ARM
-	depends on SATA_GEMINI
-	help
-	  This option enables support for the Faraday FTIDE010
-	  PATA controller found in the Cortina Gemini SoCs.
 
 	  If unsure, say N.
 
@@ -676,23 +572,6 @@ config PATA_HPT3X3_DMA
 	  controllers. Enable with care as there are still some
 	  problems with DMA on this chipset.
 
-config PATA_ICSIDE
-	tristate "Acorn ICS PATA support"
-	depends on ARM && ARCH_ACORN
-	help
-	  On Acorn systems, say Y here if you wish to use the ICS PATA
-	  interface card.  This is not required for ICS partition support.
-	  If you are unsure, say N to this.
-
-config PATA_IMX
-	tristate "PATA support for Freescale iMX"
-	depends on ARCH_MXC
-	help
-	  This option enables support for the PATA host available on Freescale
-          iMX SoCs.
-
-	  If unsure, say N.
-
 config PATA_IT8213
 	tristate "IT8213 PATA support (Experimental)"
 	depends on PCI
@@ -721,15 +600,6 @@ config PATA_JMICRON
 
 	  If unsure, say N.
 
-config PATA_MACIO
-	tristate "Apple PowerMac/PowerBook internal 'MacIO' IDE"
-	depends on PPC_PMAC
-	help
-	  Most IDE capable PowerMacs have IDE busses driven by a variant
-          of this controller which is part of the Apple chipset used on
-          most PowerMac models. Some models have multiple busses using
-          different chipsets, though generally, MacIO is one of them.
-
 config PATA_MARVELL
 	tristate "Marvell PATA support via legacy mode"
 	depends on PCI
@@ -738,16 +608,6 @@ config PATA_MARVELL
 	  controllers. If you wish to use only the SATA ports then select
 	  the AHCI driver alone. If you wish to the use the PATA port or
 	  both SATA and PATA include this driver.
-
-	  If unsure, say N.
-
-config PATA_MPC52xx
-	tristate "Freescale MPC52xx SoC internal IDE"
-	depends on PPC_MPC52xx && PPC_BESTCOMM
-	select PPC_BESTCOMM_ATA
-	help
-	  This option enables support for integrated IDE controller
-	  of the Freescale MPC52xx SoC.
 
 	  If unsure, say N.
 
@@ -834,7 +694,7 @@ config PATA_RDC
 
 config PATA_SC1200
 	tristate "SC1200 PATA support"
-	depends on PCI && (X86_32 || COMPILE_TEST)
+	depends on PCI && COMPILE_TEST
 	help
 	  This option enables support for the NatSemi/AMD SC1200 SoC
 	  companion chip used with the Geode processor family.
@@ -902,17 +762,6 @@ config PATA_VIA
 
 	  If unsure, say N.
 
-config PATA_PXA
-	tristate "PXA DMA-capable PATA support"
-	depends on ARCH_PXA
-	help
-	  This option enables support for harddrive attached to PXA CPU's bus.
-
-	  NOTE: This driver utilizes PXA DMA controller, in case your hardware
-	        is not capable of doing MWDMA, use pata_platform instead.
-
-	  If unsure, say N.
-
 config PATA_WINBOND
 	tristate "Winbond SL82C105 PATA support"
 	depends on PCI
@@ -945,31 +794,12 @@ config PATA_CMD640_PCI
 
 	  If unsure, say N.
 
-config PATA_FALCON
-	tristate "Atari Falcon PATA support"
-	depends on M68K && ATARI
-	help
-	  This option enables support for the on-board IDE
-	  interface on the Atari Falcon.
-
-	  If unsure, say N.
-
 config PATA_ISAPNP
 	tristate "ISA Plug and Play PATA support"
 	depends on ISAPNP
 	help
 	  This option enables support for ISA plug & play ATA
 	  controllers such as those found on old soundcards.
-
-	  If unsure, say N.
-
-config PATA_IXP4XX_CF
-	tristate "IXP4XX Compact Flash support"
-	depends on ARCH_IXP4XX
-	help
-	  This option enables support for a Compact Flash connected on
-	  the ixp4xx expansion bus. This driver had been written for
-	  Loft/Avila boards in mind but can work with others.
 
 	  If unsure, say N.
 
@@ -999,15 +829,6 @@ config PATA_OPTI
 
 	  If unsure, say N.
 
-config PATA_PALMLD
-	tristate "Palm LifeDrive PATA support"
-	depends on MACH_PALMLD
-	help
-	  This option enables support for Palm LifeDrive's internal ATA
-	  port via the new ATA layer.
-
-	  If unsure, say N.
-
 config PATA_PCMCIA
 	tristate "PCMCIA PATA support"
 	depends on PCMCIA
@@ -1019,7 +840,7 @@ config PATA_PCMCIA
 
 config PATA_PLATFORM
 	tristate "Generic platform device PATA support"
-	depends on EXPERT || PPC || HAVE_PATA_PLATFORM
+	depends on EXPERT || HAVE_PATA_PLATFORM
 	help
 	  This option enables support for generic directly connected ATA
 	  devices commonly found on embedded systems.
@@ -1043,29 +864,11 @@ config PATA_QDI
 	help
 	  Support for QDI 6500 and 6580 PATA controllers on VESA local bus.
 
-config PATA_RB532
-	tristate "RouterBoard 532 PATA CompactFlash support"
-	depends on MIKROTIK_RB532
-	help
-	  This option enables support for the RouterBoard 532
-	  PATA CompactFlash controller.
-
-	  If unsure, say N.
-
 config PATA_RZ1000
 	tristate "PC Tech RZ1000 PATA support"
 	depends on PCI
 	help
 	  This option enables basic support for the PC Tech RZ1000/1
-	  PATA controllers via the new ATA layer
-
-	  If unsure, say N.
-
-config PATA_SAMSUNG_CF
-	tristate "Samsung SoC PATA support"
-	depends on SAMSUNG_DEV_IDE
-	help
-	  This option enables basic support for Samsung's S3C/S5P board
 	  PATA controllers via the new ATA layer
 
 	  If unsure, say N.

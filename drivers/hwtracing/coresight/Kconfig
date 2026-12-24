@@ -100,7 +100,7 @@ config CORESIGHT_DBGUI
 
 config CORESIGHT_STM
 	bool "CoreSight System Trace Macrocell driver"
-	depends on (ARM && !(CPU_32v3 || CPU_32v4 || CPU_32v4T)) || ARM64
+	depends on ARM64
 	select CORESIGHT_LINKS_AND_SINKS
 	select STM
 	select CORESIGHT_OST
@@ -112,7 +112,7 @@ config CORESIGHT_STM
 
 config CORESIGHT_CPU_DEBUG
 	tristate "CoreSight CPU Debug driver"
-	depends on ARM || ARM64
+	depends on ARM64
 	depends on DEBUG_FS
 	help
 	  This driver provides support for coresight debugging module. This

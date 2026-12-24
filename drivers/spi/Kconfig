@@ -58,14 +58,6 @@ config SPI_ALTERA
 	help
 	  This is the driver for the Altera SPI Controller.
 
-config SPI_ATH79
-	tristate "Atheros AR71XX/AR724X/AR913X SPI controller driver"
-	depends on ATH79 && GPIOLIB
-	select SPI_BITBANG
-	help
-	  This enables support for the SPI controller present on the
-	  Atheros AR71XX/AR724X/AR913X SoCs.
-
 config SPI_ARMADA_3700
 	tristate "Marvell Armada 3700 SPI Controller"
 	depends on (ARCH_MVEBU && OF) || COMPILE_TEST
@@ -76,18 +68,10 @@ config SPI_ARMADA_3700
 config SPI_ATMEL
 	tristate "Atmel SPI Controller"
 	depends on HAS_DMA
-	depends on (ARCH_AT91 || AVR32 || COMPILE_TEST)
+	depends on AVR32 || COMPILE_TEST
 	help
 	  This selects a driver for the Atmel SPI Controller, present on
 	  many AT32 (AVR32) and AT91 (ARM) chips.
-
-config SPI_AU1550
-	tristate "Au1550/Au1200/Au1300 SPI Controller"
-	depends on MIPS_ALCHEMY
-	select SPI_BITBANG
-	help
-	  If you say yes to this option, support will be included for the
-	  PSC SPI controller found on Au1550, Au1200 and Au1300 series.
 
 config SPI_AXI_SPI_ENGINE
 	tristate "Analog Devices AXI SPI Engine controller"
@@ -119,50 +103,22 @@ config SPI_BCM2835AUX
 	  "universal SPI master", and the regular SPI controller.
 	  This driver is for the universal/auxiliary SPI controller.
 
-config SPI_BFIN5XX
-	tristate "SPI controller driver for ADI Blackfin5xx"
-	depends on BLACKFIN && !BF60x
-	help
-	  This is the SPI controller master driver for Blackfin 5xx processor.
-
-config SPI_ADI_V3
-	tristate "SPI controller v3 for ADI"
-	depends on BF60x
-	help
-	  This is the SPI controller v3 master driver
-	  found on Blackfin 60x processor.
-
-config SPI_BFIN_SPORT
-	tristate "SPI bus via Blackfin SPORT"
-	depends on BLACKFIN
-	help
-	  Enable support for a SPI bus via the Blackfin SPORT peripheral.
-
-config SPI_BCM53XX
-	tristate "Broadcom BCM53xx SPI controller"
-	depends on ARCH_BCM_5301X
-	depends on BCMA_POSSIBLE
-	select BCMA
-	help
-          Enable support for the SPI controller on Broadcom BCM53xx ARM SoCs.
-
 config SPI_BCM63XX
 	tristate "Broadcom BCM63xx SPI controller"
-	depends on BCM63XX || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
           Enable support for the SPI controller on the Broadcom BCM63xx SoCs.
 
 config SPI_BCM63XX_HSSPI
 	tristate "Broadcom BCM63XX HS SPI controller driver"
-	depends on BCM63XX || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  This enables support for the High Speed SPI controller present on
 	  newer Broadcom BCM63XX SoCs.
 
 config SPI_BCM_QSPI
 	tristate "Broadcom BSPI and MSPI controller support"
-	depends on ARCH_BRCMSTB || ARCH_BCM || ARCH_BCM_IPROC || \
-			BMIPS_GENERIC || COMPILE_TEST
+	depends on ARCH_BRCMSTB || ARCH_BCM_IPROC || COMPILE_TEST
 	default ARCH_BCM_IPROC
 	help
 	  Enables support for the Broadcom SPI flash and MSPI controller.
@@ -201,24 +157,10 @@ config SPI_CADENCE
 
 config SPI_CLPS711X
 	tristate "CLPS711X host SPI controller"
-	depends on ARCH_CLPS711X || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  This enables dedicated general purpose SPI/Microwire1-compatible
 	  master mode interface (SSI1) for CLPS711X-based CPUs.
-
-config SPI_COLDFIRE_QSPI
-	tristate "Freescale Coldfire QSPI controller"
-	depends on (M520x || M523x || M5249 || M525x || M527x || M528x || M532x)
-	help
-	  This enables support for the Coldfire QSPI controller in master
-	  mode.
-
-config SPI_DAVINCI
-	tristate "Texas Instruments DaVinci/DA8x/OMAP-L/AM1x SoC SPI controller"
-	depends on ARCH_DAVINCI || ARCH_KEYSTONE
-	select SPI_BITBANG
-	help
-	  SPI master controller for DaVinci/DA8x/OMAP-L/AM1x SPI modules.
 
 config SPI_DESIGNWARE
 	tristate "DesignWare SPI controller core support"
@@ -247,33 +189,17 @@ config SPI_DLN2
          This driver can also be built as a module.  If so, the module
          will be called spi-dln2.
 
-config SPI_EFM32
-	tristate "EFM32 SPI controller"
-	depends on OF && ARM && (ARCH_EFM32 || COMPILE_TEST)
-	select SPI_BITBANG
-	help
-	  Driver for the spi controller found on Energy Micro's EFM32 SoCs.
-
 config SPI_EP93XX
 	tristate "Cirrus Logic EP93xx SPI controller"
 	depends on HAS_DMA
-	depends on ARCH_EP93XX || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  This enables using the Cirrus EP93xx SPI controller in master
 	  mode.
 
-config SPI_FALCON
-	bool "Falcon SPI controller support"
-	depends on SOC_FALCON
-	help
-	  The external bus unit (EBU) found on the FALC-ON SoC has SPI
-	  emulation that is designed for serial flash access. This driver
-	  has only been tested with m25p80 type chips. The hardware has no
-	  support for other types of SPI peripherals.
-
 config SPI_FSL_LPSPI
 	tristate "Freescale i.MX LPSPI controller"
-	depends on ARCH_MXC || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  This enables Freescale i.MX LPSPI controllers in master mode.
 
@@ -295,14 +221,14 @@ config SPI_GPIO
 
 config SPI_IMG_SPFI
 	tristate "IMG SPFI controller"
-	depends on MIPS || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  This enables support for the SPFI master controller found on
 	  IMG SoCs.
 
 config SPI_IMX
 	tristate "Freescale i.MX SPI controllers"
-	depends on ARCH_MXC || COMPILE_TEST
+	depends on COMPILE_TEST
 	select SPI_BITBANG
 	help
 	  This enables using the Freescale i.MX SPI controllers in master
@@ -310,7 +236,7 @@ config SPI_IMX
 
 config SPI_JCORE
 	tristate "J-Core SPI Master"
-	depends on OF && (SUPERH || COMPILE_TEST)
+	depends on OF && COMPILE_TEST
 	help
 	  This enables support for the SPI master controller in the J-Core
 	  synthesizable, open source SoC.
@@ -326,7 +252,7 @@ config SPI_LM70_LLP
 
 config SPI_LP8841_RTC
 	tristate "ICP DAS LP-8841 SPI Controller for RTC"
-	depends on MACH_PXA27X_DT || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  This driver provides an SPI master device to drive Maxim
 	  DS-1302 real time clock.
@@ -334,40 +260,14 @@ config SPI_LP8841_RTC
 	  Say N here unless you plan to run the kernel on an ICP DAS
 	  LP-8x4x industrial computer.
 
-config SPI_MPC52xx
-	tristate "Freescale MPC52xx SPI (non-PSC) controller support"
-	depends on PPC_MPC52xx
-	help
-	  This drivers supports the MPC52xx SPI controller in master SPI
-	  mode.
-
-config SPI_MPC52xx_PSC
-	tristate "Freescale MPC52xx PSC SPI controller"
-	depends on PPC_MPC52xx
-	help
-	  This enables using the Freescale MPC52xx Programmable Serial
-	  Controller in master SPI mode.
-
-config SPI_MPC512x_PSC
-	tristate "Freescale MPC512x PSC SPI controller"
-	depends on PPC_MPC512x
-	help
-	  This enables using the Freescale MPC5121 Programmable Serial
-	  Controller in SPI master mode.
-
 config SPI_FSL_LIB
 	tristate
 	depends on OF
-
-config SPI_FSL_CPM
-	tristate
-	depends on FSL_SOC
 
 config SPI_FSL_SPI
 	tristate "Freescale SPI controller and Aeroflex Gaisler GRLIB SPI controller"
 	depends on OF
 	select SPI_FSL_LIB
-	select SPI_FSL_CPM if FSL_SOC
 	help
 	  This enables using the Freescale SPI controllers in master mode.
 	  MPC83xx platform uses the controller in cpu mode or CPM/QE mode.
@@ -379,18 +279,10 @@ config SPI_FSL_DSPI
 	tristate "Freescale DSPI controller"
 	select REGMAP_MMIO
 	depends on HAS_DMA
-	depends on SOC_VF610 || SOC_LS1021A || ARCH_LAYERSCAPE || COMPILE_TEST
+	depends on ARCH_LAYERSCAPE || COMPILE_TEST
 	help
 	  This enables support for the Freescale DSPI controller in master
 	  mode. VF610 platform uses the controller.
-
-config SPI_FSL_ESPI
-	tristate "Freescale eSPI controller"
-	depends on FSL_SOC
-	help
-	  This enables using the Freescale eSPI controllers in master mode.
-	  From MPC8536, 85xx platform uses the controller, and all P10xx,
-	  P20xx, P30xx,P40xx, P50xx uses this controller.
 
 config SPI_MESON_SPICC
 	tristate "Amlogic Meson SPICC controller"
@@ -416,16 +308,9 @@ config SPI_MT65XX
 	  say Y or M here.If you are not sure, say N.
 	  SPI drivers for Mediatek MT65XX and MT81XX series ARM SoCs.
 
-config SPI_NUC900
-	tristate "Nuvoton NUC900 series SPI"
-	depends on ARCH_W90X900
-	select SPI_BITBANG
-	help
-	  SPI driver for Nuvoton NUC900 series ARM SoCs
-
 config SPI_LANTIQ_SSC
 	tristate "Lantiq SSC SPI controller"
-	depends on LANTIQ || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  This driver supports the Lantiq SSC SPI controller in master
 	  mode. This controller is found on Intel (former Lantiq) SoCs like
@@ -438,24 +323,10 @@ config SPI_OC_TINY
 	help
 	  This is the driver for OpenCores tiny SPI master controller.
 
-config SPI_OCTEON
-	tristate "Cavium OCTEON SPI controller"
-	depends on CAVIUM_OCTEON_SOC
-	help
-	  SPI host driver for the hardware found on some Cavium OCTEON
-	  SOCs.
-
-config SPI_OMAP_UWIRE
-	tristate "OMAP1 MicroWire"
-	depends on ARCH_OMAP1
-	select SPI_BITBANG
-	help
-	  This hooks up to the MicroWire controller on OMAP1 chips.
-
 config SPI_OMAP24XX
 	tristate "McSPI driver for OMAP"
 	depends on HAS_DMA
-	depends on ARCH_OMAP2PLUS || COMPILE_TEST
+	depends on COMPILE_TEST
 	select SG_SPLIT
 	help
 	  SPI master controller for OMAP24XX and later Multichannel SPI
@@ -464,7 +335,7 @@ config SPI_OMAP24XX
 config SPI_TI_QSPI
 	tristate "DRA7xxx QSPI controller support"
 	depends on HAS_DMA
-	depends on ARCH_OMAP2PLUS || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  QSPI master controller for DRA7xxx used for flash devices.
 	  This device supports single, dual and quad read support, while
@@ -472,26 +343,26 @@ config SPI_TI_QSPI
 
 config SPI_OMAP_100K
 	tristate "OMAP SPI 100K"
-	depends on ARCH_OMAP850 || ARCH_OMAP730 || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  OMAP SPI 100K master controller for omap7xx boards.
 
 config SPI_ORION
 	tristate "Orion SPI master"
-	depends on PLAT_ORION || ARCH_MVEBU || COMPILE_TEST
+	depends on ARCH_MVEBU || COMPILE_TEST
 	help
 	  This enables using the SPI master controller on the Orion
 	  and MVEBU chips.
 
 config SPI_PIC32
 	tristate "Microchip PIC32 series SPI"
-	depends on MACH_PIC32 || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  SPI driver for Microchip PIC32 SPI master controller.
 
 config SPI_PIC32_SQI
 	tristate "Microchip PIC32 Quad SPI driver"
-	depends on MACH_PIC32 || COMPILE_TEST
+	depends on COMPILE_TEST
 	depends on HAS_DMA
 	help
 	  SPI driver for PIC32 Quad SPI controller.
@@ -499,26 +370,14 @@ config SPI_PIC32_SQI
 config SPI_PL022
 	tristate "ARM AMBA PL022 SSP controller"
 	depends on ARM_AMBA
-	default y if MACH_U300
-	default y if ARCH_REALVIEW
-	default y if INTEGRATOR_IMPD1
-	default y if ARCH_VERSATILE
 	help
 	  This selects the ARM(R) AMBA(R) PrimeCell PL022 SSP
 	  controller. If you have an embedded system with an AMBA(R)
 	  bus and a PL022 controller, say Y or M here.
 
-config SPI_PPC4xx
-	tristate "PPC4xx SPI Controller"
-	depends on PPC32 && 4xx
-	select SPI_BITBANG
-	help
-	  This selects a driver for the PPC4xx SPI Controller.
-
 config SPI_PXA2XX
 	tristate "PXA2xx SSP SPI master"
-	depends on (ARCH_PXA || ARCH_MMP || PCI || ACPI)
-	select PXA_SSP if ARCH_PXA || ARCH_MMP
+	depends on PCI || ACPI
 	help
 	  This enables using a PXA2xx or Sodaville SSP port as a SPI master
 	  controller. The driver can be configured to use any SSP port and
@@ -538,21 +397,15 @@ config SPI_ROCKCHIP
 	  The main usecase of this controller is to use spi flash as boot
 	  device.
 
-config SPI_RB4XX
-	tristate "Mikrotik RB4XX SPI master"
-	depends on SPI_MASTER && ATH79
-	help
-	  SPI controller driver for the Mikrotik RB4xx series boards.
-
 config SPI_RSPI
 	tristate "Renesas RSPI/QSPI controller"
-	depends on SUPERH || ARCH_RENESAS || COMPILE_TEST
+	depends on ARCH_RENESAS || COMPILE_TEST
 	help
 	  SPI driver for Renesas RSPI and QSPI blocks.
 
 config SPI_QUP
 	tristate "Qualcomm SPI controller with QUP interface"
-	depends on ARCH_QCOM || (ARM && COMPILE_TEST)
+	depends on ARCH_QCOM
 	help
 	  Qualcomm Universal Peripheral (QUP) core is an AHB slave that
 	  provides a common data path (an output FIFO and an input FIFO)
@@ -575,27 +428,9 @@ config SPI_QCOM_GENI
           This driver can also be built as a module.  If so, the module
           will be called spi-geni-qcom.
 
-config SPI_S3C24XX
-	tristate "Samsung S3C24XX series SPI"
-	depends on ARCH_S3C24XX
-	select SPI_BITBANG
-	help
-	  SPI driver for Samsung S3C24XX series ARM SoCs
-
-config SPI_S3C24XX_FIQ
-	bool "S3C24XX driver with FIQ pseudo-DMA"
-	depends on SPI_S3C24XX
-	select FIQ
-	help
-	  Enable FIQ support for the S3C24XX SPI driver to provide pseudo
-	  DMA by using the fast-interrupt request framework, This allows
-	  the driver to get DMA-like performance when there are either
-	  no free DMA channels, or when doing transfers that required both
-	  TX and RX data paths.
-
 config SPI_S3C64XX
 	tristate "Samsung S3C64XX series type SPI"
-	depends on (PLAT_SAMSUNG || ARCH_EXYNOS || COMPILE_TEST)
+	depends on ARCH_EXYNOS || COMPILE_TEST
 	help
 	  SPI driver for Samsung S3C64XX and newer SoCs.
 
@@ -614,16 +449,9 @@ config SPI_SH_MSIOF
 
 config SPI_SH
 	tristate "SuperH SPI controller"
-	depends on SUPERH || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  SPI driver for SuperH SPI blocks.
-
-config SPI_SH_SCI
-	tristate "SuperH SCI SPI controller"
-	depends on SUPERH
-	select SPI_BITBANG
-	help
-	  SPI driver for SuperH SCI blocks.
 
 config SPI_SH_HSPI
 	tristate "SuperH HSPI controller"
@@ -631,16 +459,9 @@ config SPI_SH_HSPI
 	help
 	  SPI driver for SuperH HSPI blocks.
 
-config SPI_SIRF
-	tristate "CSR SiRFprimaII SPI controller"
-	depends on SIRF_DMA
-	select SPI_BITBANG
-	help
-	  SPI driver for CSR SiRFprimaII SoCs
-
 config SPI_STM32
 	tristate "STMicroelectronics STM32 SPI controller"
-	depends on ARCH_STM32 || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  SPI driver for STMicroelectonics STM32 SoCs.
 
@@ -650,7 +471,7 @@ config SPI_STM32
 
 config SPI_ST_SSC4
 	tristate "STMicroelectronics SPI SSC-based driver"
-	depends on ARCH_STI || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  STMicroelectronics SoCs support for SPI. If you say yes to
 	  this option, support will be included for the SSC driven SPI.
@@ -667,13 +488,6 @@ config SPI_SUN6I
 	depends on RESET_CONTROLLER
 	help
 	  This enables using the SPI controller on the Allwinner A31 SoCs.
-
-config SPI_MXS
-	tristate "Freescale MXS SPI controller"
-	depends on ARCH_MXS
-	select STMP_DEVICE
-	help
-	  SPI driver for Freescale MXS devices.
 
 config SPI_TEGRA114
 	tristate "NVIDIA Tegra114 SPI Controller"
@@ -709,7 +523,7 @@ config SPI_THUNDERX
 
 config SPI_TOPCLIFF_PCH
 	tristate "Intel EG20T PCH/LAPIS Semicon IOH(ML7213/ML7223/ML7831) SPI"
-	depends on PCI && (X86_32 || MIPS || COMPILE_TEST)
+	depends on PCI && COMPILE_TEST
 	help
 	  SPI driver for the Topcliff PCH (Platform Controller Hub) SPI bus
 	  used in some x86 embedded processors.
@@ -719,7 +533,7 @@ config SPI_TOPCLIFF_PCH
 
 config SPI_TXX9
 	tristate "Toshiba TXx9 SPI controller"
-	depends on GPIOLIB && (CPU_TX49XX || COMPILE_TEST)
+	depends on GPIOLIB && COMPILE_TEST
 	help
 	  SPI driver for Toshiba TXx9 MIPS SoCs
 
@@ -744,7 +558,7 @@ config SPI_XILINX
 
 config SPI_XLP
 	tristate "Netlogic XLP SPI controller driver"
-	depends on CPU_XLP || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  Enable support for the SPI controller on the Netlogic XLP SoCs.
 	  Currently supported XLP variants are XLP8XX, XLP3XX, XLP2XX, XLP9XX
@@ -755,7 +569,7 @@ config SPI_XLP
 
 config SPI_XTENSA_XTFPGA
 	tristate "Xtensa SPI controller for xtfpga"
-	depends on (XTENSA && XTENSA_PLATFORM_XTFPGA) || COMPILE_TEST
+	depends on COMPILE_TEST
 	select SPI_BITBANG
 	help
 	  SPI driver for xtfpga SPI master controller.

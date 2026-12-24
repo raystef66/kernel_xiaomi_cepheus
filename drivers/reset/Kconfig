@@ -14,16 +14,8 @@ menuconfig RESET_CONTROLLER
 
 if RESET_CONTROLLER
 
-config RESET_A10SR
-	tristate "Altera Arria10 System Resource Reset"
-	depends on MFD_ALTERA_A10SR
-	help
-	  This option enables support for the external reset functions for
-	  peripheral PHYs on the Altera Arria10 System Resource Chip.
-
 config RESET_ATH79
 	bool "AR71xx Reset Driver" if COMPILE_TEST
-	default ATH79
 	help
 	  This enables the ATH79 reset controller driver that supports the
 	  AR71xx SoC reset controller.
@@ -37,26 +29,23 @@ config RESET_BERLIN
 config RESET_HSDK
 	bool "Synopsys HSDK Reset Driver"
 	depends on HAS_IOMEM
-	depends on ARC_SOC_HSDK || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  This enables the reset controller driver for HSDK board.
 
 config RESET_IMX7
 	bool "i.MX7 Reset Driver" if COMPILE_TEST
-	default SOC_IMX7D
 	select MFD_SYSCON
 	help
 	  This enables the reset controller driver for i.MX7 SoCs.
 
 config RESET_LANTIQ
 	bool "Lantiq XWAY Reset Driver" if COMPILE_TEST
-	default SOC_TYPE_XWAY
 	help
 	  This enables the reset controller driver for Lantiq / Intel XWAY SoCs.
 
 config RESET_LPC18XX
 	bool "LPC18xx/43xx Reset Driver" if COMPILE_TEST
-	default ARCH_LPC18XX
 	help
 	  This enables the reset controller driver for NXP LPC18xx/43xx SoCs.
 
@@ -66,24 +55,18 @@ config RESET_MESON
 	help
 	  This enables the reset driver for Amlogic Meson SoCs.
 
-config RESET_OXNAS
-	bool
-
 config RESET_PISTACHIO
 	bool "Pistachio Reset Driver" if COMPILE_TEST
-	default MACH_PISTACHIO
 	help
 	  This enables the reset driver for ImgTec Pistachio SoCs.
 
 config RESET_SOCFPGA
 	bool "SoCFPGA Reset Driver" if COMPILE_TEST
-	default ARCH_SOCFPGA
 	help
 	  This enables the reset controller driver for Altera SoCFPGAs.
 
 config RESET_STM32
 	bool "STM32 Reset Driver" if COMPILE_TEST
-	default ARCH_STM32
 	help
 	  This enables the RCC reset controller driver for STM32 MCUs.
 
@@ -92,14 +75,6 @@ config RESET_SUNXI
 	default ARCH_SUNXI
 	help
 	  This enables the reset driver for Allwinner SoCs.
-
-config RESET_TI_SCI
-	tristate "TI System Control Interface (TI-SCI) reset driver"
-	depends on TI_SCI_PROTOCOL
-	help
-	  This enables the reset driver support over TI System Control Interface
-	  available on some new TI's SoCs. If you wish to use reset resources
-	  managed by the TI System Controller, say Y here. Otherwise, say N.
 
 config RESET_TI_SYSCON
 	tristate "TI SYSCON Reset Driver"
@@ -129,11 +104,9 @@ config RESET_ZX2967
 
 config RESET_ZYNQ
 	bool "ZYNQ Reset Driver" if COMPILE_TEST
-	default ARCH_ZYNQ
 	help
 	  This enables the reset controller driver for Xilinx Zynq SoCs.
 
-source "drivers/reset/sti/Kconfig"
 source "drivers/reset/hisilicon/Kconfig"
 source "drivers/reset/tegra/Kconfig"
 

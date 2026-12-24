@@ -10,25 +10,6 @@ config MFD_CORE
 	select IRQ_DOMAIN
 	default n
 
-config MFD_CS5535
-	tristate "AMD CS5535 and CS5536 southbridge core functions"
-	select MFD_CORE
-	depends on PCI && (X86_32 || (X86 && COMPILE_TEST))
-	---help---
-	  This is the core driver for CS5535/CS5536 MFD functions.  This is
-          necessary for using the board's GPIO and MFGPT functionality.
-
-config MFD_ALTERA_A10SR
-	bool "Altera Arria10 DevKit System Resource chip"
-	depends on ARCH_SOCFPGA && SPI_MASTER=y && OF
-	select REGMAP_SPI
-	select MFD_CORE
-	help
-	  Support for the Altera Arria10 DevKit MAX5 System Resource chip
-	  using the SPI interface. This driver provides common support for
-	  accessing the external gpio extender (LEDs & buttons) and
-	  power supply alarms (hwmon).
-
 config MFD_ACT8945A
 	tristate "Active-semi ACT8945A"
 	select MFD_CORE
@@ -121,10 +102,6 @@ config MFD_ATMEL_HLCDC
 	  additional drivers must be enabled in order to use the
 	  functionality of the device.
 
-config MFD_ATMEL_SMC
-	bool
-	select MFD_SYSCON
-
 config MFD_BCM590XX
 	tristate "Broadcom BCM590xx PMUs"
 	select MFD_CORE
@@ -195,7 +172,7 @@ config MFD_CROS_EC
 	select MFD_CORE
 	select CHROME_PLATFORMS
 	select CROS_EC_PROTO
-	depends on X86 || ARM || ARM64 || COMPILE_TEST
+	depends on ARM64 || COMPILE_TEST
 	help
 	  If you say Y here you get support for the ChromeOS Embedded
 	  Controller (EC) providing keyboard, battery and power services.
@@ -221,14 +198,6 @@ config MFD_CROS_EC_SPI
 	  through a SPI bus, using a byte-level protocol. Since the EC's
 	  response time cannot be guaranteed, we support ignoring
 	  'pre-amble' bytes before the response actually starts.
-
-config MFD_ASIC3
-	bool "Compaq ASIC3"
-	depends on GPIOLIB && ARM
-	select MFD_CORE
-	 ---help---
-	  This driver supports the ASIC3 multifunction chip found on many
-	  PDAs (mainly iPAQ and HTC based ones)
 
 config PMIC_DA903X
 	bool "Dialog Semiconductor DA9030/DA9034 PMIC Support"
@@ -370,7 +339,7 @@ config MFD_MC13XXX_I2C
 
 config MFD_MXS_LRADC
 	tristate "Freescale i.MX23/i.MX28 LRADC"
-	depends on ARCH_MXS || COMPILE_TEST
+	depends on COMPILE_TEST
 	select MFD_CORE
 	select STMP_DEVICE
 	help
@@ -388,7 +357,7 @@ config MFD_MXS_LRADC
 config MFD_MX25_TSADC
 	tristate "Freescale i.MX25 integrated Touchscreen and ADC unit"
 	select REGMAP_MMIO
-	depends on (SOC_IMX25 && OF) || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  Enable support for the integrated Touchscreen and ADC unit of the
 	  i.MX25 processors. They consist of a conversion queue for general
@@ -435,18 +404,6 @@ config HTC_I2CPLD
 	  This device provides input and output GPIOs through an I2C
 	  interface to one or more sub-chips.
 
-config MFD_INTEL_QUARK_I2C_GPIO
-	tristate "Intel Quark MFD I2C GPIO"
-	depends on PCI
-	depends on X86
-	depends on COMMON_CLK
-	select MFD_CORE
-	help
-	  This MFD provides support for I2C and GPIO that exist only
-	  in a single PCI device. It splits the 2 IO devices to
-	  their respective IO driver.
-	  The GPIO exports a total amount of 8 interrupt-capable GPIOs.
-
 config LPC_ICH
 	tristate "Intel ICH LPC"
 	depends on PCI
@@ -468,7 +425,7 @@ config LPC_SCH
 config INTEL_SOC_PMIC
 	bool "Support for Crystal Cove PMIC"
 	depends on ACPI && HAS_IOMEM && I2C=y && GPIOLIB && COMMON_CLK
-	depends on X86 || COMPILE_TEST
+	depends on COMPILE_TEST
 	select MFD_CORE
 	select REGMAP_I2C
 	select REGMAP_IRQ
@@ -483,21 +440,10 @@ config INTEL_SOC_PMIC
 	  available before any devices using it are probed. This option also
 	  causes the designware-i2c driver to be builtin for the same reason.
 
-config INTEL_SOC_PMIC_BXTWC
-	tristate "Support for Intel Broxton Whiskey Cove PMIC"
-	depends on INTEL_PMC_IPC
-	select MFD_CORE
-	select REGMAP_IRQ
-	help
-	  Select this option to enable support for Whiskey Cove PMIC
-	  on Intel Broxton systems. The PMIC provides ADC, GPIO,
-	  thermal, charger and related power management functions
-	  on these systems.
-
 config INTEL_SOC_PMIC_CHTWC
 	bool "Support for Intel Cherry Trail Whiskey Cove PMIC"
 	depends on ACPI && HAS_IOMEM && I2C=y && COMMON_CLK
-	depends on X86 || COMPILE_TEST
+	depends on COMPILE_TEST
 	select MFD_CORE
 	select REGMAP_I2C
 	select REGMAP_IRQ
@@ -510,48 +456,6 @@ config INTEL_SOC_PMIC_CHTWC
 	  available before any devices using it are probed. This option also
 	  causes the designware-i2c driver to be builtin for the same reason.
 
-config MFD_INTEL_LPSS
-	tristate
-	select COMMON_CLK
-	select MFD_CORE
-
-config MFD_INTEL_LPSS_ACPI
-	tristate "Intel Low Power Subsystem support in ACPI mode"
-	select MFD_INTEL_LPSS
-	depends on X86 && ACPI
-	help
-	  This driver supports Intel Low Power Subsystem (LPSS) devices such as
-	  I2C, SPI and HS-UART starting from Intel Sunrisepoint (Intel Skylake
-	  PCH) in ACPI mode.
-
-config MFD_INTEL_LPSS_PCI
-	tristate "Intel Low Power Subsystem support in PCI mode"
-	select MFD_INTEL_LPSS
-	depends on X86 && PCI
-	help
-	  This driver supports Intel Low Power Subsystem (LPSS) devices such as
-	  I2C, SPI and HS-UART starting from Intel Sunrisepoint (Intel Skylake
-	  PCH) in PCI mode.
-
-config MFD_INTEL_MSIC
-	bool "Intel MSIC"
-	depends on INTEL_SCU_IPC
-	select MFD_CORE
-	help
-	  Select this option to enable access to Intel MSIC (Avatele
-	  Passage) chip. This chip embeds audio, battery, GPIO, etc.
-	  devices used in Intel Medfield platforms.
-
-config MFD_IPAQ_MICRO
-	bool "Atmel Micro ASIC (iPAQ h3100/h3600/h3700) Support"
-	depends on SA1100_H3100 || SA1100_H3600
-	select MFD_CORE
-	help
-	  Select this to get support for the Microcontroller found in
-	  the Compaq iPAQ handheld computers. This is an Atmel
-	  AT90LS8535 microcontroller flashed with a special iPAQ
-	  firmware using the custom protocol implemented in this driver.
-
 config MFD_JANZ_CMODIO
 	tristate "Janz CMOD-IO PCI MODULbus Carrier Board"
 	select MFD_CORE
@@ -561,15 +465,6 @@ config MFD_JANZ_CMODIO
 	  carrier board. This device is a PCI to MODULbus bridge which may
 	  host many different types of MODULbus daughterboards, including
 	  CAN and GPIO controllers.
-
-config MFD_JZ4740_ADC
-	bool "Janz JZ4740 ADC core"
-	select MFD_CORE
-	select GENERIC_IRQ_CHIP
-	depends on MACH_JZ4740
-	help
-	  Say yes here if you want support for the ADC unit in the JZ4740 SoC.
-	  This driver is necessary for jz4740-battery and jz4740-hwmon driver.
 
 config MFD_KEMPLD
 	tristate "Kontron module PLD device"
@@ -862,22 +757,6 @@ config UCB1400_CORE
 	  To compile this driver as a module, choose M here: the
 	  module will be called ucb1400_core.
 
-config MFD_PM8XXX
-	tristate "Qualcomm PM8xxx PMIC chips driver"
-	depends on (ARM || HEXAGON)
-	select IRQ_DOMAIN
-	select MFD_CORE
-	select REGMAP
-	help
-	  If you say yes to this option, support will be included for the
-	  built-in PM8xxx PMIC chips.
-
-	  This is required if your board has a PM8xxx and uses its features,
-	  such as: MPPs, GPIOs, regulators, interrupts, and PWM.
-
-	  Say M here if you want to include support for PM8xxx chips as a
-	  module. This will build a module called "pm8xxx-core".
-
 config MFD_I2C_PMIC
 	tristate "QTI I2C PMIC support"
 	depends on I2C && OF
@@ -1070,7 +949,7 @@ config MFD_SMSC
 
 config ABX500_CORE
 	bool "ST-Ericsson ABX500 Mixed Signal Circuit register functions"
-	default y if ARCH_U300 || ARCH_U8500 || COMPILE_TEST
+	default y if COMPILE_TEST
 	help
 	  Say yes here if you have the ABX500 Mixed Signal IC family
 	  chips. This core driver expose register access functions.
@@ -1082,7 +961,6 @@ config AB3100_CORE
 	bool "ST-Ericsson AB3100 Mixed Signal Circuit core functions"
 	depends on I2C=y && ABX500_CORE
 	select MFD_CORE
-	default y if ARCH_U300
 	help
 	  Select this to enable the AB3100 Mixed Signal IC core
 	  functionality. This connects to a AB3100 on the I2C bus
@@ -1101,44 +979,6 @@ config AB3100_OTP
 	  Select this to enable the AB3100 Mixed Signal IC OTP (one-time
 	  programmable memory) support. This exposes a sysfs file to read
 	  out OTP values.
-
-config AB8500_CORE
-	bool "ST-Ericsson AB8500 Mixed Signal Power Management chip"
-	depends on ABX500_CORE && MFD_DB8500_PRCMU
-	select POWER_SUPPLY
-	select MFD_CORE
-	select IRQ_DOMAIN
-	help
-	  Select this option to enable access to AB8500 power management
-	  chip. This connects to U8500 either on the SSP/SPI bus (deprecated
-	  since hardware version v1.0) or the I2C bus via PRCMU. It also adds
-	  the irq_chip parts for handling the Mixed Signal chip events.
-	  This chip embeds various other multimedia funtionalities as well.
-
-config AB8500_DEBUG
-       bool "Enable debug info via debugfs"
-       depends on AB8500_GPADC && DEBUG_FS
-       default y if DEBUG_FS
-       help
-         Select this option if you want debug information using the debug
-         filesystem, debugfs.
-
-config AB8500_GPADC
-	bool "ST-Ericsson AB8500 GPADC driver"
-	depends on AB8500_CORE && REGULATOR_AB8500
-	default y
-	help
-	  AB8500 GPADC driver used to convert Acc and battery/ac/usb voltage
-
-config MFD_DB8500_PRCMU
-	bool "ST-Ericsson DB8500 Power Reset Control Management Unit"
-	depends on UX500_SOC_DB8500
-	select MFD_CORE
-	help
-	  Select this option to enable support for the DB8500 Power Reset
-	  and Control Management Unit. This is basically an autonomous
-	  system controller running an XP70 microprocessor, which is accessed
-	  through a register map.
 
 config MFD_STMPE
 	bool "STMicroelectronics STMPE"
@@ -1182,12 +1022,6 @@ config STMPE_SPI
 	  This is used to enable SPI interface of STMPE
 endmenu
 
-config MFD_STA2X11
-	bool "STMicroelectronics STA2X11"
-	depends on STA2X11
-	select MFD_CORE
-	select REGMAP_MMIO
-
 config MFD_SUN6I_PRCM
 	bool "Allwinner A31 PRCM controller"
 	depends on ARCH_SUNXI
@@ -1203,14 +1037,9 @@ config MFD_SYSCON
 	  Select this option to enable accessing system control registers
 	  via regmap.
 
-config MFD_DAVINCI_VOICECODEC
-	tristate
-	select MFD_CORE
-	select REGMAP_MMIO
-
 config MFD_TI_AM335X_TSCADC
 	tristate "TI ADC / Touch Screen chip support"
-	depends on ARCH_OMAP2PLUS || ARCH_K3 || COMPILE_TEST
+	depends on ARCH_K3 || COMPILE_TEST
 	select MFD_CORE
 	select REGMAP
 	select REGMAP_MMIO
@@ -1219,14 +1048,6 @@ config MFD_TI_AM335X_TSCADC
 	  of Touch Screen /ADC chips.
 	  To compile this driver as a module, choose M here: the
 	  module will be called ti_am335x_tscadc.
-
-config MFD_DM355EVM_MSP
-	bool "TI DaVinci DM355 EVM microcontroller"
-	depends on I2C=y && MACH_DAVINCI_DM355_EVM
-	help
-	  This driver supports the MSP430 microcontroller used on these
-	  boards.  MSP430 firmware manages resets and power sequencing,
-	  inputs from buttons and the IR remote, LEDs, an RTC, and more.
 
 config MFD_LP3943
 	tristate "TI/National Semiconductor LP3943 MFD Driver"
@@ -1261,15 +1082,6 @@ config MFD_TI_LMU
 	  It consists of backlight, LED and regulator driver.
 	  It provides consistent device controls for lighting functions.
 
-config MFD_OMAP_USB_HOST
-	bool "TI OMAP USBHS core and TLL driver"
-	depends on USB_EHCI_HCD_OMAP || USB_OHCI_HCD_OMAP3
-	default y
-	help
-	  This is the core driver for the OAMP EHCI and OHCI drivers.
-	  This MFD driver does the required setup functionalities for
-	  OMAP USB Host drivers.
-
 config MFD_PALMAS
 	bool "TI Palmas series chips"
 	select MFD_CORE
@@ -1296,7 +1108,6 @@ config TPS6105X
 config TPS65010
 	tristate "TI TPS6501x Power Management chips"
 	depends on I2C && GPIOLIB
-	default y if MACH_OMAP_H2 || MACH_OMAP_H3 || MACH_OMAP_OSK
 	help
 	  If you say yes here you get support for the TPS6501x series of
 	  Power Management chips.  These include voltage regulators,
@@ -1504,19 +1315,6 @@ config TWL4030_CORE
 	  high speed USB OTG transceiver, an audio codec (on most
 	  versions) and many other features.
 
-config TWL4030_POWER
-	bool "TI TWL4030 power resources"
-	depends on TWL4030_CORE && ARM
-	help
-	  Say yes here if you want to use the power resources on the
-	  TWL4030 family chips.  Most of these resources are regulators,
-	  which have a separate driver; some are control signals, such
-	  as clock request handshaking.
-
-	  This driver uses board-specific data to initialize the resources
-	  and load scripts controlling which resources are switched off/on
-	  or reset when a sleep, wakeup or warm reset event occurs.
-
 config MFD_TWL4030_AUDIO
 	bool "TI TWL4030 Audio"
 	depends on TWL4030_CORE
@@ -1536,16 +1334,6 @@ config TWL6040_CORE
 	  This driver provides common support for accessing the device,
 	  additional drivers must be enabled in order to use the
 	  functionality of the device (audio, vibra).
-
-config MENELAUS
-	bool "TI TWL92330/Menelaus PM chip"
-	depends on I2C=y && ARCH_OMAP2
-	help
-	  If you say yes here you get support for the Texas Instruments
-	  TWL92330/Menelaus Power Management chip. This include voltage
-	  regulators, Dual slot memory card transceivers, real-time clock
-	  and other features that are often used in portable devices like
-	  cell phones and PDAs.
 
 config MFD_WL1273_CORE
 	tristate "TI WL1273 FM radio"
@@ -1573,7 +1361,7 @@ config MFD_LM3533
 config MFD_TIMBERDALE
 	tristate "Timberdale FPGA"
 	select MFD_CORE
-	depends on PCI && GPIOLIB && (X86_32 || COMPILE_TEST)
+	depends on PCI && GPIOLIB && COMPILE_TEST
 	---help---
 	This is the core driver for the timberdale FPGA. This device is a
 	multifunction device which exposes numerous platform devices.
@@ -1596,31 +1384,6 @@ config MFD_TC3589X
 config MFD_TMIO
 	bool
 	default n
-
-config MFD_T7L66XB
-	bool "Toshiba T7L66XB"
-	depends on ARM && HAVE_CLK
-	select MFD_CORE
-	select MFD_TMIO
-	help
-	  Support for Toshiba Mobile IO Controller T7L66XB
-
-config MFD_TC6387XB
-	bool "Toshiba TC6387XB"
-	depends on ARM && HAVE_CLK
-	select MFD_CORE
-	select MFD_TMIO
-	help
-	  Support for Toshiba Mobile IO Controller TC6387XB
-
-config MFD_TC6393XB
-	bool "Toshiba TC6393XB"
-	depends on ARM && HAVE_CLK
-	select GPIOLIB
-	select MFD_CORE
-	select MFD_TMIO
-	help
-	  Support for Toshiba Mobile IO Controller TC6393XB
 
 config MFD_VX855
 	tristate "VIA VX855/VX875 integrated south bridge"
@@ -1757,7 +1520,7 @@ config MFD_WM8994
 
 config MFD_STW481X
 	tristate "Support for ST Microelectronics STw481x"
-	depends on I2C && (ARCH_NOMADIK || COMPILE_TEST)
+	depends on I2C && COMPILE_TEST
 	select REGMAP_I2C
 	select MFD_CORE
 	help
@@ -1767,7 +1530,7 @@ config MFD_STW481X
 
 config MFD_STM32_LPTIMER
 	tristate "Support for STM32 Low-Power Timer"
-	depends on (ARCH_STM32 && OF) || COMPILE_TEST
+	depends on COMPILE_TEST
 	select MFD_CORE
 	select REGMAP
 	select REGMAP_MMIO
@@ -1781,7 +1544,7 @@ config MFD_STM32_LPTIMER
 
 config MFD_STM32_TIMERS
 	tristate "Support for STM32 Timers"
-	depends on (ARCH_STM32 && OF) || COMPILE_TEST
+	depends on COMPILE_TEST
 	select MFD_CORE
 	select REGMAP
 	select REGMAP_MMIO
@@ -1789,30 +1552,6 @@ config MFD_STM32_TIMERS
 	  Select this option to enable STM32 timers driver used
 	  for PWM and IIO Timer. This driver allow to share the
 	  registers between the others drivers.
-
-menu "Multimedia Capabilities Port drivers"
-	depends on ARCH_SA1100
-
-config MCP
-	tristate
-
-# Interface drivers
-config MCP_SA11X0
-	tristate "Support SA11x0 MCP interface"
-	depends on ARCH_SA1100
-	select MCP
-
-# Chip drivers
-config MCP_UCB1200
-	tristate "Support for UCB1200 / UCB1300"
-	depends on MCP_SA11X0
-	select MCP
-
-config MCP_UCB1200_TS
-	tristate "Touchscreen interface support"
-	depends on MCP_UCB1200 && INPUT
-
-endmenu
 
 config MFD_VEXPRESS_SYSREG
 	bool "Versatile Express System Registers"

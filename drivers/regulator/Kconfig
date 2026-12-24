@@ -20,7 +20,6 @@ menuconfig REGULATOR
 
 	  If unsure, say no.
 
-
 if REGULATOR
 
 config REGULATOR_DEBUG
@@ -127,13 +126,6 @@ config REGULATOR_AB3100
 	 These regulators correspond to functionality in the
 	 AB3100 analog baseband dealing with power regulators
 	 for the system.
-
-config REGULATOR_AB8500
-	bool "ST-Ericsson AB8500 Power Regulators"
-	depends on AB8500_CORE
-	help
-	  This driver supports the regulators found on the ST-Ericsson mixed
-	  signal AB8500 PMIC
 
 config REGULATOR_ARIZONA_LDO1
 	tristate "Wolfson Arizona class devices LDO1"
@@ -263,17 +255,6 @@ config REGULATOR_DA9211
 	  The DA9211/DA9212/DA9213/DA9214/DA9215 is a multi-phase synchronous
 	  step down converter 12A or 16A DC-DC Buck controlled through an I2C
 	  interface.
-
-config REGULATOR_DBX500_PRCMU
-	bool
-
-config REGULATOR_DB8500_PRCMU
-	bool "ST-Ericsson DB8500 Voltage Domain Regulators"
-	depends on MFD_DB8500_PRCMU
-	select REGULATOR_DBX500_PRCMU
-	help
-	  This driver supports the voltage domain regulators controlled by the
-	  DB8500 PRCMU
 
 config REGULATOR_FAN53555
 	tristate "Fairchild FAN53555 Regulator"
@@ -610,7 +591,7 @@ config REGULATOR_PALMAS
 
 config REGULATOR_PBIAS
 	tristate "PBIAS OMAP regulator driver"
-	depends on (ARCH_OMAP || COMPILE_TEST) && MFD_SYSCON
+	depends on COMPILE_TEST && MFD_SYSCON
 	help
 	 Say y here to support pbias regulator for mmc1:SD card i/o
 	 on OMAP SoCs.
@@ -814,7 +795,7 @@ config REGULATOR_SKY81452
 
 config REGULATOR_STM32_VREFBUF
 	tristate "STMicroelectronics STM32 VREFBUF"
-	depends on ARCH_STM32 || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  This driver supports STMicroelectronics STM32 VREFBUF (voltage
 	  reference buffer) which can be used as voltage reference for
@@ -823,16 +804,6 @@ config REGULATOR_STM32_VREFBUF
 
 	  This driver can also be built as a module. If so, the module
 	  will be called stm32-vrefbuf.
-
-config REGULATOR_TI_ABB
-	tristate "TI Adaptive Body Bias on-chip LDO"
-	depends on ARCH_OMAP
-	help
-	  Select this option to support Texas Instruments' on-chip Adaptive Body
-	  Bias (ABB) LDO regulators. It is recommended that this option be
-	  enabled on required TI SoC. Certain Operating Performance Points
-	  on TI SoCs may be unstable without enabling this as it provides
-	  device specific optimized bias to allow/optimize functionality.
 
 config REGULATOR_STW481X_VMMC
 	bool "ST Microelectronics STW481X VMMC regulator"
@@ -1136,4 +1107,3 @@ config VIRTIO_REGULATOR
 	  This is the virtual regulator driver for virtio.
 
 endif
-
