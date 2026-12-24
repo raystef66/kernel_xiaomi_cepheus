@@ -278,7 +278,6 @@ config SATA_DWC
 config SATA_DWC_OLD_DMA
 	bool "Support old device trees"
 	depends on SATA_DWC
-	select DW_DMAC_CORE
 	help
 	  This option enables support for old device trees without the
 	  "dmas" property.

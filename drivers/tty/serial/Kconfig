@@ -861,7 +861,7 @@ config SERIAL_MVEBU_CONSOLE
 
 config SERIAL_OWL
 	tristate "Actions Semi Owl serial port support"
-	depends on ARCH_ACTIONS || COMPILE_TEST
+	depends on COMPILE_TEST
 	select SERIAL_CORE
 	help
 	  This driver is for Actions Semiconductor S500/S900 SoC's UART.

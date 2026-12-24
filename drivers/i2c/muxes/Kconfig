@@ -32,7 +32,6 @@ config I2C_MUX_GPIO
 
 config I2C_MUX_GPMUX
 	tristate "General Purpose I2C multiplexer"
-	select MULTIPLEXER
 	depends on OF || COMPILE_TEST
 	help
 	  If you say yes to this option, support will be included for a

@@ -31,15 +31,6 @@ config QCOM_CPUSS_DUMP
 	  the entities if corruption is suspected.
 	  If unsure, say N
 
-config QCOM_GLINK_SSR
-	tristate "Qualcomm Glink SSR driver"
-	depends on RPMSG
-	depends on QCOM_RPROC_COMMON
-	help
-	  Say y here to enable GLINK SSR support. The GLINK SSR driver
-	  implements the SSR protocol for notifying the remote processor about
-	  neighboring subsystems going up or down.
-
 config QCOM_RUN_QUEUE_STATS
        bool "Enable collection and exporting of QTI Run Queue stats to userspace"
        help
@@ -47,15 +38,6 @@ config QCOM_RUN_QUEUE_STATS
         of kernel run queue information and calculate the load of the system.
         This information is exported to usespace via sysfs entries and userspace
         algorithms uses info and decide when to turn on/off the cpu cores.
-
-config QCOM_GSBI
-        tristate "QCOM General Serial Bus Interface"
-        depends on ARCH_QCOM
-        select MFD_SYSCON
-        help
-          Say y here to enable GSBI support.  The GSBI provides control
-          functions for connecting the underlying serial UART, SPI, and I2C
-          devices to the output pins.
 
 config QCOM_MDT_LOADER
 	tristate
@@ -74,48 +56,6 @@ config QCOM_SM8150_LLCC
 	depends on QCOM_LLCC
 	help
 	  Say yes here to enable the LLCC driver for SM8150. This is provides
-	  data required to configure LLCC so that clients can start using the
-	  LLCC slices.
-
-config QCOM_SDMSHRIKE_LLCC
-	tristate "Qualcomm Technologies, Inc. SDMSHRIKE LLCC driver"
-	depends on QCOM_LLCC
-	help
-	  This configuration option enables LLCC driver specific to SDMSHRIKE.
-	  Say 'Y' here to enable the LLCC driver for SDMSHRIKE which provides
-	  data required to configure LLCC so that clients can start using the
-	  LLCC slices.
-
-config QCOM_SM6150_LLCC
-	tristate "Qualcomm Technologies, Inc. SM6150 LLCC driver"
-	depends on QCOM_LLCC
-	help
-	  Say yes here to enable the LLCC driver for SM6150. This is provides
-	  data required to configure LLCC so that clients can start using the
-	  LLCC slices.
-
-config QCOM_SDMMAGPIE_LLCC
-	tristate "Qualcomm Technologies, Inc. SDMMAGPIE LLCC driver"
-	depends on QCOM_LLCC
-	help
-	  Say yes here to enable the LLCC driver for SDMMAGPIE. This is provides
-	  data required to configure LLCC so that clients can start using the
-	  LLCC slices.
-
-config QCOM_ATOLL_LLCC
-	tristate "Qualcomm Technologies, Inc. ATOLL LLCC driver"
-	depends on QCOM_LLCC
-	help
-	  Say yes here to enable the LLCC driver for ATOLL. This provides
-	  data required to configure LLCC so that clients can start using the
-	  LLCC slices.
-
-config QCOM_SDXPRAIRIE_LLCC
-	tristate "Qualcomm Technologies, Inc. SDXPRAIRIE LLCC driver"
-	depends on QCOM_LLCC
-	help
-	  This configuration option enables LLCC driver specific to SDXPRAIRIE.
-	  Say 'Y' here to enable the LLCC driver for SDXPRAIRIE which provides
 	  data required to configure LLCC so that clients can start using the
 	  LLCC slices.
 
@@ -146,15 +86,6 @@ config QCOM_LLCC_PERFMON
 	  This is used for performance and debug activity and exports SYSFS
 	  interface. SYSFS interface used for configure and dump the LLCC
 	  performance events.
-
-config QCOM_PM
-	bool "Qualcomm Power Management"
-	depends on ARCH_QCOM && !ARM64
-	select QCOM_SCM
-	help
-	  QCOM Platform specific power driver to manage cores and L2 low power
-	  modes. It interface with various system drivers to put the cores in
-	  low power modes.
 
 config QCOM_QMI_HELPERS
 	bool "Qualcomm QMI Helpers"
@@ -203,37 +134,6 @@ config QCOM_SMEM
 	  The driver provides an interface to items in a heap shared among all
 	  processors in a Qualcomm platform.
 
-config MSM_APM
-	bool "Qualcomm Technologies, Inc. platform specific APM driver"
-	help
-	  Platform specific driver to manage the power source of
-	  memory arrays. Interfaces with regulator drivers to ensure
-	  SRAM Vmin requirements are met across different performance
-	  levels.
-
-config QCOM_SMD_RPM
-	tristate "Qualcomm Resource Power Manager (RPM) over SMD"
-	depends on ARCH_QCOM
-	depends on RPMSG && OF
-	help
-	  If you say yes to this option, support will be included for the
-	  Resource Power Manager system found in the Qualcomm 8974 based
-	  devices.
-
-	  This is required to access many regulators, clocks and bus
-	  frequencies controlled by the RPM on these devices.
-
-	  Say M here if you want to include support for the Qualcomm RPM as a
-	  module. This will build a module called "qcom-smd-rpm".
-
-config MSM_SPM
-        bool "Driver support for SPM and AVS wrapper hardware"
-        help
-          Enables the support for SPM and AVS wrapper hardware on MSMs. SPM
-          hardware is used to manage the processor power during sleep. The
-          driver allows configuring SPM to allow different low power modes for
-          both core and L2.
-
 config MSM_L2_SPM
         bool "SPM support for L2 cache"
         help
@@ -250,15 +150,6 @@ config QCOM_SCM
 	 SCM provides communication channel to communicate with secure
 	 world(EL2 and EL3) by using smc call.
 	 SCM driver provides the support for atomic scm calls also.
-
-config QCOM_SCM_QCPE
-	bool "Para-Virtualized Secure Channel Manager (SCM) support over QCPE"
-	default n
-        help
-	 Say y here to enable Secure Channel Mananger(SCM) support for SoC
-	 in virtualized Linux, where SCM backend is QCPE (QCOM Protected
-	 environment). The SCM channel will use QCOM HAB interface for
-	 fronet-end to back-end communication.
 
 config QCOM_MEMORY_DUMP_V2
 	bool "QCOM Memory Dump V2 Support"
@@ -317,22 +208,6 @@ config QCOM_SMP2P
 	  Say yes here to support the Qualcomm Shared Memory Point to Point
 	  protocol.
 
-config QCOM_SMSM
-	tristate "Qualcomm Shared Memory State Machine"
-	depends on QCOM_SMEM
-	select QCOM_SMEM_STATE
-	help
-	  Say yes here to support the Qualcomm Shared Memory State Machine.
-	  The state machine is represented by bits in shared memory.
-
-config QCOM_WCNSS_CTRL
-	tristate "Qualcomm WCNSS control driver"
-	depends on ARCH_QCOM
-	depends on RPMSG
-	help
-	  Client driver for the WCNSS_CTRL SMD channel, used to download nv
-	  firmware to a newly booted WCNSS chip.
-
 config QPNP_PBS
 	tristate "PBS trigger support for QPNP PMIC"
 	depends on SPMI
@@ -381,15 +256,6 @@ config MSM_PIL
 
          Say yes to support these devices.
 
-config MSM_SYSMON_GLINK_COMM
-       bool "MSM System Monitor communication support using GLINK transport"
-       depends on MSM_GLINK && MSM_SUBSYSTEM_RESTART
-       help
-         This option adds support for MSM System Monitor APIs using the GLINK
-         transport layer. The APIs provided may be used for notifying
-         subsystems within the SoC about other subsystems' power-up/down
-         state-changes.
-
 config MSM_SYSMON_QMI_COMM
        bool "MSM System Monitor communication support using QMI transport"
        depends on QCOM_QMI_HELPERS && MSM_SUBSYSTEM_RESTART
@@ -408,16 +274,6 @@ config MSM_PIL_SSR_GENERIC
          interrupt for the subsystem and restarts it on a watchdog bite
          or a fatal error. Subsystems include LPASS, Venus, VPU, WCNSS and
          BCSS.
-
-config MSM_PIL_MSS_QDSP6V5
-       tristate "MSS QDSP6v5 (Hexagon) Boot Support"
-       depends on MSM_PIL && MSM_SUBSYSTEM_RESTART
-       help
-         Support for booting and shutting down QDSP6v5 (Hexagon) processors
-         in modem subsystems. If you would like to make or receive phone
-         calls then say Y here.
-
-         If unsure, say N.
 
 config SETUP_SSR_NOTIF_TIMEOUTS
 	bool "Set timeouts on SSR sysmon notifications and notifier callbacks"
@@ -482,13 +338,6 @@ config MSM_CORE_HANG_DETECT
          for hang. By using sysfs entries core hang detection can be
 	 enabled or disabled dynamically.
 
-config QCOM_DCC
-        bool "QCOM Data Capture and Compare enigne support"
-        help
-          This option enables driver for Data Capture and Compare engine. DCC
-          driver provides interface to configure DCC block and read back
-          captured data from DCC's internal SRAM.
-
 config QCOM_DCC_V2
        bool "Qualcomm Technologies Data Capture and Compare enigne support for V2"
        help
@@ -504,41 +353,12 @@ config MSM_GLADIATOR_HANG_DETECT
           gladiator hang detection and collects the context for the
           gladiator hang.
 
-config MSM_GLADIATOR_ERP
-	tristate "GLADIATOR coherency interconnect error reporting driver"
-	help
-	  Support dumping debug information for the GLADIATOR
-	  cache interconnect in the error interrupt handler.
-	  Meant to be used for debug scenarios only.
-
-	  If unsure, say N.
-
-config SDX_EXT_IPC
-	tristate "QCOM external ipc driver"
-	help
-	  This enables the module to help modem communicate with external
-	  Application processor connected to Qualcomm Technologies, Inc
-	  modem chipset. The modem and APQ can understand each other's
-	  state by reading ipc gpios.
-
-	  If unsure, say N.
-
 config QTI_NOTIFY_SIDEBAND
 	tristate "QCOM sideband signalling helper"
 	help
 	  This provides helper APIs and a header file through which
 	  transport layer driver can talk to the sideband driver to
 	  assert appropriate sideband signal.
-
-	  If unsure, say N.
-
-config PANIC_ON_GLADIATOR_ERROR
-	depends on MSM_GLADIATOR_ERP
-	bool "Panic on GLADIATOR error report"
-	help
-	  Panic upon detection of an Gladiator coherency interconnect error
-	  in order to support dumping debug information.
-	  Meant to be used for debug scenarios only.
 
 	  If unsure, say N.
 
@@ -679,16 +499,6 @@ config MSM_SPCOM
 	  spcom provides clients/server API, although currently only one client
 	  or server is allowed per logical channel.
 
-config MSM_TZ_SMMU
-	depends on ARCH_MSM8953
-	bool "Helper functions for SMMU configuration through TZ"
-	help
-	  Say 'Y' here for targets that need to call into TZ to configure
-	  SMMUs for any reason (for example, for errata workarounds or
-	  configuration of SMMU virtualization).
-
-	  If unsure, say N.
-
 config QTI_RPMH_API
 	bool "QTI RPMH (h/w accelerators) Communication API"
 	select MAILBOX
@@ -730,7 +540,7 @@ config QCOM_GLINK
 
 config QCOM_GLINK_PKT
 	tristate "Enable device interface for GLINK packet channels"
-	depends on QCOM_GLINK || RPMSG_QCOM_GLINK_BGCOM
+	depends on QCOM_GLINK
 	help
 	  G-link packet driver provides the interface for the userspace
 	  clients to communicate over G-Link via device nodes.
@@ -748,13 +558,6 @@ config MSM_JTAGV8
 	  If unsure, say 'N' here to avoid potential power, performance and
 	  memory penalty.
 
-config QCOM_QDSS_BRIDGE
-	bool "Configure bridge driver for QTI/Qualcomm Technologies, Inc. MDM"
-	depends on MHI_BUS
-	help
-	  The driver will help route diag traffic from modem side over the QDSS
-	  sub-system to USB on APSS side. The driver acts as a bridge between the
-	  MHI and USB interface. If unsure, say N.
 
 config QTI_RPM_STATS_LOG
 	bool "Qualcomm Technologies RPM Stats Driver"
@@ -811,32 +614,12 @@ config MSM_PM
 	  determines last CPU to call into PSCI for cluster Low power
 	  modes.
 
-config MSM_PM_LEGACY
-	depends on PM
-	select MSM_IDLE_STATS if DEBUG_FS
-	select CPU_IDLE_MULTIPLE_DRIVERS
-	bool "Qualcomm Technologies, Inc. (QTI) platform specific Legacy PM driver"
-	help
-	  Platform specific legacy power driver to manage
-	  cores and l2 low power modes. It interface with
-	  various system driver and put the cores into
-	  low power modes.
-
 config MSM_NOPM
 	default y if !PM
 	bool
 	help
 	  This enables bare minimum support of power management at platform level.
 	  i.e WFI
-
-config MSM_QBT1000
-	bool "QBT1000 Ultrasonic Fingerprint Sensor"
-	help
-	  This driver provides services for configuring the fingerprint
-	  sensor hardware and for communicating with the trusted app which
-	  uses it. It enables clocks and provides commands for loading
-	  trusted apps, unloading them and marshalling buffers to the
-	  trusted fingerprint app.
 
 config APSS_CORE_EA
 	depends on CPU_FREQ && PM_OPP
@@ -845,17 +628,7 @@ config APSS_CORE_EA
 	  Platform specific power aware driver to provide power
 	  and temperature information to the scheduler.
 
-config QCOM_FSA4480_I2C
-	bool "Fairchild FSA4480 chip with I2C"
-	select REGMAP_I2C
-	depends on I2C
-	help
-	  Support for the Fairchild FSA4480 IC switch chip controlled
-	  using I2C. This driver provides common support
-	  for accessing the device, switching between USB and Audio
-	  modes, changing orientation.
-
-if (MSM_PM || MSM_PM_LEGACY)
+if MSM_PM
 menuconfig MSM_IDLE_STATS
 	bool "Collect idle statistics"
 	help
@@ -891,7 +664,6 @@ endif # MSM_IDLE_STATS
 endif # MSM_PM || MSM_PM_LEGACY
 
 source "drivers/soc/qcom/memshare/Kconfig"
-source "drivers/soc/qcom/rmnet_ctl/Kconfig"
 
 config MSM_PERFORMANCE
 	tristate "msm performance driver to support userspace fmin/fmax request"
@@ -900,15 +672,6 @@ config MSM_PERFORMANCE
 	This driver can restrict max freq or min freq of cpu cluster
 	when requested by the userspace by changing the cpufreq policy
 	fmin and fmax.
-
-config MSM_DRM_NOTIFY
-	bool
-	depends on !DRM_MSM
-	help
-	  This driver can register and receive notification for MSM_DRM
-	  power event in external module. When display power state is
-	  updated, any modules registered to the block chain will get
-	  notified.
 
 config MSM_DRM_TECHPACK
 	bool "Enable MSM DRM from techpack"
@@ -930,7 +693,6 @@ config MSM_DRM_TECHPACK
 	select PM_GENERIC_DOMAINS
 	select V4L2_MEM2MEM_DEV
 	select DRM_MIPI_DSI
-	select MSM_DRM_NOTIFY
 	help
 	  The DRM MSM TECHPACK will select modules that are required by
 	  DRM MSM module. This option is only used when DRM MSM is loaded
@@ -971,15 +733,6 @@ config QCOM_CDSP_RM
 	  CPU L3 clock for improving IO-Coherent throughput and opt for QoS mode
 	  to improve RPC latency.
 
-config QCOM_CX_IPEAK
-	bool "Common driver to handle Cx iPeak limitation"
-	help
-	  Cx ipeak HW module is used to limit the current drawn by various subsystem
-	  blocks on Cx power rail. Each client needs to set their
-	  bit in tcsr register if it is going to cross its own threshold. If all
-	  clients are going to cross their thresholds then Cx ipeak hw module will raise
-	  an interrupt to cDSP block to throttle cDSP fmax.
-
 config QCOM_AOP_DDR_MESSAGING
 	bool "Send messages to AOP about the DDR frequency during reboot"
 	help
@@ -993,14 +746,6 @@ config QCOM_AOP_DDRSS_COMMANDS
 	  This driver allows messages to be sent to the AOP to affect the DDRSS
 	  behavior.
 
-config QCOM_ADSP_MANUAL_VOTE
-	bool "Send commands to ADSP to unvote and vote during Suspend and resume"
-	help
-	  This driver is used to manually release and acquire the ADSP vote from APPS
-	  processor during system suspend and resume.
-	  This driver sends message over QMI to the service which is running on
-	  ADSP.
-
 config MSM_BAM_DMUX
 	bool "BAM Data Mux Driver"
 	depends on SPS
@@ -1009,49 +754,6 @@ config MSM_BAM_DMUX
 	  BAM has a limited number of pipes.  This driver
 	  provides a means to support more logical channels
 	  via muxing than BAM could without muxing.
-
-        config MSM_BGCOM_INTERFACE
-        bool "Driver support for Blackghost Communication"
-        depends on MSM_BGCOM
-        help
-                Create a bg_com_dev device node for user space communication.
-                Single user space client can open device node for communication
-                from hardware. Hardware will provide access to read
-                registers and read/write AHB memory in the device.
-
-        config MSM_BGCOM
-        bool "Provide APIs to communicate with Blackghost chipset"
-        help
-                BGCOM is a thin layer above SPI. It is used whithin a SoC for
-                communication between G-Link/bg_com_dev and BG processor over SPI.
-                This handle the interrupts raised by BG and notify the G-link with
-                interrupt event and event data.
-
-config MSM_BGRSB
-	bool "Provide support for rsb events on Blackghost chipset"
-	help
-	  BGRSB communicates to BG over rpmsg driver for RSB configuration and
-	  enable/disable on device power state change. It enables/disables
-	  the regulator specific to RSB. Sends the side band events generated
-	  by BG to input framework.
-
-config MSM_BGRSB_RPMSG
-	bool "Provide support for Blackghost events to RSB"
-	depends on MSM_BGRSB
-	help
-	  BGRSB-RPMSG informs BGRSB driver if GLINK channel has been
-	  opened by remote processor. It doesn't maintain state machine
-	  and is probed when BG opens channel and removed when the
-	  channel is closed by remote processor.
-
-config MSM_PIL_SSR_BG
-	tristate "MSM Subsystem Blackghost(BG) Support"
-	depends on MSM_PIL && MSM_SUBSYSTEM_RESTART
-	help
-	  Support for booting and shutting down Blackghost(BG) SOC which is
-	  an external SOC. This driver communicates with Blackghost(BG) SOC
-	  via pair of IPC GPIOs for inward and outward signals between MSM
-	  and Blackghost(BG) SOC.
 
 config QCOM_SOC_INFO
 	bool "Chip information for QTI SoCs"
@@ -1087,5 +789,3 @@ config RENAME_BLOCK_DEVICE
 	help
 	  This driver is used to rename the block device node assigned by generic driver
 	  to a name that is needed.
-
-source "drivers/soc/qcom/wcnss/Kconfig"

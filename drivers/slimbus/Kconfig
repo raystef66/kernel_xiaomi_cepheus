@@ -10,15 +10,6 @@ menuconfig SLIMBUS
 	  terminals.
 
 if SLIMBUS
-config SLIMBUS_MSM_CTRL
-	tristate "QTI Slimbus Master Component"
-	default n
-	help
-	  Select driver for Qualcomm Technologies Inc. (QTI) Slimbus
-	  Master Component. This driver is responsible for configuring
-	  SLIMbus and performing bus administration, administration of
-	  components on the bus and dynamic channel allocation.
-
 config SLIMBUS_MSM_NGD
 	tristate "QTI Slimbus Satellite Component"
 	help

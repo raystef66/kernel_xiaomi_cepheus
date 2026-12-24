@@ -99,24 +99,6 @@ config ARM_MEMLAT_MON
 	  This driver uses these counters to implement the APIs needed by
 	  the mem_latency devfreq governor.
 
-config QCOMCCI_HWMON
-	tristate "QTI CCI Cache monitor hardware"
-	depends on ARCH_QCOM
-	help
-	  QTI CCI has additional PMU counters that can be used to monitor
-	  cache requests. QTI CCI hardware monitor device configures these
-	  registers to monitor cache and inform governor. It can also set an
-	  IRQ when count exceeds a programmable limit.
-
-config QCOM_M4M_HWMON
-	tristate "QCOM M4M cache monitor hardware"
-	depends on ARCH_QCOM
-	help
-	  QCOM M4M has counters that can be used to monitor requests coming to
-	  M4M. QCOM M4M hardware monitor device programs corresponding registers
-	  to monitor cache and inform governor. It can also set an IRQ when
-	  count exceeds a programmable limit.
-
 config DEVFREQ_GOV_QCOM_BW_HWMON
 	tristate "HW monitor based governor for device BW"
 	depends on QCOM_BIMC_BWMON
@@ -174,35 +156,6 @@ config DEVFREQ_GOV_QCOM_GPUBW_MON
 	  and select bus frequency votes using an "on-demand" alorithm.
 	  This governor is unlikely to be useful for non-Adreno
 	  devices.
-
-config ARM_EXYNOS_BUS_DEVFREQ
-	tristate "ARM EXYNOS Generic Memory Bus DEVFREQ Driver"
-	depends on ARCH_EXYNOS || COMPILE_TEST
-	select DEVFREQ_GOV_SIMPLE_ONDEMAND
-	select DEVFREQ_GOV_PASSIVE
-	select DEVFREQ_EVENT_EXYNOS_PPMU
-	select PM_DEVFREQ_EVENT
-	select PM_OPP
-	help
-	  This adds the common DEVFREQ driver for Exynos Memory bus. Exynos
-	  Memory bus has one more group of memory bus (e.g, MIF and INT block).
-	  Each memory bus group could contain many memoby bus block. It reads
-	  PPMU counters of memory controllers by using DEVFREQ-event device
-	  and adjusts the operating frequencies and voltages with OPP support.
-	  This does not yet operate with optimal voltages.
-
-config ARM_RK3399_DMC_DEVFREQ
-	tristate "ARM RK3399 DMC DEVFREQ Driver"
-	depends on (ARCH_ROCKCHIP && HAVE_ARM_SMCCC) || \
-		(COMPILE_TEST && HAVE_ARM_SMCCC)
-	select DEVFREQ_EVENT_ROCKCHIP_DFI
-	select DEVFREQ_GOV_SIMPLE_ONDEMAND
-	select PM_DEVFREQ_EVENT
-	select PM_OPP
-	help
-          This adds the DEVFREQ driver for the RK3399 DMC(Dynamic Memory Controller).
-          It sets the frequency for the memory controller and reads the usage counts
-          from hardware.
 
 config DEVFREQ_SIMPLE_DEV
 	tristate "Device driver for simple clock device with no status info"
@@ -285,7 +238,5 @@ config DEVFREQ_CPU_LLCC_DDR_BW_BOOST_FREQ
 	  Boost frequency for the MSM DDR bus.
 
 endif
-
-source "drivers/devfreq/event/Kconfig"
 
 endif # PM_DEVFREQ

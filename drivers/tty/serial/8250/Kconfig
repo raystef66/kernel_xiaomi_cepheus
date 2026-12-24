@@ -340,7 +340,7 @@ config SERIAL_8250_MT6577
 config SERIAL_8250_UNIPHIER
 	tristate "Support for UniPhier on-chip UART"
 	depends on SERIAL_8250
-	depends on ARCH_UNIPHIER || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  If you have a UniPhier based board and want to use the on-chip
 	  serial ports, say Y to this option. If unsure, say N.
@@ -359,7 +359,6 @@ config SERIAL_8250_LPSS
 	default SERIAL_8250
 	depends on SERIAL_8250 && PCI
 	depends on COMPILE_TEST
-	select DW_DMAC_CORE if SERIAL_8250_DMA
 	select RATIONAL
 	help
 	  Selecting this option will enable handling of the extra features
@@ -373,7 +372,6 @@ config SERIAL_8250_MID
 	default SERIAL_8250
 	depends on SERIAL_8250 && PCI
 	depends on COMPILE_TEST
-	select HSU_DMA if SERIAL_8250_DMA
 	select RATIONAL
 	help
 	  Selecting this option will enable handling of the extra features

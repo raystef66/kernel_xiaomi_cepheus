@@ -31,11 +31,4 @@ config QCOM_LLCC_PMU
 	   Adds the LLCC PMU into the perf events subsystem for monitoring
 	   LLCC miss events.
 
-config XGENE_PMU
-        depends on ARCH_XGENE
-        bool "APM X-Gene SoC PMU"
-        default n
-        help
-          Say y if you want to use APM X-Gene SoC performance monitors.
-
 endmenu

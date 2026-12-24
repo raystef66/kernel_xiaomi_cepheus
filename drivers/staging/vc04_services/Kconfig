@@ -2,7 +2,7 @@ menuconfig BCM_VIDEOCORE
 	tristate "Broadcom VideoCore support"
 	depends on HAS_DMA
 	depends on OF
-	depends on RASPBERRYPI_FIRMWARE || (COMPILE_TEST && !RASPBERRYPI_FIRMWARE)
+	depends on COMPILE_TEST
 	default y
 	help
 		Support for Broadcom VideoCore services including
@@ -36,4 +36,3 @@ source "drivers/staging/vc04_services/bcm2835-audio/Kconfig"
 source "drivers/staging/vc04_services/bcm2835-camera/Kconfig"
 
 endif
-

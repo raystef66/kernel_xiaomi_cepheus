@@ -621,7 +621,7 @@ config ZX2967_WATCHDOG
 
 config UNIPHIER_WATCHDOG
 	tristate "UniPhier watchdog support"
-	depends on ARCH_UNIPHIER || COMPILE_TEST
+	depends on COMPILE_TEST
 	depends on OF && MFD_SYSCON
 	select WATCHDOG_CORE
 	help

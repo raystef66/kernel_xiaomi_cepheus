@@ -16,12 +16,3 @@ config HWSPINLOCK_QCOM
 	  the SoC.
 
 	  If unsure, say N.
-
-config HWSPINLOCK_SPRD
-	tristate "SPRD Hardware Spinlock device"
-	depends on ARCH_SPRD
-	depends on HWSPINLOCK
-	help
-	  Say y here to support the SPRD Hardware Spinlock device.
-
-	  If unsure, say N.

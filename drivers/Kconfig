@@ -11,8 +11,6 @@ source "drivers/amba/Kconfig"
 
 source "drivers/base/Kconfig"
 
-source "drivers/bus/Kconfig"
-
 source "drivers/connector/Kconfig"
 
 source "drivers/gnss/Kconfig"
@@ -125,8 +123,6 @@ source "drivers/dma/Kconfig"
 
 source "drivers/dma-buf/Kconfig"
 
-source "drivers/dca/Kconfig"
-
 source "drivers/auxdisplay/Kconfig"
 
 source "drivers/uio/Kconfig"
@@ -145,8 +141,6 @@ source "drivers/mailbox/Kconfig"
 
 source "drivers/iommu/Kconfig"
 
-source "drivers/remoteproc/Kconfig"
-
 source "drivers/rpmsg/Kconfig"
 
 source "drivers/soc/Kconfig"
@@ -154,8 +148,6 @@ source "drivers/soc/Kconfig"
 source "drivers/devfreq/Kconfig"
 
 source "drivers/extcon/Kconfig"
-
-source "drivers/memory/Kconfig"
 
 source "drivers/iio/Kconfig"
 
@@ -177,8 +169,6 @@ source "drivers/fmc/Kconfig"
 
 source "drivers/phy/Kconfig"
 
-source "drivers/powercap/Kconfig"
-
 source "drivers/mcb/Kconfig"
 
 source "drivers/perf/Kconfig"
@@ -198,17 +188,8 @@ source "drivers/nvmem/Kconfig"
 
 source "drivers/hwtracing/stm/Kconfig"
 
-source "drivers/hwtracing/intel_th/Kconfig"
-
-source "drivers/fpga/Kconfig"
-
-source "drivers/fsi/Kconfig"
-
-source "drivers/mux/Kconfig"
 
 source "drivers/sensors/Kconfig"
-
-source "drivers/esoc/Kconfig"
 
 source "drivers/trusty/Kconfig"
 

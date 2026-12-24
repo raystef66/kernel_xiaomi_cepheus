@@ -1,15 +1,3 @@
-config QCOM_TSENS
-	tristate "Qualcomm TSENS Temperature Alarm"
-	depends on THERMAL
-	depends on QCOM_QFPROM
-	depends on ARCH_QCOM || COMPILE_TEST
-	help
-	  This enables the thermal sysfs driver for the TSENS device. It shows
-	  up in Sysfs as a thermal zone with multiple trip points. Disabling the
-	  thermal zone device via the mode file results in disabling the sensor.
-	  Also able to set threshold temperature for both hot and cold and update
-	  when a threshold is reached.
-
 config QTI_THERMAL_LIMITS_DCVS
 	bool "QTI LMH DCVS Driver"
 	depends on THERMAL_OF
@@ -51,15 +39,6 @@ config QTI_QMI_COOLING_DEVICE
 	   The QMI cooling device will interface with remote subsystem
 	   using QTI QMI interface.
 
-config QTI_QMI_SENSOR
-	bool "QTI QMI sensor driver"
-	depends on QCOM_QMI_HELPERS && THERMAL_OF
-	help
-	   This enables to list the QTI remote subsystem temperature sensors.
-	   This driver can read the temperature of the remote sensor.
-	   These sensors can take thresholds and notify the thermal
-	   framework when the threshold is reached.
-
 config REGULATOR_COOLING_DEVICE
 	bool "Regulator voltage floor cooling device"
 	depends on REGULATOR && THERMAL_OF
@@ -76,17 +55,6 @@ config QTI_BCL_PMIC5
 	depends on SPMI && THERMAL_OF
 	help
 	  Say Y here to enable this BCL driver for PMIC5. This driver
-	  provides routines to configure and monitor the BCL
-	  PMIC peripheral. This driver registers the battery current and
-	  voltage sensors with the thermal core framework and can take
-	  threshold input and notify the thermal core when the threshold is
-	  reached.
-
-config MSM_BCL_PERIPHERAL_CTL
-	bool "BCL driver to control the PMIC BCL peripheral"
-	depends on SPMI && THERMAL_OF
-	help
-	  Say Y here to enable this BCL PMIC peripheral driver. This driver
 	  provides routines to configure and monitor the BCL
 	  PMIC peripheral. This driver registers the battery current and
 	  voltage sensors with the thermal core framework and can take
@@ -112,34 +80,3 @@ config QTI_ADC_TM
 	  device. It shows up in Sysfs as a thermal zone with multiple trip points.
 	  Thermal client sets threshold temperature for both warm and cool
 	  and gets updated when a threshold is reached.
-
-config QTI_CX_IPEAK_COOLING_DEVICE
-	bool "CX IPeak cooling device"
-	depends on THERMAL_OF
-	help
-	  This implements a mitigation device to place a thermal client vote
-	  to CXIP LM hardware. When all pre-defined clients on CX rail including
-	  thermal client set their vote, CXIP LM hardware throttles the clients
-	  on the CX rail.
-
-	  If you want this support, you should say Y here.
-
-config QTI_RPM_SMD_COOLING_DEVICE
-	bool "Qualcomm Technologies Inc. RPM SMD cooling device driver"
-	depends on MSM_RPM_SMD && THERMAL_OF
-	help
-	  This implements a mitigation device to send temperature band
-	  level to RPM hardware via SMD protocol. This mitigation device
-	  will be used by temperature reliability rules to restrict a
-	  railway at predefined voltage corner using RPM hardware.
-
-	  If you want this support, you should say Y here.
-
-config QTI_BUS_SCALING_COOLING_DEVICE
-	tristate "QTI DDR bus scaling cooling device driver"
-	depends on THERMAL_OF && QCOM_BUS_SCALING
-	help
-	   This enables the QTI DDR bus scaling cooling devices. These cooling
-	   devices will be used by QTI chipset to place a DDR state request
-	   to meet the performance requirement under thermally constrained
-	   conditions.

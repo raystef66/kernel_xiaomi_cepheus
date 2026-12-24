@@ -12,12 +12,6 @@ config ARM_GIC_MAX_NR
 	int
 	default 1
 
-config ARM_GIC_V2M
-	bool
-	depends on PCI
-	select ARM_GIC
-	select PCI_MSI
-
 config ARM_GIC_V3
 	bool
 	select IRQ_DOMAIN
@@ -25,11 +19,6 @@ config ARM_GIC_V3
 	select PARTITION_PERCPU
 	select QCOM_SHOW_RESUME_IRQ
 	select GENERIC_IRQ_EFFECTIVE_AFF_MASK
-
-config ARM_GIC_V3_ITS
-	bool
-	depends on PCI
-	depends on PCI_MSI
 
 config ARM_GIC_V3_ACL
 	bool "GICv3 Access control"
@@ -39,23 +28,6 @@ config ARM_GIC_V3_ACL
 	  Kernel has no permission to access GIC ITS address space.
 	  If you wish to enforce the Acces control then set this
 	  option to Y, if you are unsure please say N.
-
-config ARM_VIC
-	bool
-	select IRQ_DOMAIN
-
-config ARM_VIC_NR
-	int
-	default 2
-	depends on ARM_VIC
-	help
-	  The maximum number of VICs available in the system, for
-	  power management.
-
-config BRCMSTB_L2_IRQ
-	bool
-	select GENERIC_IRQ_CHIP
-	select IRQ_DOMAIN
 
 config QCOM_SHOW_RESUME_IRQ
 	bool "Enable logging of interrupts that could have caused resume"
@@ -67,78 +39,7 @@ config QCOM_SHOW_RESUME_IRQ
 	  wake up interrupts that causes system to come out of low power modes.
 	  Say Y if you want to debug why the system resumed.
 
-config DW_APB_ICTL
-	bool
-	select GENERIC_IRQ_CHIP
-	select IRQ_DOMAIN
-
-config HISILICON_IRQ_MBIGEN
-	bool
-	select ARM_GIC_V3
-	select ARM_GIC_V3_ITS
-
-config JCORE_AIC
-	bool "J-Core integrated AIC" if COMPILE_TEST
-	depends on OF
-	select IRQ_DOMAIN
-	help
-	  Support for the J-Core integrated AIC.
-
-config RENESAS_IRQC
-	bool
-	select GENERIC_IRQ_CHIP
-	select IRQ_DOMAIN
-
-config TS4800_IRQ
-	tristate "TS-4800 IRQ controller"
-	select IRQ_DOMAIN
-	depends on HAS_IOMEM
-	depends on COMPILE_TEST
-	help
-	  Support for the TS-4800 FPGA IRQ controller
-
-config VERSATILE_FPGA_IRQ
-	bool
-	select IRQ_DOMAIN
-
-config VERSATILE_FPGA_IRQ_NR
-       int
-       default 4
-       depends on VERSATILE_FPGA_IRQ
-
-config MVEBU_GICP
-	bool
-
-config MVEBU_ICU
-	bool
-
-config MVEBU_ODMI
-	bool
-	select GENERIC_MSI_IRQ_DOMAIN
-
-config MVEBU_PIC
-	bool
-
-config LS_SCFG_MSI
-	def_bool y if ARCH_LAYERSCAPE
-	depends on PCI && PCI_MSI
-
 config PARTITION_PERCPU
 	bool
-
-config EZNPS_GIC
-	bool "NPS400 Global Interrupt Manager (GIM)"
-	depends on COMPILE_TEST && !64BIT
-	select IRQ_DOMAIN
-	help
-	  Support the EZchip NPS400 global interrupt controller
-
-config IRQ_UNIPHIER_AIDET
-	bool "UniPhier AIDET support" if COMPILE_TEST
-	depends on ARCH_UNIPHIER || COMPILE_TEST
-	default ARCH_UNIPHIER
-	select IRQ_DOMAIN_HIERARCHY
-	help
-	  Support for the UniPhier AIDET (ARM Interrupt Detector).
 
 source "drivers/irqchip/qcom/Kconfig"

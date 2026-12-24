@@ -45,9 +45,7 @@ config ARM64
 	select ARM_ARCH_TIMER
 	select ARM_GIC
 	select AUDIT_ARCH_COMPAT_GENERIC
-	select ARM_GIC_V2M if PCI
 	select ARM_GIC_V3
-	select ARM_GIC_V3_ITS if PCI
 	select ARM_PSCI_FW
 	select BUILDTIME_EXTABLE_SORT
 	select CLONE_BACKWARDS
@@ -313,18 +311,6 @@ config QTI_GVM
 		This should work on 64bit machines.
 		If you don't know what to do here, say N.
 
-config QTI_GVM_QUIN
-	bool "Enable virtualization Support for MSM kernel required for Quin platform"
-	depends on QTI_GVM
-	select COMMON_CLK
-	select COMMON_CLK_QCOM
-	help
-		This enables support for MSM Kernel based virtual
-		machine for Quin platform.
-		This helps to enable virtual driver support.
-		This should work on 64bit machines.
-		If you don't know what to do here, say N.
-
 source "init/Kconfig"
 
 source "kernel/Kconfig.freezer"
@@ -551,32 +537,6 @@ config ARM64_ERRATUM_1742098
 
 	  If unsure, say Y.
 
-config CAVIUM_ERRATUM_22375
-	bool "Cavium erratum 22375, 24313"
-	default y
-	help
-	  Enable workaround for erratum 22375, 24313.
-
-	  This implements two gicv3-its errata workarounds for ThunderX. Both
-	  with small impact affecting only ITS table allocation.
-
-	    erratum 22375: only alloc 8MB table size
-	    erratum 24313: ignore memory access type
-
-	  The fixes are in ITS initialization and basically ignore memory access
-	  type and table size provided by the TYPER and BASER registers.
-
-	  If unsure, say Y.
-
-config CAVIUM_ERRATUM_23144
-	bool "Cavium erratum 23144: ITS SYNC hang on dual socket system"
-	depends on NUMA
-	default y
-	help
-	  ITS SYNC command hang for cross node io and collections/cpu mapping.
-
-	  If unsure, say Y.
-
 config CAVIUM_ERRATUM_23154
 	bool "Cavium erratum 23154: Access to ICC_IAR1_EL1 is not sync'ed"
 	default y
@@ -634,16 +594,6 @@ config QCOM_FALKOR_ERRATUM_1009
 	  On Falkor v1, the CPU may prematurely complete a DSB following a
 	  TLBI xxIS invalidate maintenance operation. Repeat the TLBI operation
 	  one more time to fix the issue.
-
-	  If unsure, say Y.
-
-config QCOM_QDF2400_ERRATUM_0065
-	bool "QDF2400 E0065: Incorrect GITS_TYPER.ITT_Entry_size"
-	default y
-	help
-	  On Qualcomm Datacenter Technologies QDF2400 SoC, ITS hardware reports
-	  ITE size incorrectly. The GITS_TYPER.ITT_Entry_size field should have
-	  been indicated as 16Bytes (0xf), not 8Bytes (0x7).
 
 	  If unsure, say Y.
 

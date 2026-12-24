@@ -1,7 +1,2 @@
-if X86
-source "drivers/platform/x86/Kconfig"
-endif
-
-source "drivers/platform/chrome/Kconfig"
 
 source "drivers/platform/msm/Kconfig"

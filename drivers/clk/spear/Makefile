@@ -1,6 +1,0 @@
-# SPDX-License-Identifier: GPL-2.0
-#
-# SPEAr Clock specific Makefile
-#
-
-obj-y	+= clk.o clk-aux-synth.o clk-frac-synth.o clk-gpt-synth.o clk-vco-pll.o

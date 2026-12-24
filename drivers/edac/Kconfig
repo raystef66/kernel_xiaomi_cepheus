@@ -37,23 +37,6 @@ config EDAC_DEBUG
 	  levels are 0-4 (from low to high) and by default it is set to 2.
 	  Usually you should select 'N' here.
 
-config EDAC_LAYERSCAPE
-	tristate "Freescale Layerscape DDR"
-	depends on ARCH_LAYERSCAPE
-	help
-	  Support for error detection and correction on Freescale memory
-	  controllers on Layerscape SoCs.
-
-config EDAC_THUNDERX
-	tristate "Cavium ThunderX EDAC"
-	depends on ARM64
-	depends on PCI
-	help
-	  Support for error detection and correction on the
-	  Cavium ThunderX memory controllers (LMC), Cache
-	  Coherent Processor Interconnect (CCPI) and L2 cache
-	  blocks (TAD, CBC, MCI).
-
 config EDAC_KRYO_ARM64
 	depends on ARM64
 	tristate "ARM KRYO Gold and Silver L1/L2/L3/SCU Caches"
@@ -128,13 +111,6 @@ config EDAC_GIC_PANIC_ON_UE
 	   normal specification.
 	   For production builds, you should definitely say 'N' here.
 
-config EDAC_XGENE
-	tristate "APM X-Gene SoC"
-	depends on (ARM64 || COMPILE_TEST)
-	help
-	  Support for error detection and correction on the
-	  APM X-Gene family of SOCs.
-
 config EDAC_CORTEX_ARM64
 	depends on ARM64
 	bool "ARM Cortex A CPUs L1/L2 Caches"
@@ -144,18 +120,6 @@ config EDAC_CORTEX_ARM64
 	  stability and overall system health, you should probably say 'Y'
 	  here.
 
-config EDAC_CORTEX_ARM64_PANIC_ON_CE
-	depends on EDAC_CORTEX_ARM64
-	bool "Panic on correctable errors"
-	help
-	  Forcibly cause a kernel panic if an correctable error (CE) is
-	  detected, even though the error is (by definition) correctable and
-	  would otherwise result in no adverse system effects. This can reduce
-	  debugging times on hardware which may be operating at voltages or
-	  frequencies outside normal specification.
-
-	  For production builds, you should definitely say 'N' here.
-
 config EDAC_CORTEX_ARM64_DBE_IRQ_ONLY
 	depends on EDAC_CORTEX_ARM64
 	bool "Only check for parity errors when an irq is generated"
@@ -164,16 +128,6 @@ config EDAC_CORTEX_ARM64_DBE_IRQ_ONLY
 	  to be triggered but may also cause a data abort to
 	  occur. Only check for EDAC errors for the interrupt.
 	  If unsure, say no.
-
-config EDAC_CORTEX_ARM64_PANIC_ON_UE
-	depends on EDAC_CORTEX_ARM64
-	bool "Panic on uncorrectable errors"
-	help
-	  Forcibly cause a kernel panic if an uncorrectable error (UE) is
-	  detected. This can reduce debugging times on hardware which may be
-	  operating at voltages or frequencies outside normal specification.
-
-	  For production builds, you should probably say 'N' here.
 
 config EDAC_QCOM_LLCC
 	depends on QCOM_LLCC

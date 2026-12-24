@@ -247,29 +247,6 @@ config CPU_FREQ_GOV_INTERACTIVE
 
 comment "CPU frequency scaling drivers"
 
-config CPUFREQ_DT
-	tristate "Generic DT based cpufreq driver"
-	depends on HAVE_CLK && OF
-	# if CPU_THERMAL is on and THERMAL=m, CPUFREQ_DT cannot be =y:
-	depends on !CPU_THERMAL || THERMAL
-	select CPUFREQ_DT_PLATDEV
-	select PM_OPP
-	help
-	  This adds a generic DT based cpufreq driver for frequency management.
-	  It supports both uniprocessor (UP) and symmetric multiprocessor (SMP)
-	  systems.
-
-	  If in doubt, say N.
-
-config CPUFREQ_DT_PLATDEV
-	bool
-	help
-	  This adds a generic DT based cpufreq platdev driver for frequency
-	  management.  This creates a 'cpufreq-dt' platform device, on the
-	  supported platforms.
-
-	  If in doubt, say N.
-
 config CPUFREQ_DUMMY
 	tristate "Dummy CPU frequency driver"
 	help
@@ -282,29 +259,6 @@ config CPUFREQ_DUMMY
 if X86
 source "drivers/cpufreq/Kconfig.x86"
 endif
-
-if ARM64
-source "drivers/cpufreq/Kconfig.arm"
-endif
-
-if AVR32
-config AVR32_AT32AP_CPUFREQ
-	bool "CPU frequency driver for AT32AP"
-	depends on PLATFORM_AT32AP
-	default n
-	help
-	  This enables the CPU frequency driver for AT32AP processors.
-	  If in doubt, say N.
-endif
-
-config QORIQ_CPUFREQ
-	tristate "CPU frequency scaling driver for Freescale QorIQ SoCs"
-	depends on OF && COMMON_CLK && ARM64
-	depends on !CPU_THERMAL || THERMAL
-	select CLK_QORIQ
-	help
-	  This adds the CPUFreq driver support for Freescale QorIQ SoCs
-	  which are capable of changing the CPU's frequency dynamically.
 
 endif
 endmenu

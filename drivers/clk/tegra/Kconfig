@@ -1,3 +1,0 @@
-config CLK_TEGRA_BPMP
-	def_bool y
-	depends on TEGRA_BPMP

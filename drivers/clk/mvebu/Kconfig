@@ -1,8 +1,0 @@
-config ARMADA_37XX_CLK
-       bool
-
-config ARMADA_AP806_SYSCON
-	bool
-
-config ARMADA_CP110_SYSCON
-	bool

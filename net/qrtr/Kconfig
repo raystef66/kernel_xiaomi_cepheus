@@ -34,7 +34,7 @@ config QRTR_SMD
 
 config QRTR_MHI
 	tristate "MHI IPC Router channels"
-	depends on MHI_BUS || (COMPILE_TEST && MHI_BUS=n)
+	depends on COMPILE_TEST
 	---help---
 	  Say Y here to support MHI based ipcrouter channels.  MHI is the
 	  transport used for external modem connections for IPC Router.
@@ -53,7 +53,7 @@ config QRTR_FIFO
 
 config QRTR_MHI_DEV
 	tristate "MHI Device IPC Router channels"
-	depends on MSM_MHI_DEV || (COMPILE_TEST && MSM_MHI_DEV=n)
+	depends on COMPILE_TEST
 	---help---
 	  Say Y here to support MHI base ipcrouter channels for device
 	  endpoint mode.  MHI is the transport used for external modem

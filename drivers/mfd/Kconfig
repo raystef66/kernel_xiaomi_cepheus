@@ -170,8 +170,6 @@ config MFD_AXP20X_RSB
 config MFD_CROS_EC
 	tristate "ChromeOS Embedded Controller"
 	select MFD_CORE
-	select CHROME_PLATFORMS
-	select CROS_EC_PROTO
 	depends on ARM64 || COMPILE_TEST
 	help
 	  If you say Y here you get support for the ChromeOS Embedded
@@ -1505,7 +1503,6 @@ config MFD_VEXPRESS_SYSREG
 	bool "Versatile Express System Registers"
 	depends on VEXPRESS_CONFIG && GPIOLIB && !ARCH_USES_GETTIMEOFFSET
 	default y
-	select CLKSRC_MMIO
 	select GPIO_GENERIC_PLATFORM
 	select MFD_CORE
 	select MFD_SYSCON

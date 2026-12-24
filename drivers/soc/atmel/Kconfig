@@ -1,5 +1,0 @@
-config AT91_SOC_ID
-	bool "SoC bus for Atmel ARM SoCs"
-	depends on COMPILE_TEST
-	help
-	  Include support for the SoC bus on the Atmel ARM SoCs.

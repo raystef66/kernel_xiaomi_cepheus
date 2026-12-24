@@ -20,16 +20,6 @@ config CPU_IDLE_GOV_LADDER
 config CPU_IDLE_GOV_MENU
 	bool "Menu governor (for tickless system)"
 
-config DT_IDLE_STATES
-	bool
-
-menu "ARM CPU Idle Drivers"
-depends on ARM64
-source "drivers/cpuidle/Kconfig.arm"
-endmenu
-
 endif
 
-config ARCH_NEEDS_CPU_IDLE_COUPLED
-	def_bool n
 endmenu

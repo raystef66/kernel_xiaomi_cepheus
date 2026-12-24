@@ -26,7 +26,6 @@ config VIDEO_SH_VOU
 
 config VIDEO_MUX
 	tristate "Video Multiplexer"
-	select MULTIPLEXER
 	depends on VIDEO_V4L2 && OF && VIDEO_V4L2_SUBDEV_API && MEDIA_CONTROLLER
 	select REGMAP
 	help
@@ -159,7 +158,7 @@ config VIDEO_MEDIATEK_VPU
 
 config VIDEO_MEDIATEK_MDP
 	tristate "Mediatek MDP driver"
-	depends on MTK_IOMMU || COMPILE_TEST
+	depends on COMPILE_TEST
 	depends on VIDEO_DEV && VIDEO_V4L2
 	depends on ARCH_MEDIATEK || COMPILE_TEST
 	depends on HAS_DMA
@@ -176,7 +175,7 @@ config VIDEO_MEDIATEK_MDP
 
 config VIDEO_MEDIATEK_VCODEC
 	tristate "Mediatek Video Codec driver"
-	depends on MTK_IOMMU || COMPILE_TEST
+	depends on COMPILE_TEST
 	depends on VIDEO_DEV && VIDEO_V4L2 && HAS_DMA
 	depends on ARCH_MEDIATEK || COMPILE_TEST
 	select VIDEOBUF2_DMA_CONTIG
