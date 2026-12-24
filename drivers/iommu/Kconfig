@@ -92,31 +92,6 @@ config IOMMU_DMA
 	select IOMMU_IOVA
 	select NEED_SG_DMA_LENGTH
 
-config ROCKCHIP_IOMMU
-	bool "Rockchip IOMMU Support"
-	depends on ARM64
-	depends on ARCH_ROCKCHIP || COMPILE_TEST
-	select IOMMU_API
-	help
-	  Support for IOMMUs found on Rockchip rk32xx SOCs.
-	  These IOMMUs allow virtualization of the address space used by most
-	  cores within the multimedia subsystem.
-	  Say Y here if you are using a Rockchip SoC that includes an IOMMU
-	  device.
-
-config EXYNOS_IOMMU
-	bool "Exynos IOMMU Support"
-	depends on ARCH_EXYNOS && MMU
-	depends on !CPU_BIG_ENDIAN # revisit driver if we can enable big-endian ptes
-	select IOMMU_API
-	help
-	  Support for the IOMMU (System MMU) of Samsung Exynos application
-	  processor family. This enables H/W multimedia accelerators to see
-	  non-linear physical memory chunks as linear memory in their
-	  address space.
-
-	  If unsure, say N here.
-
 # ARM IOMMU support
 config ARM_SMMU
 	bool "ARM Ltd. System MMU (SMMU) Support"

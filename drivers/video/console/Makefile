@@ -4,4 +4,3 @@
 # Rewritten to use lists instead of if-statements.
 
 obj-$(CONFIG_DUMMY_CONSOLE)       += dummycon.o
-obj-$(CONFIG_VGA_CONSOLE)         += vgacon.o

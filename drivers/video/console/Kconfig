@@ -4,21 +4,6 @@
 
 menu "Console display driver support"
 
-config VGA_CONSOLE
-	bool "VGA text console"
-	depends on !AVR32 && !ARM64
-	default y
-	help
-	  Saying Y here will allow you to use Linux in text mode through a
-	  display that complies with the generic VGA standard. Virtually
-	  everyone wants that.
-
-	  The program SVGATextMode can be used to utilize SVGA video cards to
-	  their full potential in text mode. Download it from
-	  <ftp://ibiblio.org/pub/Linux/utils/console/>.
-
-	  Say Y.
-
 config DUMMY_CONSOLE
 	bool
 	default y

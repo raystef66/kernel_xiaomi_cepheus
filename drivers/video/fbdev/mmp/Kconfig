@@ -1,3 +1,0 @@
-if MMP_DISP
-source "drivers/video/fbdev/mmp/panel/Kconfig"
-endif
