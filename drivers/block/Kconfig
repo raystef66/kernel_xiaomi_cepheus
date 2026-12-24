@@ -291,53 +291,6 @@ config ATA_OVER_ETH
 	This driver provides Support for ATA over Ethernet block
 	devices like the Coraid EtherDrive (R) Storage Blade.
 
-config XEN_BLKDEV_FRONTEND
-	tristate "Xen virtual block device support"
-	depends on XEN
-	default y
-	select XEN_XENBUS_FRONTEND
-	help
-	  This driver implements the front-end of the Xen virtual
-	  block device driver.  It communicates with a back-end driver
-	  in another domain which drives the actual block device.
-
-config XEN_BLKDEV_BACKEND
-	tristate "Xen block-device backend driver"
-	depends on XEN_BACKEND
-	help
-	  The block-device backend driver allows the kernel to export its
-	  block devices to other guests via a high-performance shared-memory
-	  interface.
-
-	  The corresponding Linux frontend driver is enabled by the
-	  CONFIG_XEN_BLKDEV_FRONTEND configuration option.
-
-	  The backend driver attaches itself to a any block device specified
-	  in the XenBus configuration. There are no limits to what the block
-	  device as long as it has a major and minor.
-
-	  If you are compiling a kernel to run in a Xen block backend driver
-	  domain (often this is domain 0) you should say Y here. To
-	  compile this driver as a module, chose M here: the module
-	  will be called xen-blkback.
-
-config VIRTIO_BLK
-	tristate "Virtio block driver"
-	depends on VIRTIO
-	---help---
-	  This is the virtual block driver for virtio.  It can be used with
-          QEMU based VMMs (like KVM or Xen).  Say Y or M.
-
-config VIRTIO_BLK_SCSI
-	bool "SCSI passthrough request for the Virtio block driver"
-	depends on VIRTIO_BLK
-	select BLK_SCSI_REQUEST
-	---help---
-	  Enable support for SCSI passthrough (e.g. the SG_IO ioctl) on
-	  virtio-blk devices.  This is only supported for the legacy
-	  virtio protocol and not enabled by default by any hypervisor.
-	  You probably want to use virtio-scsi instead.
-
 config BLK_DEV_RBD
 	tristate "Rados block device (RBD)"
 	depends on INET && BLOCK
@@ -367,23 +320,3 @@ config BLK_DEV_RSXX
 	  module will be called rsxx.
 
 endif # BLK_DEV
-
-config VSERVICES_BLOCK_SERVER
-	tristate "Virtual Services block server"
-	depends on BLOCK && VSERVICES_SUPPORT && VSERVICES_SERVER
-	default y
-	select VSERVICES_PROTOCOL_BLOCK_SERVER
-	help
-	  Select this option if you want support for server side Virtual
-	  Services block. This allows any Linux block device to be
-	  virtualized and exported as a virtual service.
-
-config VSERVICES_BLOCK_CLIENT
-	tristate "Virtual Services Block client device"
-	depends on BLOCK && VSERVICES_SUPPORT && VSERVICES_CLIENT
-	default y
-	select VSERVICES_PROTOCOL_BLOCK_CLIENT
-	help
-	  Select this option if you want support for client side Virtual
-	  Services block devices. The virtual block devices are typically
-	  named /dev/vblock0, /dev/vblock1, etc.

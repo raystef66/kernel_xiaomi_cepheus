@@ -11,11 +11,8 @@ obj-$(CONFIG_HOTPLUG_PCI)		+= pci_hotplug.o
 
 obj-$(CONFIG_HOTPLUG_PCI_PCIE)		+= pciehp.o
 obj-$(CONFIG_HOTPLUG_PCI_SHPC)		+= shpchp.o
-obj-$(CONFIG_HOTPLUG_PCI_ACPI)		+= acpiphp.o
 
 # acpiphp_ibm extends acpiphp, so should be linked afterwards.
-
-obj-$(CONFIG_HOTPLUG_PCI_ACPI_IBM)	+= acpiphp_ibm.o
 
 pci_hotplug-objs	:=	pci_hotplug_core.o
 
@@ -23,12 +20,6 @@ ifdef CONFIG_HOTPLUG_PCI_CPCI
 pci_hotplug-objs	+=	cpci_hotplug_core.o	\
 				cpci_hotplug_pci.o
 endif
-ifdef CONFIG_ACPI
-pci_hotplug-objs	+=	acpi_pcihp.o
-endif
-
-acpiphp-objs		:=	acpiphp_core.o	\
-				acpiphp_glue.o
 
 pciehp-objs		:=	pciehp_core.o	\
 				pciehp_ctrl.o	\

@@ -27,7 +27,5 @@ obj-$(CONFIG_NOZOMI)		+= nozomi.o
 obj-$(CONFIG_ROCKETPORT)	+= rocket.o
 obj-$(CONFIG_SYNCLINK_GT)	+= synclink_gt.o
 obj-$(CONFIG_SYNCLINKMP)	+= synclinkmp.o
-obj-$(CONFIG_GOLDFISH_TTY)	+= goldfish.o
 
 obj-y += ipwireless/
-obj-$(CONFIG_OKL4_VTTY)		+= okl4_vtty.o

@@ -508,16 +508,6 @@ config SCSI_HPTIOP
 	  To compile this driver as a module, choose M here; the module
 	  will be called hptiop. If unsure, say N.
 
-config XEN_SCSI_FRONTEND
-	tristate "XEN SCSI frontend driver"
-	depends on SCSI && XEN
-	select XEN_XENBUS_FRONTEND
-	help
-	  The XEN SCSI frontend driver allows the kernel to access SCSI Devices
-	  within another guest OS (usually Dom0).
-	  Only needed if the kernel is running in a XEN guest and generic
-	  SCSI access to a device is needed.
-
 config LIBFC
 	tristate "LibFC module"
 	depends on SCSI_FC_ATTRS
@@ -1129,13 +1119,6 @@ config SCSI_BFA_FC
 
 	  To compile this driver as a module, choose M here. The module will
 	  be called bfa.
-
-config SCSI_VIRTIO
-	tristate "virtio-scsi support"
-	depends on VIRTIO
-	help
-          This is the virtual HBA driver for virtio.  If the kernel will
-          be used in a virtual machine, say Y or M.
 
 source "drivers/scsi/csiostor/Kconfig"
 

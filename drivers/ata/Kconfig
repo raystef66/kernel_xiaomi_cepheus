@@ -46,33 +46,6 @@ config ATA_VERBOSE_ERROR
 
 	  If unsure, say Y.
 
-config ATA_ACPI
-	bool "ATA ACPI Support"
-	depends on ACPI
-	default y
-	help
-	  This option adds support for ATA-related ACPI objects.
-	  These ACPI objects add the ability to retrieve taskfiles
-	  from the ACPI BIOS and write them to the disk controller.
-	  These objects may be related to performance, security,
-	  power management, or other areas.
-	  You can disable this at kernel boot time by using the
-	  option libata.noacpi=1
-
-config SATA_ZPODD
-	bool "SATA Zero Power Optical Disc Drive (ZPODD) support"
-	depends on ATA_ACPI && PM
-	default n
-	help
-	  This option adds support for SATA Zero Power Optical Disc
-	  Drive (ZPODD). It requires both the ODD and the platform
-	  support, and if enabled, will automatically power on/off the
-	  ODD when certain condition is satisfied. This does not impact
-	  end user's experience of the ODD, only power is saved when
-	  the ODD is not in use (i.e. no disc inside).
-
-	  If unsure, say N.
-
 config SATA_PMP
 	bool "SATA Port Multiplier support"
 	default y
@@ -794,15 +767,6 @@ config PATA_CMD640_PCI
 
 	  If unsure, say N.
 
-config PATA_ISAPNP
-	tristate "ISA Plug and Play PATA support"
-	depends on ISAPNP
-	help
-	  This option enables support for ISA plug & play ATA
-	  controllers such as those found on old soundcards.
-
-	  If unsure, say N.
-
 config PATA_MPIIX
 	tristate "Intel PATA MPIIX support"
 	depends on PCI
@@ -882,15 +846,6 @@ config PATA_WINBOND_VLB
 	  systems.
 
 comment "Generic fallback / legacy drivers"
-
-config PATA_ACPI
-	tristate "ACPI firmware driver for PATA"
-	depends on ATA_ACPI && ATA_BMDMA
-	help
-	  This option enables an ACPI method driver which drives
-	  motherboard PATA controller interfaces through the ACPI
-	  firmware in the BIOS. This driver can sometimes handle
-	  otherwise unsupported hardware.
 
 config ATA_GENERIC
 	tristate "Generic ATA support"

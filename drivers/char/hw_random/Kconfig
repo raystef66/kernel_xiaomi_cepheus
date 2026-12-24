@@ -74,16 +74,6 @@ config HW_RANDOM_OMAP
 
  	  If unsure, say Y.
 
-config HW_RANDOM_VIRTIO
-	tristate "VirtIO Random Number Generator support"
-	depends on VIRTIO
-	---help---
-	  This driver provides kernel-side support for the virtual Random Number
-	  Generator hardware.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called virtio-rng.  If unsure, say N.
-
 config HW_RANDOM_TPM
 	tristate "TPM HW Random Number Generator support"
 	depends on TCG_TPM

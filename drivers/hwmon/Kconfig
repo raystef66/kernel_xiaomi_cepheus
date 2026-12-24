@@ -1633,25 +1633,9 @@ config SENSORS_WM8350
 
 config SENSORS_XGENE
 	tristate "APM X-Gene SoC hardware monitoring driver"
-	depends on XGENE_SLIMPRO_MBOX || PCC
+	depends on XGENE_SLIMPRO_MBOX
 	help
 	  If you say yes here you get support for the temperature
 	  and power sensors for APM X-Gene SoC.
-
-if ACPI
-
-comment "ACPI drivers"
-
-config SENSORS_ACPI_POWER
-	tristate "ACPI 4.0 power meter"
-	help
-	  This driver exposes ACPI 4.0 power meters as hardware monitoring
-	  devices.  Say Y (or M) if you have a computer with ACPI 4.0 firmware
-	  and a power meter.
-
-	  To compile this driver as a module, choose M here:
-	  the module will be called acpi_power_meter.
-
-endif # ACPI
 
 endif # HWMON

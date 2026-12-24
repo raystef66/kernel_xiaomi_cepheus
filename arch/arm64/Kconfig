@@ -1,16 +1,8 @@
 config ARM64
 	def_bool y
-	select ACPI_CCA_REQUIRED if ACPI
-	select ACPI_GENERIC_GSI if ACPI
-	select ACPI_GTDT if ACPI
-	select ACPI_IORT if ACPI
-	select ACPI_REDUCED_HARDWARE_ONLY if ACPI
-	select ACPI_MCFG if ACPI
-	select ACPI_SPCR_TABLE if ACPI
 	select ARCH_CLOCKSOURCE_DATA
 	select ARCH_HAS_DEBUG_VIRTUAL
 	select ARCH_HAS_DEVMEM_IS_ALLOWED
-	select ARCH_HAS_ACPI_TABLE_UPGRADE if ACPI
 	select ARCH_HAS_ELF_RANDOMIZE
 	select ARCH_HAS_FORTIFY_SOURCE
 	select ARCH_HAS_GCOV_PROFILE_ALL
@@ -22,7 +14,6 @@ config ARM64
 	select ARCH_HAS_STRICT_KERNEL_RWX
 	select ARCH_HAS_STRICT_MODULE_RWX
 	select ARCH_HAS_TICK_BROADCAST if GENERIC_CLOCKEVENTS_BROADCAST
-	select ARCH_HAVE_NMI_SAFE_CMPXCHG if ACPI_APEI_SEA
 	select ARCH_INLINE_READ_LOCK if !PREEMPT
 	select ARCH_INLINE_READ_LOCK_BH if !PREEMPT
 	select ARCH_INLINE_READ_LOCK_IRQ if !PREEMPT
@@ -84,7 +75,6 @@ config ARM64
 	select GENERIC_TIME_VSYSCALL
 	select HANDLE_DOMAIN_IRQ
 	select HARDIRQS_SW_RESEND
-	select HAVE_ACPI_APEI if (ACPI && EFI)
 	select HAVE_ALIGNED_STRUCT_PAGE if SLUB
 	select HAVE_ARCH_AUDITSYSCALL
 	select HAVE_ARCH_BITREVERSE
@@ -122,7 +112,6 @@ config ARM64
 	select HAVE_LD_DEAD_CODE_DATA_ELIMINATION
 	select HAVE_MEMBLOCK
 	select HAVE_MEMBLOCK_NODE_MAP if NUMA
-	select HAVE_NMI if ACPI_APEI_SEA
 	select HAVE_PATA_PLATFORM
 	select HAVE_PERF_EVENTS
 	select HAVE_PERF_REGS
@@ -140,7 +129,6 @@ config ARM64
 	select OF
 	select OF_EARLY_FLATTREE
 	select OF_RESERVED_MEM
-	select PCI_ECAM if ACPI
 	select POWER_RESET
 	select POWER_SUPPLY
 	select REFCOUNT_FULL
@@ -466,27 +454,6 @@ config ARM64_ERRATUM_832075
 
 	  The workaround is to promote device loads to use Load-Acquire
 	  semantics.
-	  Please note that this does not necessarily enable the workaround,
-	  as it depends on the alternative framework, which will only patch
-	  the kernel if an affected CPU is detected.
-
-	  If unsure, say Y.
-
-config ARM64_ERRATUM_834220
-	bool "Cortex-A57: 834220: Stage 2 translation fault might be incorrectly reported in presence of a Stage 1 fault"
-	depends on KVM
-	default y
-	help
-	  This option adds an alternative code sequence to work around ARM
-	  erratum 834220 on Cortex-A57 parts up to r1p2.
-
-	  Affected Cortex-A57 parts might report a Stage 2 translation
-	  fault as the result of a Stage 1 fault for load crossing a
-	  page boundary when there is a permission or device memory
-	  alignment fault at Stage 1 and a translation fault at Stage 2.
-
-	  The workaround is to verify that the Stage 1 translation
-	  doesn't generate a fault before handling the Stage 2 fault.
 	  Please note that this does not necessarily enable the workaround,
 	  as it depends on the alternative framework, which will only patch
 	  the kernel if an affected CPU is detected.
@@ -834,7 +801,6 @@ config ARCH_NR_GPIO
 # Common NUMA Features
 config NUMA
 	bool "Numa Memory Allocation and Scheduler Support"
-	select ACPI_NUMA if ACPI
 	select OF_NUMA
 	help
 	  Enable NUMA (Non Uniform Memory Access) support.
@@ -991,25 +957,6 @@ config CRASH_DUMP
 
 	  For more details see Documentation/kdump/kdump.txt
 
-config XEN_DOM0
-	def_bool y
-	depends on XEN
-
-config XEN
-	bool "Xen guest support on ARM64"
-	depends on ARM64 && OF
-	select SWIOTLB_XEN
-	select PARAVIRT
-	help
-	  Say Y if you want to run Linux in a Virtual Machine on Xen on ARM64.
-
-config OKL4_GUEST
-	bool "OKL4 Hypervisor guest support"
-	depends on ARM64 && OF
-	default n
-	help
-	  Say Y if you want to run Linux as a guest of the OKL4 hypervisor
-
 config FORCE_MAX_ZONEORDER
 	int
 	default "14" if (ARM64_64K_PAGES && TRANSPARENT_HUGEPAGE)
@@ -1101,7 +1048,6 @@ config ARM64_TAGGED_ADDR_ABI
 config MITIGATE_SPECTRE_BRANCH_HISTORY
 	bool "Mitigate Spectre style attacks against branch history" if EXPERT
 	default y
-	depends on HARDEN_BRANCH_PREDICTOR || !KVM
 	help
 	  Speculation attacks against some high-performance processors can
 	  make use of branch history to influence future speculation.
@@ -1338,15 +1284,6 @@ endmenu
 
 menu "Boot options"
 
-config ARM64_ACPI_PARKING_PROTOCOL
-	bool "Enable support for the ARM64 ACPI parking protocol"
-	depends on ACPI
-	help
-	  Enable support for the ARM64 ACPI parking protocol. If disabled
-	  the kernel will not allow booting through the ARM64 ACPI parking
-	  protocol even if the corresponding data is present in the ACPI
-	  MADT table.
-
 config CMDLINE
 	string "Default kernel command string"
 	default ""
@@ -1380,37 +1317,6 @@ config CMDLINE_FORCE
 	  This is useful if you cannot or don't want to change the
 	  command-line options your boot loader passes to the kernel.
 endchoice
-
-config EFI_STUB
-	bool
-
-config EFI
-	bool "UEFI runtime support"
-	depends on OF && !CPU_BIG_ENDIAN
-	select LIBFDT
-	select UCS2_STRING
-	select EFI_PARAMS_FROM_FDT
-	select EFI_RUNTIME_WRAPPERS
-	select EFI_STUB
-	select EFI_ARMSTUB
-	default y
-	help
-	  This option provides support for runtime services provided
-	  by UEFI firmware (such as non-volatile variables, realtime
-          clock, and platform reset). A UEFI stub is also provided to
-	  allow the kernel to be booted as an EFI application. This
-	  is only useful on systems that have UEFI firmware.
-
-config DMI
-	bool "Enable support for SMBIOS (DMI) tables"
-	depends on EFI
-	default y
-	help
-	  This enables SMBIOS/DMI feature for systems.
-
-	  This option is only useful on systems that have UEFI firmware.
-	  However, even with this option, the resultant kernel should
-	  continue to boot on existing non-UEFI platforms.
 
 config BUILD_ARM64_APPENDED_DTB_IMAGE
 	bool "Build a concatenated Image.gz/dtb by default"
@@ -1603,11 +1509,7 @@ source "drivers/Kconfig"
 
 source "drivers/firmware/Kconfig"
 
-source "drivers/acpi/Kconfig"
-
 source "fs/Kconfig"
-
-source "arch/arm64/kvm/Kconfig"
 
 source "arch/arm64/Kconfig.debug"
 

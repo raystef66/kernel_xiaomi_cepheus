@@ -76,7 +76,7 @@ config PCI_HOST_GENERIC
 config PCI_XGENE
 	bool "X-Gene PCIe controller"
 	depends on ARM64
-	depends on OF || (ACPI && PCI_QUIRKS)
+	depends on OF
 	select PCIEPORTBUS
 	help
 	  Say Y here if you want internal PCI support on APM X-Gene SoC.
@@ -122,7 +122,7 @@ config PCIE_IPROC_MSI
 config PCI_HOST_THUNDER_PEM
 	bool "Cavium Thunder PCIe controller to off-chip devices"
 	depends on ARM64
-	depends on OF || (ACPI && PCI_QUIRKS)
+	depends on OF
 	select PCI_HOST_COMMON
 	help
 	  Say Y here if you want PCIe support for CN88XX Cavium Thunder SoCs.
@@ -130,7 +130,7 @@ config PCI_HOST_THUNDER_PEM
 config PCI_HOST_THUNDER_ECAM
 	bool "Cavium Thunder ECAM controller to on-chip devices on pass-1.x silicon"
 	depends on ARM64
-	depends on OF || (ACPI && PCI_QUIRKS)
+	depends on OF
 	select PCI_HOST_COMMON
 	help
 	  Say Y here if you want ECAM support for CN88XX-Pass-1.x Cavium Thunder SoCs.

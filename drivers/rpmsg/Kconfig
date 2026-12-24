@@ -81,7 +81,6 @@ config RPMSG_VIRTIO
 	tristate "Virtio RPMSG bus driver"
 	depends on HAS_DMA
 	select RPMSG
-	select VIRTIO
 
 config MSM_RPM_SMD
 	bool "RPM driver using SMD protocol"

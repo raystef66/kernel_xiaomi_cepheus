@@ -161,7 +161,7 @@ config CRYPTO_DEV_ATMEL_ECC
 
 config CRYPTO_DEV_CCP
 	bool "Support for AMD Secure Processor"
-	depends on ARM64 && (OF_ADDRESS || ACPI) && HAS_IOMEM
+	depends on ARM64 && OF_ADDRESS && HAS_IOMEM
 	help
 	  The AMD Secure Processor provides support for the Cryptographic Coprocessor
 	  (CCP) and the Platform Security Processor (PSP) devices.
@@ -308,8 +308,6 @@ config CRYPTO_DEV_MEDIATEK
 	  Select this if you want to use it for AES/SHA1/SHA2 algorithms.
 
 source "drivers/crypto/chelsio/Kconfig"
-
-source "drivers/crypto/virtio/Kconfig"
 
 config CRYPTO_DEV_BCM_SPU
 	tristate "Broadcom symmetric crypto/hash acceleration support"

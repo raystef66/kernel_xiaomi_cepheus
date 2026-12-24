@@ -377,7 +377,7 @@ config SPI_PL022
 
 config SPI_PXA2XX
 	tristate "PXA2xx SSP SPI master"
-	depends on PCI || ACPI
+	depends on PCI
 	help
 	  This enables using a PXA2xx or Sodaville SSP port as a SPI master
 	  controller. The driver can be configured to use any SSP port and
@@ -654,6 +654,6 @@ config SPI_SLAVE_SYSTEM_CONTROL
 endif # SPI_SLAVE
 
 config SPI_DYNAMIC
-	def_bool ACPI || OF_DYNAMIC || SPI_SLAVE
+	def_bool OF_DYNAMIC || SPI_SLAVE
 
 endif # SPI

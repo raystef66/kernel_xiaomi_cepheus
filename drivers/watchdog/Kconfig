@@ -172,20 +172,6 @@ config TANGOX_WATCHDOG
 
 	  This driver can be built as a module. The module name is tangox_wdt.
 
-config WDAT_WDT
-	tristate "ACPI Watchdog Action Table (WDAT)"
-	depends on ACPI
-	select WATCHDOG_CORE
-	select ACPI_WATCHDOG
-	help
-	  This driver adds support for systems with ACPI Watchdog Action
-	  Table (WDAT) table. Servers typically have this but it can be
-	  found on some desktop machines as well. This driver will take
-	  over the native iTCO watchdog driver found on many Intel CPUs.
-
-	  To compile this driver as module, choose M here: the module will
-	  be called wdat_wdt.
-
 config WM831X_WATCHDOG
 	tristate "WM831x watchdog"
 	depends on MFD_WM831X
@@ -794,14 +780,6 @@ config MEN_A21_WDT
 	  If unsure select N here.
 
 # PPC64 Architecture
-
-config XEN_WDT
-	tristate "Xen Watchdog support"
-	depends on XEN
-	help
-	  Say Y here to support the hypervisor watchdog capability provided
-	  by Xen 4.0 and newer.  The watchdog timeout period is normally one
-	  minute but can be changed with a boot-time parameter.
 
 comment "ISA-based Watchdog Cards"
 	depends on ISA

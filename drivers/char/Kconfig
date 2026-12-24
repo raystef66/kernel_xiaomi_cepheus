@@ -107,22 +107,6 @@ config PPDEV
 
 source "drivers/tty/hvc/Kconfig"
 
-config VIRTIO_CONSOLE
-	tristate "Virtio console"
-	depends on VIRTIO && TTY
-	select HVC_DRIVER
-	help
-	  Virtio console for use with hypervisors.
-
-	  Also serves as a general-purpose serial device for data
-	  transfer between the guest and host.  Character devices at
-	  /dev/vportNpn will be created when corresponding ports are
-	  found, where N is the device number and n is the port number
-	  within that device.  If specified by the host, a sysfs
-	  attribute called 'name' will be populated with a name for
-	  the port which can be used by udev scripts to create a
-	  symlink to the device.
-
 source "drivers/char/ipmi/Kconfig"
 
 source "drivers/char/hw_random/Kconfig"
@@ -189,34 +173,6 @@ config MAX_RAW_DEVS
 	  Default is 256. Increase this number in case you need lots of
 	  raw devices.
 
-config HPET
-	bool "HPET - High Precision Event Timer" if (X86 || IA64)
-	default n
-	depends on ACPI
-	help
-	  If you say Y here, you will have a miscdevice named "/dev/hpet/".  Each
-	  open selects one of the timers supported by the HPET.  The timers are
-	  non-periodic and/or periodic.
-
-config HPET_MMAP
-	bool "Allow mmap of HPET"
-	default y
-	depends on HPET
-	help
-	  If you say Y here, user applications will be able to mmap
-	  the HPET registers.
-
-config HPET_MMAP_DEFAULT
-	bool "Enable HPET MMAP access by default"
-	default y
-	depends on HPET_MMAP
-	help
-	  In some hardware implementations, the page containing HPET
-	  registers may also contain other things that shouldn't be
-	  exposed to the user.  This option selects the default (if
-	  kernel parameter hpet_mmap is not set) user access to the
-	  registers for applications that require it.
-
 source "drivers/char/tpm/Kconfig"
 
 config DEVPORT
@@ -256,16 +212,6 @@ config MSM_ADSPRPC
           make remote method invocations across processor boundary to
           applications DSP processor. Say M if you want to enable this
           module.
-
-config VIRTIO_FASTRPC
-	tristate "Virtio fastrpc driver"
-	depends on VIRTIO
-	help
-	  This is the virtual fastrpc frontend driver based on virtio. It
-	  provides a communication mechanism that allows for clients to
-	  make remote method invocations across processor boundary to
-	  applications DSP processor. Say Y if you want to support virtual
-	  fastrpc.
 
 config MSM_RDBG
 	tristate "QTI Remote debug driver"
@@ -312,50 +258,3 @@ config RANDOM_TRUST_BOOTLOADER
 	  at boot time with "random.trust_bootloader=on/off".
 
 endmenu
-
-config OKL4_PIPE
-      bool "OKL4 Pipe Driver"
-      depends on OKL4_GUEST
-      default n
-      help
-        Virtual pipe driver for the OKL4 Microvisor. This driver allows
-        OKL4 Microvisor pipes to be exposed directly to user level as
-        character devices.
-
-config VSERVICES_SERIAL
-	tristate
-
-config VSERVICES_SERIAL_SERVER
-	tristate "Virtual Services serial server"
-	depends on VSERVICES_SUPPORT && VSERVICES_SERVER
-	select VSERVICES_SERIAL
-	select VSERVICES_PROTOCOL_SERIAL_SERVER
-	default y
-	help
-	  Select this option if you want support for server side Virtual
-	  Services serial. A virtual serial service behaves similarly to
-	  a UNIX pseudo terminal (pty), and does not require any physical
-	  serial hardware. Virtual serial devices are typically called
-	  /dev/ttyVS0, /dev/ttyVS1, etc.
-
-config VSERVICES_SERIAL_CLIENT
-	tristate "Virtual Services serial client"
-	depends on VSERVICES_SUPPORT && VSERVICES_CLIENT
-	select VSERVICES_SERIAL
-	select VSERVICES_PROTOCOL_SERIAL_CLIENT
-	default y
-	help
-	  Select this option if you want support for client side Virtual
-	  Services serial. A virtual serial service behaves similarly to
-	  a UNIX pseudo terminal (pty), and does not require any physical
-	  serial hardware. Virtual serial devices are typically called
-	  /dev/ttyVS0, /dev/ttyVS1, etc.
-
-config VSERVICES_VTTY_COUNT
-	int "Maximum number of Virtual Services serial devices"
-	depends on VSERVICES_SERIAL
-	range 0 256
-	default "8"
-	help
-	  The maximum number of Virtual Services serial devices to support.
-	  This limit applies to both the client and server.

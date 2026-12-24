@@ -17,8 +17,6 @@ ifdef CONFIG_PCI
 edac_core-y	+= edac_pci.o edac_pci_sysfs.o
 endif
 
-obj-$(CONFIG_EDAC_GHES)			+= ghes_edac.o
-
 obj-$(CONFIG_EDAC_KRYO_ARM64)		+= kryo_arm64_edac.o
 obj-$(CONFIG_EDAC_GIC)			+= gic600_edac.o
 

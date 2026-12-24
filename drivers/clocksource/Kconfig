@@ -6,10 +6,6 @@ config TIMER_OF
 	depends on GENERIC_CLOCKEVENTS
 	select TIMER_PROBE
 
-config TIMER_ACPI
-	bool
-	select TIMER_PROBE
-
 config TIMER_PROBE
 	bool
 
@@ -244,7 +240,6 @@ config ARC_TIMERS_64BIT
 config ARM_ARCH_TIMER
 	bool
 	select TIMER_OF if OF
-	select TIMER_ACPI if ACPI
 
 config ARM_ARCH_TIMER_EVTSTREAM
 	bool "Enable ARM architected timer event stream generation by default"

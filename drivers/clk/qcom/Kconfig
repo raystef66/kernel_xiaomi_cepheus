@@ -606,20 +606,6 @@ config QCS_CMN_BLK_PLL
 	 devices.
 	 Say Y if you want to support the Common Block PLL.
 
-config QCOM_CLK_VIRT
-	tristate "QTI Virtual Clock Frontend Driver"
-	depends on COMMON_CLK_QCOM && MSM_HAB
-	help
-	  This is the virtual clock frontend driver which is based on HAB for
-	  the QTI virtual machine.
-	  Say Y if you want to support virtual clock.
-
-config VIRTIO_CLK
-	tristate "Virtio clock driver"
-	depends on VIRTIO
-	---help---
-	  This is the virtual clock driver for virtio.
-
 config SM_GCC_ATOLL
 	tristate "ATOLL Global Clock Controller"
 	depends on COMMON_CLK_QCOM

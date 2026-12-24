@@ -891,9 +891,7 @@ endif # MSM_IDLE_STATS
 endif # MSM_PM || MSM_PM_LEGACY
 
 source "drivers/soc/qcom/memshare/Kconfig"
-source "drivers/soc/qcom/hab/Kconfig"
 source "drivers/soc/qcom/rmnet_ctl/Kconfig"
-source "drivers/soc/qcom/hgsl/Kconfig"
 
 config MSM_PERFORMANCE
 	tristate "msm performance driver to support userspace fmin/fmax request"
@@ -1083,15 +1081,6 @@ config QTI_CRYPTO_TZ
 	 programmed and managed through SCM calls to TZ where ICE driver
 	 will configure keys.
 endmenu
-
-config QCOM_HYP_CORE_CTL
-	bool "CPU reservation scheme for Hypervisor"
-	depends on OKL4_GUEST
-	help
-	  This driver reserve the specified CPUS by isolating them. The reserved
-	  CPUs can be assigned to the other guest OS by the hypervisor.
-	  An offline CPU is considered as a reserved CPU since this OS can't use
-	  it.
 
 config RENAME_BLOCK_DEVICE
 	bool "Rename block device node in /dev"

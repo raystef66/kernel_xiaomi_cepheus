@@ -13,7 +13,3 @@ comment "SCIF Driver"
 comment "Intel MIC Coprocessor State Management (COSM) Drivers"
 
 comment "VOP Driver"
-
-if VOP
-source "drivers/vhost/Kconfig.vringh"
-endif

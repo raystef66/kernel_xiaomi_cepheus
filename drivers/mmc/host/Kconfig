@@ -79,18 +79,6 @@ config MMC_RICOH_MMC
 
 	  If unsure, say Y.
 
-config MMC_SDHCI_ACPI
-	tristate "SDHCI support for ACPI enumerated SDHCI controllers"
-	depends on MMC_SDHCI && ACPI
-	help
-	  This selects support for ACPI enumerated SDHCI controllers,
-	  identified by ACPI Compatibility ID PNP0D40 or specific
-	  ACPI Hardware IDs.
-
-	  If you have a controller with this interface, say Y or M here.
-
-	  If unsure, say N.
-
 config MMC_SDHCI_PLTFM
 	tristate "SDHCI platform and OF driver helper"
 	depends on MMC_SDHCI
@@ -260,7 +248,7 @@ config MMC_TIFM_SD
 config MMC_GOLDFISH
 	tristate "goldfish qemu Multimedia Card Interface support"
 	depends on HAS_DMA
-	depends on GOLDFISH || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	  This selects the Goldfish Multimedia card Interface emulation
 	  found on the Goldfish Android virtual device emulation.

@@ -49,14 +49,6 @@ config SERIAL_8250_DEPRECATED_OPTIONS
 	  If you did not notice yet and/or you have userspace from pre-3.7, it
 	  is safe (and recommended) to say N here.
 
-config SERIAL_8250_PNP
-	bool "8250/16550 PNP device support" if EXPERT
-	depends on SERIAL_8250 && PNP
-	default y
-	---help---
-	  This builds standard PNP serial support. You may be able to
-	  disable this feature if you only need legacy serial support.
-
 config SERIAL_8250_FINTEK
 	bool "Support for Fintek F81216A LPC to 4 UART RS485 API"
 	depends on SERIAL_8250

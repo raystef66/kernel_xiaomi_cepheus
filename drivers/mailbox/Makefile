@@ -13,8 +13,6 @@ obj-$(CONFIG_PL320_MBOX)	+= pl320-ipc.o
 
 obj-$(CONFIG_ROCKCHIP_MBOX)	+= rockchip-mailbox.o
 
-obj-$(CONFIG_PCC)		+= pcc.o
-
 obj-$(CONFIG_ALTERA_MBOX)	+= mailbox-altera.o
 
 obj-$(CONFIG_BCM2835_MBOX)	+= bcm2835-mailbox.o

@@ -133,15 +133,6 @@ config EZNPS_GIC
 	help
 	  Support the EZchip NPS400 global interrupt controller
 
-config QCOM_IRQ_COMBINER
-	bool "QCOM IRQ combiner support"
-	depends on ARCH_QCOM && ACPI
-	select IRQ_DOMAIN
-	select IRQ_DOMAIN_HIERARCHY
-	help
-	  Say yes here to add support for the IRQ combiner devices embedded
-	  in Qualcomm Technologies chips.
-
 config IRQ_UNIPHIER_AIDET
 	bool "UniPhier AIDET support" if COMPILE_TEST
 	depends on ARCH_UNIPHIER || COMPILE_TEST
