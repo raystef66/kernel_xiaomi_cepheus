@@ -815,9 +815,7 @@ WLAN_CFR_OBJS := $(WLAN_CFR_CORE_DIR)/cfr_common.o \
                 $(WLAN_CFR_DISP_DIR)/wlan_cfr_tgt_api.o \
                 $(WLAN_CFR_DISP_DIR)/wlan_cfr_ucfg_api.o \
                 $(WLAN_CFR_DISP_DIR)/wlan_cfr_utils_api.o \
-		$(WLAN_COMMON_ROOT)/target_if/cfr/src/target_if_cfr.o \
-		$(WLAN_COMMON_ROOT)/target_if/cfr/src/target_if_cfr_6018.o \
-		$(WLAN_COMMON_ROOT)/target_if/cfr/src/target_if_cfr_6490.o
+		$(WLAN_COMMON_ROOT)/target_if/cfr/src/target_if_cfr.o
 endif
 ############# GPIO_CFG ############
 UMAC_GPIO_DIR := gpio
@@ -1258,13 +1256,6 @@ BMI_DIR := core/bmi
 
 BMI_INC := -I$(WLAN_ROOT)/$(BMI_DIR)/inc
 
-ifeq ($(CONFIG_WLAN_FEATURE_BMI), y)
-BMI_OBJS := $(BMI_DIR)/src/bmi.o \
-            $(BMI_DIR)/src/bmi_1.o \
-            $(BMI_DIR)/src/ol_fw.o \
-            $(BMI_DIR)/src/ol_fw_common.o
-endif
-
 ##########  TARGET_IF #######
 TARGET_IF_DIR := $(WLAN_COMMON_ROOT)/target_if
 
@@ -1462,13 +1453,6 @@ endif
 
 endif #CONFIG_LL_DP_SUPPORT
 
-ifeq ($(CONFIG_HL_DP_SUPPORT), y)
-TXRX_OBJS +=     $(TXRX_DIR)/ol_tx_hl.o
-TXRX_OBJS +=     $(TXRX_DIR)/ol_tx_classify.o
-TXRX_OBJS +=     $(TXRX_DIR)/ol_tx_sched.o
-TXRX_OBJS +=     $(TXRX_DIR)/ol_tx_queue.o
-endif #CONFIG_HL_DP_SUPPORT
-
 ifeq ($(CONFIG_WLAN_TX_FLOW_CONTROL_LEGACY), y)
 TXRX_OBJS +=     $(TXRX_DIR)/ol_txrx_legacy_flow_control.o
 endif
@@ -1496,46 +1480,16 @@ endif
 ifeq ($(CONFIG_LITHIUM), y)
 ############ DP 3.0 ############
 DP_INC := -I$(WLAN_COMMON_INC)/dp/inc \
-	-I$(WLAN_COMMON_INC)/dp/wifi3.0 \
 	-I$(WLAN_COMMON_INC)/target_if/dp/inc
 
 DP_SRC := $(WLAN_COMMON_ROOT)/dp/wifi3.0
-DP_OBJS := $(DP_SRC)/dp_main.o \
-		$(DP_SRC)/dp_tx.o \
-		$(DP_SRC)/dp_tx_desc.o \
-		$(DP_SRC)/dp_rx.o \
-		$(DP_SRC)/dp_rx_err.o \
-		$(DP_SRC)/dp_htt.o \
-		$(DP_SRC)/dp_peer.o \
-		$(DP_SRC)/dp_rx_desc.o \
-		$(DP_SRC)/dp_reo.o \
-		$(DP_SRC)/dp_rx_mon_dest.o \
-		$(DP_SRC)/dp_rx_mon_status.o \
-		$(DP_SRC)/dp_rx_defrag.o \
-		$(DP_SRC)/dp_mon_filter.o \
-		$(DP_SRC)/dp_stats.o \
-		$(WLAN_COMMON_ROOT)/target_if/dp/src/target_if_dp.o
-ifeq ($(CONFIG_WLAN_TX_FLOW_CONTROL_V2), y)
-DP_OBJS += $(DP_SRC)/dp_tx_flow_control.o
-endif
-endif
-
-ifeq ($(CONFIG_IPA_OFFLOAD), y)
-DP_OBJS +=     $(DP_SRC)/dp_ipa.o
-endif
-
-ifeq ($(CONFIG_WDI_EVENT_ENABLE), y)
-DP_OBJS +=     $(DP_SRC)/dp_wdi_event.o
+DP_OBJS := $(WLAN_COMMON_ROOT)/target_if/dp/src/target_if_dp.o
 endif
 
 ############ CFG ############
 WCFG_DIR := wlan_cfg
 WCFG_INC := -I$(WLAN_COMMON_INC)/$(WCFG_DIR)
 WCFG_SRC := $(WLAN_COMMON_ROOT)/$(WCFG_DIR)
-
-ifeq ($(CONFIG_LITHIUM), y)
-WCFG_OBJS := $(WCFG_SRC)/wlan_cfg.o
-endif
 
 ############ OL ############
 OL_DIR :=     core/dp/ol
@@ -1556,8 +1510,6 @@ PKTLOG_OBJS :=	$(PKTLOG_DIR)/pktlog_ac.o \
 
 ifeq ($(CONFIG_PKTLOG_LEGACY), y)
 	PKTLOG_OBJS  += $(PKTLOG_DIR)/pktlog_wifi2.o
-else
-	PKTLOG_OBJS  += $(PKTLOG_DIR)/pktlog_wifi3.o
 endif
 
 ############ HTT ############
@@ -1577,10 +1529,6 @@ endif
 
 ifeq ($(CONFIG_LL_DP_SUPPORT), y)
 HTT_OBJS += $(HTT_DIR)/htt_rx_ll.o
-endif
-
-ifeq ($(CONFIG_HL_DP_SUPPORT), y)
-HTT_OBJS += $(HTT_DIR)/htt_rx_hl.o
 endif
 
 ############## INIT-DEINIT ###########
@@ -1764,13 +1712,11 @@ HIF_INC := -I$(WLAN_COMMON_INC)/$(HIF_DIR)/inc \
 
 ifeq ($(CONFIG_HIF_PCI), y)
 HIF_INC += -I$(WLAN_COMMON_INC)/$(HIF_DISPATCHER_DIR)
-HIF_INC += -I$(WLAN_COMMON_INC)/$(HIF_PCIE_DIR)
 HIF_INC += -I$(WLAN_COMMON_INC)/$(HIF_CE_DIR)
 endif
 
 ifeq ($(CONFIG_HIF_IPCI), y)
 HIF_INC += -I$(WLAN_COMMON_INC)/$(HIF_DISPATCHER_DIR)
-HIF_INC += -I$(WLAN_COMMON_INC)/$(HIF_IPCIE_DIR)
 HIF_INC += -I$(WLAN_COMMON_INC)/$(HIF_CE_DIR)
 endif
 
@@ -1782,14 +1728,11 @@ endif
 
 ifeq ($(CONFIG_HIF_USB), y)
 HIF_INC += -I$(WLAN_COMMON_INC)/$(HIF_DISPATCHER_DIR)
-HIF_INC += -I$(WLAN_COMMON_INC)/$(HIF_USB_DIR)
 HIF_INC += -I$(WLAN_COMMON_INC)/$(HIF_CE_DIR)
 endif
 
 ifeq ($(CONFIG_HIF_SDIO), y)
 HIF_INC += -I$(WLAN_COMMON_INC)/$(HIF_DISPATCHER_DIR)
-HIF_INC += -I$(WLAN_COMMON_INC)/$(HIF_SDIO_DIR)
-HIF_INC += -I$(WLAN_COMMON_INC)/$(HIF_SDIO_NATIVE_INC_DIR)
 HIF_INC += -I$(WLAN_COMMON_INC)/$(HIF_CE_DIR)
 endif
 
@@ -1812,49 +1755,11 @@ HIF_CE_OBJS :=  $(WLAN_COMMON_ROOT)/$(HIF_CE_DIR)/ce_diag.o \
                 $(WLAN_COMMON_ROOT)/$(HIF_DIR)/src/mp_dev.o \
                 $(WLAN_COMMON_ROOT)/$(HIF_DIR)/src/regtable.o
 
-ifeq ($(CONFIG_WLAN_FEATURE_BMI), y)
-HIF_CE_OBJS +=  $(WLAN_COMMON_ROOT)/$(HIF_CE_DIR)/ce_bmi.o
-endif
-
 ifeq ($(CONFIG_LITHIUM), y)
 
-ifeq ($(CONFIG_CNSS_QCA6490), y)
-HIF_CE_OBJS +=  $(WLAN_COMMON_ROOT)/$(HIF_DIR)/src/qca6490def.o
-endif
-
-ifeq ($(CONFIG_CNSS_QCA6750), y)
-HIF_CE_OBJS +=  $(WLAN_COMMON_ROOT)/$(HIF_DIR)/src/qca6750def.o
-endif
-
-HIF_CE_OBJS +=  $(WLAN_COMMON_ROOT)/$(HIF_CE_DIR)/ce_service_srng.o
 else
 HIF_CE_OBJS +=  $(WLAN_COMMON_ROOT)/$(HIF_CE_DIR)/ce_service_legacy.o
 endif
-
-HIF_USB_OBJS := $(WLAN_COMMON_ROOT)/$(HIF_USB_DIR)/usbdrv.o \
-                $(WLAN_COMMON_ROOT)/$(HIF_USB_DIR)/hif_usb.o \
-                $(WLAN_COMMON_ROOT)/$(HIF_USB_DIR)/if_usb.o \
-                $(WLAN_COMMON_ROOT)/$(HIF_USB_DIR)/regtable_usb.o
-
-HIF_SDIO_OBJS := $(WLAN_COMMON_ROOT)/$(HIF_SDIO_DIR)/hif_diag_reg_access.o \
-                 $(WLAN_COMMON_ROOT)/$(HIF_SDIO_DIR)/hif_sdio_dev.o \
-                 $(WLAN_COMMON_ROOT)/$(HIF_SDIO_DIR)/hif_sdio.o \
-                 $(WLAN_COMMON_ROOT)/$(HIF_SDIO_DIR)/regtable_sdio.o \
-                 $(WLAN_COMMON_ROOT)/$(HIF_SDIO_DIR)/transfer/transfer.o
-
-ifeq ($(CONFIG_WLAN_FEATURE_BMI), y)
-HIF_SDIO_OBJS += $(WLAN_COMMON_ROOT)/$(HIF_SDIO_DIR)/hif_bmi_reg_access.o
-endif
-
-ifeq ($(CONFIG_SDIO_TRANSFER), adma)
-HIF_SDIO_OBJS += $(WLAN_COMMON_ROOT)/$(HIF_SDIO_DIR)/transfer/adma.o
-else
-HIF_SDIO_OBJS += $(WLAN_COMMON_ROOT)/$(HIF_SDIO_DIR)/transfer/mailbox.o
-endif
-
-HIF_SDIO_NATIVE_OBJS := $(WLAN_COMMON_ROOT)/$(HIF_SDIO_NATIVE_SRC_DIR)/hif.o \
-                        $(WLAN_COMMON_ROOT)/$(HIF_SDIO_NATIVE_SRC_DIR)/hif_scatter.o \
-                        $(WLAN_COMMON_ROOT)/$(HIF_SDIO_NATIVE_SRC_DIR)/dev_quirks.o
 
 ifeq ($(CONFIG_WLAN_NAPI), y)
 HIF_OBJS += $(WLAN_COMMON_ROOT)/$(HIF_DIR)/src/hif_napi.o
@@ -1864,10 +1769,7 @@ ifeq ($(CONFIG_FEATURE_UNIT_TEST_SUSPEND), y)
 	HIF_OBJS += $(WLAN_COMMON_ROOT)/$(HIF_DIR)/src/hif_unit_test_suspend.o
 endif
 
-HIF_PCIE_OBJS := $(WLAN_COMMON_ROOT)/$(HIF_PCIE_DIR)/if_pci.o
-HIF_IPCIE_OBJS := $(WLAN_COMMON_ROOT)/$(HIF_IPCIE_DIR)/if_ipci.o
 HIF_SNOC_OBJS := $(WLAN_COMMON_ROOT)/$(HIF_SNOC_DIR)/if_snoc.o
-HIF_SDIO_OBJS += $(WLAN_COMMON_ROOT)/$(HIF_SDIO_DIR)/if_sdio.o
 
 HIF_OBJS += $(WLAN_COMMON_ROOT)/$(HIF_DISPATCHER_DIR)/multibus.o
 HIF_OBJS += $(WLAN_COMMON_ROOT)/$(HIF_DISPATCHER_DIR)/dummy.o
@@ -1876,13 +1778,11 @@ HIF_OBJS += $(HIF_COMMON_OBJS)
 ifeq ($(CONFIG_HIF_PCI), y)
 HIF_OBJS += $(HIF_PCIE_OBJS)
 HIF_OBJS += $(HIF_CE_OBJS)
-HIF_OBJS += $(WLAN_COMMON_ROOT)/$(HIF_DISPATCHER_DIR)/multibus_pci.o
 endif
 
 ifeq ($(CONFIG_HIF_IPCI), y)
 HIF_OBJS += $(HIF_IPCIE_OBJS)
 HIF_OBJS += $(HIF_CE_OBJS)
-HIF_OBJS += $(WLAN_COMMON_ROOT)/$(HIF_DISPATCHER_DIR)/multibus_ipci.o
 endif
 
 ifeq ($(CONFIG_HIF_SNOC), y)
@@ -1894,36 +1794,16 @@ endif
 ifeq ($(CONFIG_HIF_SDIO), y)
 HIF_OBJS += $(HIF_SDIO_OBJS)
 HIF_OBJS += $(HIF_SDIO_NATIVE_OBJS)
-HIF_OBJS += $(WLAN_COMMON_ROOT)/$(HIF_DISPATCHER_DIR)/multibus_sdio.o
 endif
 
 ifeq ($(CONFIG_HIF_USB), y)
 HIF_OBJS += $(HIF_USB_OBJS)
-HIF_OBJS += $(WLAN_COMMON_ROOT)/$(HIF_DISPATCHER_DIR)/multibus_usb.o
 endif
 
 ifeq ($(CONFIG_LITHIUM), y)
 ############ HAL ############
 HAL_DIR :=	hal
-HAL_INC :=	-I$(WLAN_COMMON_INC)/$(HAL_DIR)/inc \
-		-I$(WLAN_COMMON_INC)/$(HAL_DIR)/wifi3.0
-
-HAL_OBJS :=	$(WLAN_COMMON_ROOT)/$(HAL_DIR)/wifi3.0/hal_srng.o \
-		$(WLAN_COMMON_ROOT)/$(HAL_DIR)/wifi3.0/hal_reo.o
-
-ifeq ($(CONFIG_RX_FISA), y)
-DP_OBJS += $(WLAN_COMMON_ROOT)/$(HAL_DIR)/wifi3.0/hal_rx_flow.o
-endif
-
-ifeq ($(CONFIG_CNSS_QCA6490), y)
-HAL_INC += -I$(WLAN_COMMON_INC)/$(HAL_DIR)/wifi3.0/qca6490
-HAL_OBJS += $(WLAN_COMMON_ROOT)/$(HAL_DIR)/wifi3.0/qca6490/hal_6490.o
-else ifeq ($(CONFIG_CNSS_QCA6750), y)
-HAL_INC += -I$(WLAN_COMMON_INC)/$(HAL_DIR)/wifi3.0/qca6750
-HAL_OBJS += $(WLAN_COMMON_ROOT)/$(HAL_DIR)/wifi3.0/qca6750/hal_6750.o
-else
-#error "Not 11ax"
-endif
+HAL_INC :=	-I$(WLAN_COMMON_INC)/$(HAL_DIR)/inc
 
 endif #####CONFIG_LITHIUM####
 
@@ -1992,35 +1872,12 @@ PLD_INC :=	-I$(WLAN_ROOT)/$(PLD_INC_DIR) \
 
 PLD_OBJS :=	$(PLD_SRC_DIR)/pld_common.o
 
-ifeq ($(CONFIG_PCIE_FW_SIM), y)
-PLD_OBJS +=     $(PLD_SRC_DIR)/pld_pcie_fw_sim.o
-else ifeq ($(CONFIG_HIF_PCI), y)
-PLD_OBJS +=     $(PLD_SRC_DIR)/pld_pcie.o
-endif
 ifeq ($(CONFIG_SNOC_FW_SIM),y)
-PLD_OBJS +=     $(PLD_SRC_DIR)/pld_snoc_fw_sim.o
 else ifeq ($(CONFIG_ICNSS),y)
 PLD_OBJS +=     $(PLD_SRC_DIR)/pld_snoc.o
-else ifeq ($(CONFIG_ICNSS2),y)
-PLD_OBJS +=     $(PLD_SRC_DIR)/pld_ipci.o
-endif
-
-ifeq ($(CONFIG_QCA_WIFI_SDIO), y)
-PLD_OBJS +=	$(PLD_SRC_DIR)/pld_sdio.o
-endif
-ifeq ($(CONFIG_HIF_USB), y)
-PLD_OBJS +=	$(PLD_SRC_DIR)/pld_usb.o
 endif
 
 TARGET_INC := 	-I$(WLAN_FW_API)/fw
-
-ifeq ($(CONFIG_CNSS_QCA6490), y)
-TARGET_INC +=	-I$(WLAN_FW_API)/hw/qca6490/v1
-endif
-
-ifeq ($(CONFIG_CNSS_QCA6750), y)
-TARGET_INC +=	-I$(WLAN_FW_API)/hw/qca6750/v1
-endif
 
 LINUX_INC :=	-Iinclude
 
