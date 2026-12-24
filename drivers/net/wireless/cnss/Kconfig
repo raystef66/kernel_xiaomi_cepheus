@@ -21,26 +21,6 @@ config CNSS_SDIO
 	 restart framework, power on WLAN chip and registered the WLAN module
 	 as a SDIO client device.
 
-config CNSS_PCI
-	bool "Enable/disable cnss pci platform driver for wifi module"
-	depends on CNSS
-	depends on PCI
-	---help---
-	 This module adds support for the CNSS wlan module interfaced
-	 with PCIe bus.
-	 This driver also adds support to integrate WLAN module to subsystem
-	 restart framework, power on WLAN chip and registered the WLAN module
-	 as a PCIe client device.
-
-config CNSS_ASYNC
-	bool "Enable/disable cnss pci platform driver asynchronous probe"
-	depends on CNSS_PCI
-	---help---
-	 If enabled, CNSS PCI platform driver would do asynchronous probe.
-	 Using asynchronous probe will allow CNSS PCI platform driver to
-	 probe in parallel with other device drivers and will help to
-	 reduce kernel boot time.
-
 config CNSS_MAC_BUG
 	bool "Enable/disable 0-4K memory initialization for QCA6174"
 	depends on CNSS
@@ -105,20 +85,6 @@ config CNSS_SECURE_FW
 	  binaries which is used for sha crypto computation.
 	  The Memory Allocation is done only if this Config Parameter is
 	  enabled
-
-config BUS_AUTO_SUSPEND
-	bool "Enable/Disable Runtime PM support for PCIe based WLAN Drivers"
-	depends on CNSS
-	depends on PCI
-	---help---
-	  Runtime Power Management is supported for PCIe based WLAN Drivers.
-	  The features enable cld wlan driver to suspend pcie bus when APPS
-	  is awake based on the driver inactivity with the Firmware.
-	  The Feature uses runtime power management framework from kernel to
-	  track bus access clients and to synchronize the driver activity
-	  during system pm.
-	  This config flag controls the feature per target based. The feature
-	  requires CNSS driver support.
 
 source "drivers/net/wireless/cnss/logger/Kconfig"
 

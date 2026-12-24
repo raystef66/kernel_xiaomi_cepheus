@@ -181,15 +181,4 @@ config DWMAC_SUN8I
 	  EMAC ethernet controller.
 endif
 
-config STMMAC_PCI
-	tristate "STMMAC PCI bus support"
-	depends on STMMAC_ETH && PCI
-	---help---
-	  This selects the platform specific bus support for the stmmac driver.
-	  This driver was tested on XLINX XC2V3000 FF1152AMT0221
-	  D1215994A VIRTEX FPGA board and SNPS QoS IPK Prototyping Kit.
-
-	  If you have a controller with this interface, say Y or M here.
-
-	  If unsure, say N.
 endif

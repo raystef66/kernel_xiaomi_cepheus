@@ -298,16 +298,6 @@ config SENSORS_DA9055
 	  This driver can also be built as a module.  If so, the module
 	  will be called da9055-hwmon.
 
-config SENSORS_I5K_AMB
-	tristate "FB-DIMM AMB temperature sensor on Intel 5000 series chipsets"
-	depends on PCI
-	help
-	  If you say yes here you get support for FB-DIMM AMB temperature
-	  monitoring chips on systems with the Intel 5000 series chipset.
-
-	  This driver can also be built as a module. If so, the module
-	  will be called i5k_amb.
-
 config SENSORS_F71805F
 	tristate "Fintek F71805F/FG, F71806F/FG and F71872F/FG"
 	help
@@ -1135,16 +1125,6 @@ config SENSORS_SHTC1
 	  This driver can also be built as a module.  If so, the module
 	  will be called shtc1.
 
-config SENSORS_SIS5595
-	tristate "Silicon Integrated Systems Corp. SiS5595"
-	depends on PCI
-	help
-	  If you say yes here you get support for the integrated sensors in
-	  SiS5595 South Bridges.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called sis5595.
-
 config SENSORS_DME1737
 	tristate "SMSC DME1737, SCH311x and compatibles"
 	depends on I2C
@@ -1457,16 +1437,6 @@ config SENSORS_VEXPRESS
 	  the ARM Ltd's Versatile Express platform. It can provide wide
 	  range of information like temperature, power, energy.
 
-config SENSORS_VIA686A
-	tristate "VIA686A"
-	depends on PCI
-	help
-	  If you say yes here you get support for the integrated sensors in
-	  Via 686A/B South Bridges.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called via686a.
-
 config SENSORS_VT1211
 	tristate "VIA VT1211"
 	select HWMON_VID
@@ -1476,17 +1446,6 @@ config SENSORS_VT1211
 
 	  This driver can also be built as a module.  If so, the module
 	  will be called vt1211.
-
-config SENSORS_VT8231
-	tristate "VIA VT8231"
-	depends on PCI
-	select HWMON_VID
-	help
-	  If you say yes here then you get support for the integrated sensors
-	  in the VIA VT8231 device.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called vt8231.
 
 config SENSORS_W83781D
 	tristate "Winbond W83781D, W83782D, W83783S, Asus AS99127F"

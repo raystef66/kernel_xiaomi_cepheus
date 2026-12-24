@@ -28,11 +28,3 @@
 #
 # Makefile for the Intel(R) 82576 VF ethernet driver
 #
-
-obj-$(CONFIG_IGBVF) += igbvf.o
-
-igbvf-objs := vf.o \
-              mbx.o \
-              ethtool.o \
-              netdev.o
-

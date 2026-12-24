@@ -459,14 +459,6 @@ config INPUT_GPIO
 	help
 	  Say Y here if you want to support gpio based keys, wheels etc...
 
-config HP_SDC_RTC
-	tristate "HP SDC Real Time Clock"
-	depends on GSC && SERIO
-	select HP_SDC
-	help
-	  Say Y here if you want to support the built-in real time clock
-	  of the HP SDC controller.
-
 config INPUT_PALMAS_PWRBUTTON
 	tristate "Palmas Power button Driver"
 	depends on MFD_PALMAS

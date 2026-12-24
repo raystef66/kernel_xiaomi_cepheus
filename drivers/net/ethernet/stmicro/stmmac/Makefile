@@ -30,6 +30,3 @@ dwmac-altr-socfpga-objs := altr_tse_pcs.o dwmac-socfpga.o
 
 ccflags-$(CONFIG_PTP_1588_CLOCK)+=-DCONFIG_PTPSUPPORT_OBJ
 ccflags-$(CONFIG_ETHQOS_IPA_OFFLOAD)+=-DCONFIG_ETH_IPA_OFFLOAD
-
-obj-$(CONFIG_STMMAC_PCI) += stmmac-pci.o
-stmmac-pci-objs:= stmmac_pci.o

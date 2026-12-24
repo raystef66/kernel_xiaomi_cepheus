@@ -487,16 +487,6 @@ config MEDIATEK_MT6577_AUXADC
           This driver can also be built as a module. If so, the module will be
           called mt6577_auxadc.
 
-config MEN_Z188_ADC
-	tristate "MEN 16z188 ADC IP Core support"
-	depends on MCB
-	help
-	  Say yes here to enable support for the MEN 16z188 ADC IP-Core on a MCB
-	  carrier.
-
-	  This driver can also be built as a module. If so, the module will be
-	  called men_z188_adc.
-
 config MESON_SARADC
 	tristate "Amlogic Meson SAR ADC driver"
 	default ARCH_MESON

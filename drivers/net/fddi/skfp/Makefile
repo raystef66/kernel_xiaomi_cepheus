@@ -3,13 +3,6 @@
 # Makefile for the SysKonnect FDDI PCI adapter driver
 #
 
-obj-$(CONFIG_SKFP) += skfp.o
-
-skfp-objs :=  skfddi.o    hwmtm.o    fplustm.o  smt.o      cfm.o     \
-              ecm.o       pcmplc.o   pmf.o      queue.o    rmt.o     \
-	      smtdef.o    smtinit.o  smttimer.o srf.o      hwt.o     \
-	      drvfbi.o   ess.o
-
 # NOTE:
 #   Compiling this driver produces some warnings (and some more are 
 #   switched off below), but I did not fix this, because the Hardware

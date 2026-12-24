@@ -2,15 +2,9 @@ config SND_MPU401_UART
         tristate
         select SND_RAWMIDI
 
-config SND_OPL3_LIB
-	tristate
-	select SND_TIMER
-	select SND_HWDEP
-	select SND_SEQ_DEVICE if SND_SEQUENCER != n
-
 # select SEQ stuff to min(SND_SEQUENCER,SND_XXX)
 config SND_OPL3_LIB_SEQ
-	def_tristate SND_SEQUENCER && SND_OPL3_LIB
+	def_tristate n
 	select SND_SEQ_MIDI_EMUL
 	select SND_SEQ_MIDI_EVENT
 
@@ -18,12 +12,6 @@ config SND_OPL4_LIB_SEQ
 	def_tristate n
 	select SND_SEQ_MIDI_EMUL
 	select SND_SEQ_MIDI_EVENT
-
-config SND_VX_LIB
-	tristate
-	select FW_LOADER
-	select SND_HWDEP
-	select SND_PCM
 
 config SND_AC97_CODEC
 	tristate

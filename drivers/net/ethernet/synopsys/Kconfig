@@ -24,18 +24,4 @@ config DWC_XLGMAC
 	  This driver supports the Synopsys DesignWare Cores Enterprise
 	  Ethernet (dwc-xlgmac).
 
-if DWC_XLGMAC
-
-config DWC_XLGMAC_PCI
-	tristate "XLGMAC PCI bus support"
-	depends on DWC_XLGMAC && PCI
-	---help---
-	  This selects the pci bus support for the dwc-xlgmac driver.
-	  This driver was tested on Synopsys XLGMAC IP Prototyping Kit.
-
-	  If you have a controller with this interface, say Y or M here.
-	  If unsure, say N.
-
-endif # DWC_XLGMAC
-
 endif # NET_VENDOR_SYNOPSYS

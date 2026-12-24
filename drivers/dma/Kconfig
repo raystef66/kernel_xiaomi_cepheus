@@ -43,15 +43,6 @@ config DMA_OF
 	depends on OF
 	select DMA_ENGINE
 
-config MXS_DMA
-	bool "MXS DMA support"
-	depends on COMPILE_TEST
-	select STMP_DEVICE
-	select DMA_ENGINE
-	help
-	  Support the MXS DMA engine. This engine including APBH-DMA
-	  and APBX-DMA is integrated into some Freescale chips.
-
 config TEGRA20_APB_DMA
 	bool "NVIDIA Tegra20 APB DMA support"
 	depends on ARCH_TEGRA

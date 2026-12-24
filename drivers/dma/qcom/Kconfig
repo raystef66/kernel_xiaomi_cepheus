@@ -1,12 +1,3 @@
-config QCOM_BAM_DMA
-	tristate "QCOM BAM DMA support"
-	depends on ARCH_QCOM
-	select DMA_ENGINE
-	select DMA_VIRTUAL_CHANNELS
-	---help---
-	  Enable support for the QCOM BAM DMA controller.  This controller
-	  provides DMA capabilities for a variety of on-chip devices.
-
 config QCOM_GPI_DMA
 	tristate "Qualcomm Technologies Inc GPI DMA support"
 	depends on ARCH_QCOM

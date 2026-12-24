@@ -24,6 +24,3 @@ endif
 # modules, dwc2.ko will get built for host mode, peripheral mode, and dual-role
 # mode. The PCI bus interface module will called dwc2_pci.ko and the platform
 # interface module will be called dwc2_platform.ko.
-
-obj-$(CONFIG_USB_DWC2_PCI)		+= dwc2_pci.o
-dwc2_pci-y				:= pci.o

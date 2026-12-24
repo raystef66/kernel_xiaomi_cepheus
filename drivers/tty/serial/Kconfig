@@ -324,31 +324,6 @@ config SERIAL_UARTLITE_NR_UARTS
 	  Set this to the number of uartlites in your system, or the number
 	  you think you might implement.
 
-config SERIAL_MUX
-	tristate "Serial MUX support"
-	depends on GSC
-	select SERIAL_CORE
-	default y
-	---help---
-	  Saying Y here will enable the hardware MUX serial driver for
-	  the Nova, K class systems and D class with a 'remote control card'.
-	  The hardware MUX is not 8250/16550 compatible therefore the
-	  /dev/ttyB0 device is shared between the Serial MUX and the PDC
-	  software console. The following steps need to be completed to use
-	  the Serial MUX:
-
-	    1. create the device entry (mknod /dev/ttyB0 c 11 0)
-	    2. Edit the /etc/inittab to start a getty listening on /dev/ttyB0
-	    3. Add device ttyB0 to /etc/securetty (if you want to log on as
-		 root on this console.)
-	    4. Change the kernel command console parameter to: console=ttyB0
-
-config SERIAL_MUX_CONSOLE
-	bool "Support for console on serial MUX"
-	depends on SERIAL_MUX=y
-	select SERIAL_CORE_CONSOLE
-	default y
-
 config SERIAL_SH_SCI
 	tristate "SuperH SCI(F) serial port support"
 	depends on ARCH_RENESAS || COMPILE_TEST
@@ -406,22 +381,6 @@ config SERIAL_TXX9_CONSOLE
 config SERIAL_TXX9_STDSERIAL
 	bool "TX39XX/49XX SIO act as standard serial"
 	depends on !SERIAL_8250 && SERIAL_TXX9
-
-config SERIAL_JSM
-	tristate "Digi International NEO and Classic PCI Support"
-	depends on PCI
-	select SERIAL_CORE
-	help
-	  This is a driver for Digi International's Neo and Classic series
-	  of cards which provide multiple serial ports. You would need
-	  something like this to connect more than two modems to your Linux
-	  box, for instance in order to become a dial-in server. This driver
-	  supports PCI boards only.
-
-	  If you have a card like this, say Y here, otherwise say N.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called jsm.
 
 config SERIAL_MSM
 	tristate "MSM on-chip serial port support"
@@ -622,31 +581,6 @@ config SERIAL_IFX6X60
 	help
 	  Support for the IFX6x60 modem devices on Intel MID platforms.
 
-config SERIAL_PCH_UART
-	tristate "Intel EG20T PCH/LAPIS Semicon IOH(ML7213/ML7223/ML7831) UART"
-	depends on PCI && COMPILE_TEST
-	select SERIAL_CORE
-	help
-	  This driver is for PCH(Platform controller Hub) UART of Intel EG20T
-	  which is an IOH(Input/Output Hub) for x86 embedded processor.
-	  Enabling PCH_DMA, this PCH UART works as DMA mode.
-
-	  This driver also can be used for LAPIS Semiconductor IOH(Input/
-	  Output Hub), ML7213, ML7223 and ML7831.
-	  ML7213 IOH is for IVI(In-Vehicle Infotainment) use, ML7223 IOH is
-	  for MP(Media Phone) use and ML7831 IOH is for general purpose use.
-	  ML7213/ML7223/ML7831 is companion chip for Intel Atom E6xx series.
-	  ML7213/ML7223/ML7831 is completely compatible for Intel EG20T PCH.
-
-config SERIAL_PCH_UART_CONSOLE
-	bool "Support for console on Intel EG20T PCH UART/OKI SEMICONDUCTOR ML7213 IOH"
-	depends on SERIAL_PCH_UART=y
-	select SERIAL_CORE_CONSOLE
-	help
-	  Say Y here if you wish to use the PCH UART as the system console
-	  (the system  console is the device which receives all kernel messages and
-	  warnings and which allows logins in single user mode).
-
 config SERIAL_MXS_AUART
 	tristate "MXS AUART support"
 	depends on HAS_DMA
@@ -717,30 +651,6 @@ config SERIAL_ARC_NR_PORTS
 	  Set this to the number of serial ports you want the driver
 	  to support.
 
-config SERIAL_RP2
-	tristate "Comtrol RocketPort EXPRESS/INFINITY support"
-	depends on PCI
-	select SERIAL_CORE
-	help
-	  This driver supports the Comtrol RocketPort EXPRESS and
-	  RocketPort INFINITY families of PCI/PCIe multiport serial adapters.
-	  These adapters use a "RocketPort 2" ASIC that is not compatible
-	  with the original RocketPort driver (CONFIG_ROCKETPORT).
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called rp2.
-
-	  If you want to compile this driver into the kernel, say Y here.  If
-	  you don't have a suitable RocketPort card installed, say N.
-
-config SERIAL_RP2_NR_UARTS
-	int "Maximum number of RocketPort EXPRESS/INFINITY ports"
-	depends on SERIAL_RP2
-	default "32"
-	help
-	  If multiple cards are present, the default limit of 32 ports may
-	  need to be increased.
-
 config SERIAL_FSL_LPUART
 	tristate "Freescale lpuart serial port support"
 	depends on HAS_DMA
@@ -788,17 +698,6 @@ config SERIAL_ST_ASC_CONSOLE
 	bool "Support for console on ST ASC"
 	depends on SERIAL_ST_ASC=y
 	select SERIAL_CORE_CONSOLE
-
-config SERIAL_MEN_Z135
-	tristate "MEN 16z135 Support"
-	select SERIAL_CORE
-	depends on MCB
-	help
-	  Say yes here to enable support for the MEN 16z135 High Speed UART IP-Core
-	  on a MCB carrier.
-
-	  This driver can also be build as a module. If so, the module will be called
-	  men_z135_uart.ko
 
 config SERIAL_SPRD
 	tristate "Support for Spreadtrum serial"

@@ -15,11 +15,6 @@
 # *!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!
 
 
-CFLAGS_aha152x.o =   -DAHA152X_STAT -DAUTOCONF
-CFLAGS_gdth.o    = # -DDEBUG_GDTH=2 -D__SERIAL__ -D__COM2__ -DGDTH_STATISTICS
-
-obj-$(CONFIG_PCMCIA)		+= pcmcia/
-
 obj-$(CONFIG_SCSI)		+= scsi_mod.o
 
 obj-$(CONFIG_RAID_ATTRS)	+= raid_class.o
@@ -28,83 +23,12 @@ obj-$(CONFIG_RAID_ATTRS)	+= raid_class.o
 # For kernel non-modular link, transport attributes need to
 # be initialised before drivers
 # --------------------------
-obj-$(CONFIG_SCSI_SPI_ATTRS)	+= scsi_transport_spi.o
-obj-$(CONFIG_SCSI_FC_ATTRS) 	+= scsi_transport_fc.o
 obj-$(CONFIG_SCSI_ISCSI_ATTRS)	+= scsi_transport_iscsi.o
-obj-$(CONFIG_SCSI_SAS_ATTRS)	+= scsi_transport_sas.o
-obj-$(CONFIG_SCSI_SAS_LIBSAS)	+= libsas/
-obj-$(CONFIG_SCSI_SRP_ATTRS)	+= scsi_transport_srp.o
 obj-$(CONFIG_SCSI_DH)		+= device_handler/
 
-obj-$(CONFIG_LIBFC)		+= libfc/
-obj-$(CONFIG_LIBFCOE)		+= fcoe/
-obj-$(CONFIG_FCOE)		+= fcoe/
-obj-$(CONFIG_SCSI_SNIC)		+= snic/
-obj-$(CONFIG_SCSI_BNX2X_FCOE)	+= libfc/ fcoe/ bnx2fc/
-obj-$(CONFIG_QEDF)		+= qedf/
 obj-$(CONFIG_ISCSI_TCP) 	+= libiscsi.o	libiscsi_tcp.o iscsi_tcp.o
-obj-$(CONFIG_INFINIBAND_ISER) 	+= libiscsi.o
 obj-$(CONFIG_ISCSI_BOOT_SYSFS)	+= iscsi_boot_sysfs.o
-obj-$(CONFIG_SCSI_SIM710)	+= 53c700.o	sim710.o
-obj-$(CONFIG_SCSI_ADVANSYS)	+= advansys.o
-obj-$(CONFIG_SCSI_DPT_I2O)	+= dpt_i2o.o
-obj-$(CONFIG_SCSI_ARCMSR)	+= arcmsr/
-obj-$(CONFIG_SCSI_AHA152X)	+= aha152x.o
-obj-$(CONFIG_SCSI_AHA1740)	+= aha1740.o
-obj-$(CONFIG_SCSI_AIC7XXX)	+= aic7xxx/
-obj-$(CONFIG_SCSI_AIC79XX)	+= aic7xxx/
-obj-$(CONFIG_SCSI_AACRAID)	+= aacraid/
-obj-$(CONFIG_SCSI_AIC94XX)	+= aic94xx/
-obj-$(CONFIG_SCSI_PM8001)	+= pm8001/
-obj-$(CONFIG_SCSI_IPS)		+= ips.o
-obj-$(CONFIG_SCSI_FUTURE_DOMAIN)+= fdomain.o
-obj-$(CONFIG_SCSI_GENERIC_NCR5380) += g_NCR5380.o
-obj-$(CONFIG_SCSI_NCR53C406A)	+= NCR53c406a.o
-obj-$(CONFIG_SCSI_SYM53C416)	+= sym53c416.o
-obj-$(CONFIG_SCSI_QLOGIC_FAS)	+= qlogicfas408.o	qlogicfas.o
-obj-$(CONFIG_PCMCIA_QLOGIC)	+= qlogicfas408.o
-obj-$(CONFIG_SCSI_QLOGIC_1280)	+= qla1280.o 
-obj-$(CONFIG_SCSI_QLA_FC)	+= qla2xxx/
-obj-$(CONFIG_SCSI_QLA_ISCSI)	+= libiscsi.o qla4xxx/
-obj-$(CONFIG_SCSI_LPFC)		+= lpfc/
-obj-$(CONFIG_SCSI_BFA_FC)	+= bfa/
-obj-$(CONFIG_SCSI_CHELSIO_FCOE)	+= csiostor/
-obj-$(CONFIG_SCSI_DMX3191D)	+= dmx3191d.o
-obj-$(CONFIG_SCSI_HPSA)		+= hpsa.o
-obj-$(CONFIG_SCSI_SMARTPQI)	+= smartpqi/
-obj-$(CONFIG_SCSI_SYM53C8XX_2)	+= sym53c8xx_2/
-obj-$(CONFIG_SCSI_ZALON)	+= zalon7xx.o
-obj-$(CONFIG_SCSI_EATA_PIO)	+= eata_pio.o
-obj-$(CONFIG_SCSI_DC395x)	+= dc395x.o
-obj-$(CONFIG_SCSI_AM53C974)	+= esp_scsi.o	am53c974.o
-obj-$(CONFIG_MEGARAID_LEGACY)	+= megaraid.o
-obj-$(CONFIG_MEGARAID_NEWGEN)	+= megaraid/
-obj-$(CONFIG_MEGARAID_SAS)	+= megaraid/
-obj-$(CONFIG_SCSI_MPT3SAS)	+= mpt3sas/
 obj-$(CONFIG_SCSI_UFSHCD)	+= ufs/
-obj-$(CONFIG_SCSI_ACARD)	+= atp870u.o
-obj-$(CONFIG_SCSI_INITIO)	+= initio.o
-obj-$(CONFIG_SCSI_INIA100)	+= a100u2w.o
-obj-$(CONFIG_BLK_DEV_3W_XXXX_RAID) += 3w-xxxx.o
-obj-$(CONFIG_SCSI_3W_9XXX)	+= 3w-9xxx.o
-obj-$(CONFIG_SCSI_3W_SAS)	+= 3w-sas.o
-obj-$(CONFIG_SCSI_PPA)		+= ppa.o
-obj-$(CONFIG_SCSI_IMM)		+= imm.o
-obj-$(CONFIG_SCSI_LASI700)	+= 53c700.o lasi700.o
-obj-$(CONFIG_SCSI_NSP32)	+= nsp32.o
-obj-$(CONFIG_SCSI_IPR)		+= ipr.o
-obj-$(CONFIG_SCSI_HPTIOP)	+= hptiop.o
-obj-$(CONFIG_SCSI_STEX)		+= stex.o
-obj-$(CONFIG_SCSI_MVSAS)	+= mvsas/
-obj-$(CONFIG_SCSI_MVUMI)	+= mvumi.o
-obj-$(CONFIG_SCSI_CXGB3_ISCSI)	+= libiscsi.o libiscsi_tcp.o cxgbi/
-obj-$(CONFIG_SCSI_CXGB4_ISCSI)	+= libiscsi.o libiscsi_tcp.o cxgbi/
-obj-$(CONFIG_SCSI_BNX2_ISCSI)	+= libiscsi.o bnx2i/
-obj-$(CONFIG_QEDI)          += libiscsi.o qedi/
-obj-$(CONFIG_BE2ISCSI)		+= libiscsi.o be2iscsi/
-obj-$(CONFIG_SCSI_ESAS2R)	+= esas2r/
-obj-$(CONFIG_SCSI_PMCRAID)	+= pmcraid.o
-obj-$(CONFIG_SCSI_WD719X)	+= wd719x.o
 
 obj-$(CONFIG_CHR_DEV_ST)	+= st.o
 obj-$(CONFIG_CHR_DEV_OSST)	+= osst.o
@@ -115,7 +39,6 @@ obj-$(CONFIG_CHR_DEV_SCH)	+= ch.o
 obj-$(CONFIG_SCSI_ENCLOSURE)	+= ses.o
 
 obj-$(CONFIG_SCSI_OSD_INITIATOR) += osd/
-obj-$(CONFIG_SCSI_HISI_SAS) += hisi_sas/
 
 # This goes last, so that "real" scsi devices probe earlier
 obj-$(CONFIG_SCSI_DEBUG)	+= scsi_debug.o
@@ -125,7 +48,6 @@ scsi_mod-y			+= scsi_common.o
 scsi_mod-$(CONFIG_SCSI_CONSTANTS) += constants.o
 scsi_mod-$(CONFIG_SCSI_DMA)	+= scsi_lib_dma.o
 scsi_mod-y			+= scsi_scan.o scsi_sysfs.o scsi_devinfo.o
-scsi_mod-$(CONFIG_SCSI_NETLINK)	+= scsi_netlink.o
 scsi_mod-$(CONFIG_SYSCTL)	+= scsi_sysctl.o
 scsi_mod-$(CONFIG_SCSI_PROC_FS)	+= scsi_proc.o
 scsi_mod-$(CONFIG_BLK_DEBUG_FS)	+= scsi_debugfs.o
@@ -138,24 +60,3 @@ sd_mod-$(CONFIG_BLK_DEV_INTEGRITY) += sd_dif.o
 sd_mod-$(CONFIG_BLK_DEV_ZONED) += sd_zbc.o
 
 sr_mod-objs	:= sr.o sr_ioctl.o sr_vendor.o
-ncr53c8xx-flags-$(CONFIG_SCSI_ZALON) \
-		:= -DCONFIG_NCR53C8XX_PREFETCH -DSCSI_NCR_BIG_ENDIAN \
-			-DCONFIG_SCSI_NCR53C8XX_NO_WORD_TRANSFERS
-CFLAGS_ncr53c8xx.o	:= $(ncr53c8xx-flags-y) $(ncr53c8xx-flags-m)
-zalon7xx-objs	:= zalon.o ncr53c8xx.o
-oktagon_esp_mod-objs	:= oktagon_esp.o oktagon_io.o
-
-# Files generated that shall be removed upon make clean
-clean-files :=	53c700_d.h 53c700_u.h
-
-$(obj)/53c700.o $(MODVERDIR)/$(obj)/53c700.ver: $(obj)/53c700_d.h
-
-# If you want to play with the firmware, uncomment
-# GENERATE_FIRMWARE := 1
-
-ifdef GENERATE_FIRMWARE
-
-$(obj)/53c700_d.h: $(src)/53c700.scr $(src)/script_asm.pl
-	$(PERL) -s $(src)/script_asm.pl -ncr7x0_family $@ $(@:_d.h=_u.h) < $<
-
-endif

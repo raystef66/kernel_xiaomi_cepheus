@@ -84,17 +84,7 @@ source "sound/spi/Kconfig"
 # here assuming USB is defined before ALSA
 source "sound/usb/Kconfig"
 
-source "sound/firewire/Kconfig"
-
-# the following will depend on the order of config.
-# here assuming PCMCIA is defined before ALSA
-source "sound/pcmcia/Kconfig"
-
-source "sound/parisc/Kconfig"
-
 source "sound/soc/Kconfig"
-
-source "sound/synth/Kconfig"
 
 endif # SND
 
@@ -104,12 +94,6 @@ menuconfig SOUND_PRIME
 	depends on BROKEN
 	help
 	  Say 'Y' or 'M' to enable Open Sound System drivers.
-
-if SOUND_PRIME
-
-source "sound/oss/Kconfig"
-
-endif # SOUND_PRIME
 
 endif # !UML
 

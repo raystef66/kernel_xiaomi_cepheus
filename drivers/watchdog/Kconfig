@@ -642,19 +642,6 @@ config AT32AP700X_WDT
 
 # BLACKFIN Architecture
 
-config ALIM7101_WDT
-	tristate "ALi M7101 PMU Computer Watchdog"
-	depends on PCI
-	help
-	  This is the driver for the hardware watchdog on the ALi M7101 PMU
-	  as used in the x86 Cobalt servers and also found in some
-	  SPARC Netra servers too.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called alim7101_wdt.
-
-	  Most people will say N.
-
 config SC520_WDT
 	tristate "AMD Elan SC520 processor Watchdog"
 	depends on COMPILE_TEST
@@ -668,16 +655,6 @@ config SC520_WDT
 	  You can compile this driver directly into the kernel, or use
 	  it as a module.  The module will be called sc520_wdt.
 
-config I6300ESB_WDT
-	tristate "Intel 6300ESB Timer/Watchdog"
-	depends on PCI
-	---help---
-	  Hardware driver for the watchdog timer built into the Intel
-	  6300ESB controller hub.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called i6300esb.
-
 config KEMPLD_WDT
 	tristate "Kontron COM Watchdog Timer"
 	depends on MFD_KEMPLD
@@ -688,17 +665,6 @@ config KEMPLD_WDT
 
 	  This driver can also be built as a module. If so, the module will be
 	  called kempld_wdt.
-
-config RDC321X_WDT
-	tristate "RDC R-321x SoC watchdog"
-	depends on COMPILE_TEST
-	depends on PCI
-	help
-	  This is the driver for the built in hardware watchdog
-	  in the RDC R-321x SoC.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called rdc321x_wdt.
 
 config BCM47XX_WDT
 	tristate "Broadcom BCM47xx Watchdog Timer"
@@ -744,7 +710,7 @@ config BCM7038_WDT
 	tristate "BCM7038 Watchdog"
 	select WATCHDOG_CORE
 	depends on HAS_IOMEM
-	depends on ARCH_BRCMSTB || COMPILE_TEST
+	depends on COMPILE_TEST
 	help
 	 Watchdog driver for the built-in hardware in Broadcom 7038 and
 	 later SoCs used in set-top boxes.  BCM7038 was made public
@@ -780,93 +746,6 @@ config MEN_A21_WDT
 	  If unsure select N here.
 
 # PPC64 Architecture
-
-comment "ISA-based Watchdog Cards"
-	depends on ISA
-
-config PCWATCHDOG
-	tristate "Berkshire Products ISA-PC Watchdog"
-	depends on ISA
-	---help---
-	  This is the driver for the Berkshire Products ISA-PC Watchdog card.
-	  This card simply watches your kernel to make sure it doesn't freeze,
-	  and if it does, it reboots your computer after a certain amount of
-	  time. This driver is like the WDT501 driver but for different
-	  hardware. Please read <file:Documentation/watchdog/pcwd-watchdog.txt>. The PC
-	  watchdog cards can be ordered from <http://www.berkprod.com/>.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called pcwd.
-
-	  Most people will say N.
-
-config MIXCOMWD
-	tristate "Mixcom Watchdog"
-	depends on ISA
-	---help---
-	  This is a driver for the Mixcom hardware watchdog cards.  This
-	  watchdog simply watches your kernel to make sure it doesn't freeze,
-	  and if it does, it reboots your computer after a certain amount of
-	  time.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called mixcomwd.
-
-	  Most people will say N.
-
-config WDT
-	tristate "WDT Watchdog timer"
-	depends on ISA
-	---help---
-	  If you have a WDT500P or WDT501P watchdog board, say Y here,
-	  otherwise N. It is not possible to probe for this board, which means
-	  that you have to inform the kernel about the IO port and IRQ that
-	  is needed (you can do this via the io and irq parameters)
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called wdt.
-
-#
-# PCI-based Watchdog Cards
-#
-
-comment "PCI-based Watchdog Cards"
-	depends on PCI
-
-config PCIPCWATCHDOG
-	tristate "Berkshire Products PCI-PC Watchdog"
-	depends on PCI
-	---help---
-	  This is the driver for the Berkshire Products PCI-PC Watchdog card.
-	  This card simply watches your kernel to make sure it doesn't freeze,
-	  and if it does, it reboots your computer after a certain amount of
-	  time. The card can also monitor the internal temperature of the PC.
-	  More info is available at <http://www.berkprod.com/pci_pc_watchdog.htm>.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called pcwd_pci.
-
-	  Most people will say N.
-
-config WDTPCI
-	tristate "PCI-WDT500/501 Watchdog timer"
-	depends on PCI
-	---help---
-	  If you have a PCI-WDT500/501 watchdog board, say Y here, otherwise N.
-
-	  If you have a PCI-WDT501 watchdog board then you can enable the
-	  temperature sensor by setting the type parameter to 501.
-
-	  If you want to enable the Fan Tachometer on the PCI-WDT501, then you
-	  can do this via the tachometer parameter. Only do this if you have a
-	  fan tachometer actually set up.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called wdt_pci.
-
-#
-# USB-based Watchdog Cards
-#
 
 comment "USB-based Watchdog Cards"
 	depends on USB

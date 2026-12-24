@@ -1,3 +1,0 @@
-#
-# Makefile for RapidIO devices
-#

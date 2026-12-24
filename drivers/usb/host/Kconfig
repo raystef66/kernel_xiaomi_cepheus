@@ -28,11 +28,6 @@ config USB_XHCI_HCD
 
 if USB_XHCI_HCD
 
-config USB_XHCI_PCI
-       tristate
-       depends on USB_PCI
-       default y
-
 config USB_XHCI_PLATFORM
 	tristate "Generic xHCI driver for a platform device"
 	select USB_XHCI_RCAR if ARCH_RENESAS
@@ -127,11 +122,6 @@ config USB_EHCI_TT_NEWSCHED
 	  If unsure, say Y.
 
 if USB_EHCI_HCD
-
-config USB_EHCI_PCI
-	tristate
-	depends on USB_PCI
-	default y
 
 config USB_EHCI_HCD_ORION
 	tristate  "Support for Marvell EBU on-chip EHCI USB controller"
@@ -272,19 +262,9 @@ config USB_OHCI_HCD
 
 if USB_OHCI_HCD
 
-config USB_OHCI_HCD_PCI
-	tristate "OHCI support for PCI-bus USB controllers"
-	depends on USB_PCI
-	default y
-	select USB_OHCI_LITTLE_ENDIAN
-	---help---
-	  Enables support for PCI-bus plug-in USB controller cards.
-	  If unsure, say Y.
-
 config USB_OHCI_HCD_SSB
 	bool "OHCI support for Broadcom SSB OHCI core (DEPRECATED)"
-	depends on (SSB = y || SSB = USB_OHCI_HCD)
-	select USB_HCD_SSB
+	depends on SSB=USB_OHCI_HCD
 	select USB_OHCI_HCD_PLATFORM
 	default n
 	---help---
@@ -318,7 +298,7 @@ endif # USB_OHCI_HCD
 
 config USB_UHCI_HCD
 	tristate "UHCI HCD (most Intel and VIA) support"
-	depends on USB_PCI
+	depends on USB_UHCI_SUPPORT_NON_PCI_HC
 	---help---
 	  The Universal Host Controller Interface is a standard by Intel for
 	  accessing the USB hardware in the PC (which is also called the USB
@@ -332,6 +312,9 @@ config USB_UHCI_HCD
 
 	  To compile this driver as a module, choose M here: the
 	  module will be called uhci-hcd.
+
+config USB_UHCI_SUPPORT_NON_PCI_HC
+	bool
 
 config USB_U132_HCD
 	tristate "Elan U132 Adapter Host Controller"
@@ -382,16 +365,6 @@ config USB_SL811_HCD_ISO
 
 	  If unsure, say N.
 
-config USB_SL811_CS
-	tristate "CF/PCMCIA support for SL811HS HCD"
-	depends on USB_SL811_HCD && PCMCIA
-	help
-	  Wraps a PCMCIA driver around the SL811HS HCD, supporting the RATOC
-	  REX-CFU1U CF card (often used with PDAs).  If unsure, say N.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called "sl811_cs".
-
 config USB_R8A66597_HCD
 	tristate "R8A66597 HCD support"
 	depends on HAS_IOMEM
@@ -415,56 +388,6 @@ config USB_RENESAS_USBHS_HCD
 
 	  To compile this driver as a module, choose M here: the
 	  module will be called renesas-usbhs.
-
-config USB_WHCI_HCD
-	tristate "Wireless USB Host Controller Interface (WHCI) driver"
-	depends on USB_PCI && USB && UWB
-	select USB_WUSB
-	select UWB_WHCI
-	help
-	  A driver for PCI-based Wireless USB Host Controllers that are
-	  compliant with the WHCI specification.
-
-	  To compile this driver a module, choose M here: the module
-	  will be called "whci-hcd".
-
-config USB_HWA_HCD
-	tristate "Host Wire Adapter (HWA) driver"
-	depends on USB && UWB
-	select USB_WUSB
-	select UWB_HWA
-	help
-	  This driver enables you to connect Wireless USB devices to
-	  your system using a Host Wire Adaptor USB dongle. This is an
-	  UWB Radio Controller and WUSB Host Controller connected to
-	  your machine via USB (specified in WUSB1.0).
-
-	  To compile this driver a module, choose M here: the module
-	  will be called "hwa-hc".
-
-config USB_HCD_BCMA
-	tristate "BCMA usb host driver"
-	depends on BCMA
-	select USB_OHCI_HCD_PLATFORM if USB_OHCI_HCD
-	select USB_EHCI_HCD_PLATFORM if USB_EHCI_HCD
-	help
-	  Enable support for the EHCI and OCHI host controller on an bcma bus.
-	  It converts the bcma driver into two platform device drivers
-	  for ehci and ohci.
-
-	  If unsure, say N.
-
-config USB_HCD_SSB
-	tristate "SSB usb host driver"
-	depends on SSB
-	select USB_OHCI_HCD_PLATFORM if USB_OHCI_HCD
-	select USB_EHCI_HCD_PLATFORM if USB_EHCI_HCD
-	help
-	  Enable support for the EHCI and OCHI host controller on an bcma bus.
-	  It converts the bcma driver into two platform device drivers
-	  for ehci and ohci.
-
-	  If unsure, say N.
 
 config USB_HCD_TEST_MODE
 	bool "HCD test mode support"

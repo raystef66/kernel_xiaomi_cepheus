@@ -27,7 +27,6 @@ config POWER_RESET_BRCMSTB
 	bool "Broadcom STB reset driver"
 	depends on ARM64 || COMPILE_TEST
 	depends on MFD_SYSCON
-	default ARCH_BRCMSTB
 	help
 	  This driver provides restart support for Broadcom STB boards.
 
@@ -63,16 +62,6 @@ config POWER_RESET_HISI
 	depends on ARCH_HISI
 	help
 	  Reboot support for Hisilicon boards.
-
-config POWER_RESET_PIIX4_POWEROFF
-	tristate "Intel PIIX4 power-off driver"
-	depends on PCI
-	depends on COMPILE_TEST
-	help
-	  This driver supports powering off a system using the Intel PIIX4
-	  southbridge, for example the MIPS Malta development board. The
-	  southbridge SOff state is entered in response to a request to
-	  power off the system.
 
 config POWER_RESET_LTC2952
 	bool "LTC2952 PowerPath power-off driver"

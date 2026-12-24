@@ -5,65 +5,6 @@
 menu "I2C Hardware Bus support"
 	depends on HAS_IOMEM
 
-comment "PC SMBus host controller drivers"
-	depends on PCI
-
-config I2C_ALI1535
-	tristate "ALI 1535"
-	depends on PCI
-	help
-	  If you say yes to this option, support will be included for the SMB
-	  Host controller on Acer Labs Inc. (ALI) M1535 South Bridges.  The SMB
-	  controller is part of the 7101 device, which is an ACPI-compliant
-	  Power Management Unit (PMU).
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-ali1535.
-
-config I2C_ALI1563
-	tristate "ALI 1563"
-	depends on PCI
-	help
-	  If you say yes to this option, support will be included for the SMB
-	  Host controller on Acer Labs Inc. (ALI) M1563 South Bridges.  The SMB
-	  controller is part of the 7101 device, which is an ACPI-compliant
-	  Power Management Unit (PMU).
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-ali1563.
-
-config I2C_ALI15X3
-	tristate "ALI 15x3"
-	depends on PCI
-	help
-	  If you say yes to this option, support will be included for the
-	  Acer Labs Inc. (ALI) M1514 and M1543 motherboard I2C interfaces.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-ali15x3.
-
-config I2C_AMD756
-	tristate "AMD 756/766/768/8111 and nVidia nForce"
-	depends on PCI
-	help
-	  If you say yes to this option, support will be included for the AMD
-	  756/766/768 mainboard I2C interfaces.  The driver also includes
-	  support for the first (SMBus 1.0) I2C interface of the AMD 8111 and
-	  the nVidia nForce I2C interface.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-amd756.
-
-config I2C_AMD8111
-	tristate "AMD 8111"
-	depends on PCI
-	help
-	  If you say yes to this option, support will be included for the
-	  second (SMBus 2.0) AMD 8111 mainboard I2C interface.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-amd8111.
-
 config I2C_HIX5HD2
 	tristate "Hix5hd2 high-speed I2C driver"
 	depends on ARCH_HISI || COMPILE_TEST
@@ -73,179 +14,6 @@ config I2C_HIX5HD2
 
 	  This driver can also be built as a module. If so, the module
 	  will be called i2c-hix5hd2.
-
-config I2C_I801
-	tristate "Intel 82801 (ICH/PCH)"
-	depends on PCI
-	select I2C_SMBUS
-	help
-	  If you say yes to this option, support will be included for the Intel
-	  801 family of mainboard I2C interfaces.  Specifically, the following
-	  versions of the chipset are supported:
-	    82801AA
-	    82801AB
-	    82801BA
-	    82801CA/CAM
-	    82801DB
-	    82801EB/ER (ICH5/ICH5R)
-	    6300ESB
-	    ICH6
-	    ICH7
-	    ESB2
-	    ICH8
-	    ICH9
-	    EP80579 (Tolapai)
-	    ICH10
-	    5/3400 Series (PCH)
-	    6 Series (PCH)
-	    Patsburg (PCH)
-	    DH89xxCC (PCH)
-	    Panther Point (PCH)
-	    Lynx Point (PCH)
-	    Lynx Point-LP (PCH)
-	    Avoton (SOC)
-	    Wellsburg (PCH)
-	    Coleto Creek (PCH)
-	    Wildcat Point (PCH)
-	    Wildcat Point-LP (PCH)
-	    BayTrail (SOC)
-	    Sunrise Point-H (PCH)
-	    Sunrise Point-LP (PCH)
-	    DNV (SOC)
-	    Broxton (SOC)
-	    Lewisburg (PCH)
-	    Gemini Lake (SOC)
-	    Cannon Lake-H (PCH)
-	    Cannon Lake-LP (PCH)
-	    Cedar Fork (PCH)
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-i801.
-
-config I2C_ISCH
-	tristate "Intel SCH SMBus 1.0"
-	depends on PCI
-	select LPC_SCH
-	help
-	  Say Y here if you want to use SMBus controller on the Intel SCH
-	  based systems.
-
-	  This driver can also be built as a module. If so, the module
-	  will be called i2c-isch.
-
-config I2C_PIIX4
-	tristate "Intel PIIX4 and compatible (ATI/AMD/Serverworks/Broadcom/SMSC)"
-	depends on PCI
-	help
-	  If you say yes to this option, support will be included for the Intel
-	  PIIX4 family of mainboard I2C interfaces.  Specifically, the following
-	  versions of the chipset are supported (note that Serverworks is part
-	  of Broadcom):
-	    Intel PIIX4
-	    Intel 440MX
-	    ATI IXP200
-	    ATI IXP300
-	    ATI IXP400
-	    ATI SB600
-	    ATI SB700/SP5100
-	    ATI SB800
-	    AMD Hudson-2
-	    AMD ML
-	    AMD CZ
-	    Serverworks OSB4
-	    Serverworks CSB5
-	    Serverworks CSB6
-	    Serverworks HT-1000
-	    Serverworks HT-1100
-	    SMSC Victory66
-
-	  Some AMD chipsets contain two PIIX4-compatible SMBus
-	  controllers. This driver will attempt to use both controllers
-	  on the SB700/SP5100, if they have been initialized by the BIOS.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-piix4.
-
-config I2C_NFORCE2
-	tristate "Nvidia nForce2, nForce3 and nForce4"
-	depends on PCI
-	help
-	  If you say yes to this option, support will be included for the Nvidia
-	  nForce2, nForce3 and nForce4 families of mainboard I2C interfaces.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-nforce2.
-
-config I2C_SIS5595
-	tristate "SiS 5595"
-	depends on PCI
-	help
-	  If you say yes to this option, support will be included for the
-	  SiS5595 SMBus (a subset of I2C) interface.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-sis5595.
-
-config I2C_SIS630
-	tristate "SiS 630/730/964"
-	depends on PCI
-	help
-	  If you say yes to this option, support will be included for the
-	  SiS630, SiS730 and SiS964 SMBus (a subset of I2C) interface.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-sis630.
-
-config I2C_SIS96X
-	tristate "SiS 96x"
-	depends on PCI
-	help
-	  If you say yes to this option, support will be included for the SiS
-	  96x SMBus (a subset of I2C) interfaces.  Specifically, the following
-	  chipsets are supported:
-	    645/961
-	    645DX/961
-	    645DX/962
-	    648/961
-	    650/961
-	    735
-	    745
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-sis96x.
-
-config I2C_VIA
-	tristate "VIA VT82C586B"
-	depends on PCI
-	select I2C_ALGOBIT
-	help
-	  If you say yes to this option, support will be included for the VIA
-          82C586B I2C interface
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-via.
-
-config I2C_VIAPRO
-	tristate "VIA VT82C596/82C686/82xx and CX700/VX8xx/VX900"
-	depends on PCI
-	help
-	  If you say yes to this option, support will be included for the VIA
-	  VT82C596 and later SMBus interface.  Specifically, the following
-	  chipsets are supported:
-	    VT82C596A/B
-	    VT82C686A/B
-	    VT8231
-	    VT8233/A
-	    VT8235
-	    VT8237R/A/S
-	    VT8251
-	    CX700
-	    VX800/VX820
-	    VX855/VX875
-	    VX900
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-viapro.
 
 comment "I2C system bus drivers (mostly embedded / system-on-chip)"
 
@@ -293,7 +61,7 @@ config I2C_BCM_IPROC
 
 config I2C_BRCMSTB
 	tristate "BRCM Settop/DSL I2C controller"
-	depends on ARCH_BRCMSTB || COMPILE_TEST
+	depends on COMPILE_TEST
 	default y
 	help
 	  If you say yes to this option, support will be included for the
@@ -342,38 +110,12 @@ config I2C_DESIGNWARE_SLAVE
 	  This is not a standalone module, this module compiles together with
 	  i2c-designware-core.
 
-config I2C_DESIGNWARE_PCI
-	tristate "Synopsys DesignWare PCI"
-	depends on PCI
-	select I2C_DESIGNWARE_CORE
-	help
-	  If you say yes to this option, support will be included for the
-	  Synopsys DesignWare I2C adapter. Only master mode is supported.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-designware-pci.
-
 config I2C_EFM32
 	tristate "EFM32 I2C controller"
 	depends on COMPILE_TEST
 	help
 	  This driver supports the i2c block found in Energy Micro's EFM32
 	  SoCs.
-
-config I2C_EG20T
-	tristate "Intel EG20T PCH/LAPIS Semicon IOH(ML7213/ML7223/ML7831) I2C"
-	depends on PCI && COMPILE_TEST
-	help
-	  This driver is for PCH(Platform controller Hub) I2C of EG20T which
-	  is an IOH(Input/Output Hub) for x86 embedded processor.
-	  This driver can access PCH I2C bus device.
-
-	  This driver also can be used for LAPIS Semiconductor IOH(Input/
-	  Output Hub), ML7213, ML7223 and ML7831.
-	  ML7213 IOH is for IVI(In-Vehicle Infotainment) use, ML7223 IOH is
-	  for MP(Media Phone) use and ML7831 IOH is for general purpose use.
-	  ML7213/ML7223/ML7831 is companion chip for Intel Atom E6xx series.
-	  ML7213/ML7223/ML7831 is completely compatible for Intel EG20T PCH.
 
 config I2C_EMEV2
 	tristate "EMMA Mobile series I2C adapter"
@@ -684,17 +426,6 @@ config I2C_VERSATILE
 	  This driver can also be built as a module.  If so, the module
 	  will be called i2c-versatile.
 
-config I2C_THUNDERX
-	tristate "Cavium ThunderX I2C bus support"
-	depends on 64BIT && PCI && (ARM64 || COMPILE_TEST)
-	select I2C_SMBUS
-	help
-	  Say yes if you want to support the I2C serial bus on Cavium
-	  ThunderX SOC.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-thunderx.
-
 config I2C_XILINX
 	tristate "Xilinx I2C Controller"
 	depends on HAS_IOMEM
@@ -847,34 +578,6 @@ config I2C_VIPERBOARD
           of the module parameters.
 
 comment "Other I2C/SMBus bus drivers"
-
-config I2C_ELEKTOR
-	tristate "Elektor ISA card"
-	depends on ISA && HAS_IOPORT_MAP && BROKEN_ON_SMP
-	select I2C_ALGOPCF
-	help
-	  This supports the PCF8584 ISA bus I2C adapter.  Say Y if you own
-	  such an adapter.
-
-	  This support is also available as a module.  If so, the module
-	  will be called i2c-elektor.
-
-config I2C_PCA_ISA
-	tristate "PCA9564/PCA9665 on an ISA bus"
-	depends on ISA
-	select I2C_ALGOPCA
-	default n
-	help
-	  This driver supports ISA boards using the Philips PCA9564/PCA9665
-	  parallel bus to I2C bus controller.
-
-	  This driver can also be built as a module.  If so, the module
-	  will be called i2c-pca-isa.
-
-	  This device is almost undetectable and using this driver on a
-	  system which doesn't have this device will result in long
-	  delays when I2C/SMBus chip drivers are loaded (e.g. at boot
-	  time).  If unsure, say N.
 
 config I2C_CROS_EC_TUNNEL
 	tristate "ChromeOS EC tunnel I2C bus"

@@ -118,7 +118,7 @@ config SPI_BCM63XX_HSSPI
 
 config SPI_BCM_QSPI
 	tristate "Broadcom BSPI and MSPI controller support"
-	depends on ARCH_BRCMSTB || ARCH_BCM_IPROC || COMPILE_TEST
+	depends on ARCH_BCM_IPROC || COMPILE_TEST
 	default ARCH_BCM_IPROC
 	help
 	  Enables support for the Broadcom SPI flash and MSPI controller.
@@ -166,10 +166,6 @@ config SPI_DESIGNWARE
 	tristate "DesignWare SPI controller core support"
 	help
 	  general driver for SPI controller core from DesignWare
-
-config SPI_DW_PCI
-	tristate "PCI interface driver for DW SPI core"
-	depends on SPI_DESIGNWARE && PCI
 
 config SPI_DW_MMIO
 	tristate "Memory-mapped io interface driver for DW SPI core"
@@ -371,16 +367,8 @@ config SPI_PL022
 	  controller. If you have an embedded system with an AMBA(R)
 	  bus and a PL022 controller, say Y or M here.
 
-config SPI_PXA2XX
-	tristate "PXA2xx SSP SPI master"
-	depends on PCI
-	help
-	  This enables using a PXA2xx or Sodaville SSP port as a SPI master
-	  controller. The driver can be configured to use any SSP port and
-	  additional documentation can be found a Documentation/spi/pxa2xx.
-
 config SPI_PXA2XX_PCI
-	def_tristate SPI_PXA2XX && PCI && COMMON_CLK
+	def_tristate n
 
 config SPI_ROCKCHIP
 	tristate "Rockchip SPI controller driver"
@@ -509,23 +497,6 @@ config SPI_TEGRA20_SLINK
 	depends on RESET_CONTROLLER && HAS_DMA
 	help
 	  SPI driver for Nvidia Tegra20/Tegra30 SLINK Controller interface.
-
-config SPI_THUNDERX
-	tristate "Cavium ThunderX SPI controller"
-	depends on PCI && 64BIT && (ARM64 || COMPILE_TEST)
-	help
-	  SPI host driver for the hardware found on Cavium ThunderX
-	  SOCs.
-
-config SPI_TOPCLIFF_PCH
-	tristate "Intel EG20T PCH/LAPIS Semicon IOH(ML7213/ML7223/ML7831) SPI"
-	depends on PCI && COMPILE_TEST
-	help
-	  SPI driver for the Topcliff PCH (Platform Controller Hub) SPI bus
-	  used in some x86 embedded processors.
-
-	  This driver also supports the ML7213/ML7223/ML7831, a companion chip
-	  for the Atom E6xx series and compatible with the Intel EG20T PCH.
 
 config SPI_TXX9
 	tristate "Toshiba TXx9 SPI controller"

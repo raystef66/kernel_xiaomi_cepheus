@@ -214,7 +214,7 @@ config ARCH_MMAP_RND_COMPAT_BITS_MAX
        default 16
 
 config NO_IOPORT_MAP
-	def_bool y if !PCI
+	def_bool y
 
 config STACKTRACE_SUPPORT
 	def_bool y
@@ -319,23 +319,11 @@ source "arch/arm64/Kconfig.platforms"
 
 menu "Bus support"
 
-config PCI
-	bool "PCI support"
-	help
-	  This feature enables support for PCI bus system. If you say Y
-	  here, the kernel will include drivers and infrastructure code
-	  to support PCI bus devices.
-
 config PCI_DOMAINS
-	def_bool PCI
+	def_bool n
 
 config PCI_DOMAINS_GENERIC
-	def_bool PCI
-
-config PCI_SYSCALL
-	def_bool PCI
-
-source "drivers/pci/Kconfig"
+	def_bool n
 
 endmenu
 

@@ -88,19 +88,6 @@ config EQUALIZER
 	  To compile this driver as a module, choose M here: the module
 	  will be called eql.  If unsure, say N.
 
-config NET_FC
-	bool "Fibre Channel driver support"
-	depends on SCSI && PCI
-	help
-	  Fibre Channel is a high speed serial protocol mainly used to connect
-	  large storage devices to the computer; it is compatible with and
-	  intended to replace SCSI.
-
-	  If you intend to use Fibre Channel, you need to have a Fibre channel
-	  adaptor card in your computer; say Y here and to the driver for your
-	  adaptor below. You also should have said Y to "SCSI support" and
-	  "SCSI generic support".
-
 config IFB
 	tristate "Intermediate Functional Block support"
 	depends on NET_CLS_ACT
@@ -257,10 +244,6 @@ config NETPOLL
 config NET_POLL_CONTROLLER
 	def_bool NETPOLL
 
-config NTB_NETDEV
-	tristate "Virtual Ethernet over NTB Transport"
-	depends on NTB_TRANSPORT
-
 config RMNET_IPLO
 	tristate "RMNET IPLO driver"
 	---help---
@@ -344,22 +327,11 @@ config NET_VRF
 
 endif # NET_CORE
 
-config SUNGEM_PHY
-	tristate
-
-source "drivers/net/arcnet/Kconfig"
-
-source "drivers/atm/Kconfig"
-
 source "drivers/net/caif/Kconfig"
 
 source "drivers/net/dsa/Kconfig"
 
 source "drivers/net/ethernet/Kconfig"
-
-source "drivers/net/fddi/Kconfig"
-
-source "drivers/net/hippi/Kconfig"
 
 source "drivers/net/phy/Kconfig"
 
@@ -378,14 +350,5 @@ source "drivers/net/wimax/Kconfig"
 source "drivers/net/wan/Kconfig"
 
 source "drivers/net/ieee802154/Kconfig"
-
-config VMXNET3
-	tristate "VMware VMXNET3 ethernet driver"
-	depends on PCI && INET
-	depends on !ARM64_64K_PAGES
-	help
-	  This driver supports VMware's vmxnet3 virtual ethernet NIC.
-	  To compile this driver as a module, choose M here: the
-	  module will be called vmxnet3.
 
 endif # NETDEVICES

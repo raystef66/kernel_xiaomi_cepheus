@@ -42,6 +42,4 @@ brcmsmac-y := \
 	brcms_trace_events.o \
 	debug.o
 
-brcmsmac-$(CONFIG_BCMA_DRIVER_GPIO) += led.o
-
 obj-$(CONFIG_BRCMSMAC)	+= brcmsmac.o

@@ -214,19 +214,4 @@ config BLOCK_COMPAT
 	depends on BLOCK && COMPAT
 	default y
 
-config BLK_MQ_PCI
-	bool
-	depends on BLOCK && PCI
-	default y
-
-config BLK_MQ_VIRTIO
-	bool
-	depends on BLOCK && VIRTIO
-	default y
-
-config BLK_MQ_RDMA
-	bool
-	depends on BLOCK && INFINIBAND
-	default y
-
 source block/Kconfig.iosched

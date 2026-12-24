@@ -111,17 +111,6 @@ source "drivers/char/ipmi/Kconfig"
 
 source "drivers/char/hw_random/Kconfig"
 
-config DTLK
-	tristate "Double Talk PC internal speech card support"
-	depends on ISA
-	help
-	  This driver is for the DoubleTalk PC, a speech synthesizer
-	  manufactured by RC Systems (<http://www.rcsys.com/>).  It is also
-	  called the `internal DoubleTalk'.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called dtlk.
-
 config R3964
 	tristate "Siemens R3964 line discipline"
 	depends on TTY && BROKEN
@@ -134,23 +123,6 @@ config R3964
 	  module will be called n_r3964.
 
 	  If unsure, say N.
-
-config APPLICOM
-	tristate "Applicom intelligent fieldbus card support"
-	depends on PCI
-	---help---
-	  This driver provides the kernel-side support for the intelligent
-	  fieldbus cards made by Applicom International. More information
-	  about these cards can be found on the WWW at the address
-	  <http://www.applicom-int.com/>, or by email from David Woodhouse
-	  <dwmw2@infradead.org>.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called applicom.
-
-	  If unsure, say N.
-
-source "drivers/char/pcmcia/Kconfig"
 
 config RAW_DRIVER
 	tristate "RAW driver (/dev/raw/rawN)"
@@ -174,14 +146,6 @@ config MAX_RAW_DEVS
 	  raw devices.
 
 source "drivers/char/tpm/Kconfig"
-
-config DEVPORT
-	bool "/dev/port character device"
-	depends on ISA || PCI
-	default y
-	help
-	  Say Y here if you want to support the /dev/port device. The /dev/port
-	  device is similar to /dev/mem, but for I/O ports.
 
 config MSM_SMD_PKT
 	bool "Enable device interface for some SMD packet ports"

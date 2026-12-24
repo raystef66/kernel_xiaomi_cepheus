@@ -5,7 +5,7 @@
 config NET_VENDOR_MICREL
 	bool "Micrel devices"
 	default y
-	depends on HAS_IOMEM && DMA_ENGINE || SPI || PCI || HAS_IOMEM
+	depends on HAS_IOMEM && DMA_ENGINE || SPI || HAS_IOMEM
 	---help---
 	  If you have a network (Ethernet) card belonging to this class, say Y.
 
@@ -40,16 +40,5 @@ config KS8851_MLL
 	---help---
 	  This platform driver is for Micrel KS8851 Address/data bus
 	  multiplexed network chip.
-
-config KSZ884X_PCI
-	tristate "Micrel KSZ8841/2 PCI"
-	depends on PCI
-	select MII
-	select CRC32
-	---help---
-	  This PCI driver is for Micrel KSZ8841/KSZ8842 PCI Ethernet chip.
-
-	  To compile this driver as a module, choose M here. The module
-	  will be called ksz884x.
 
 endif # NET_VENDOR_MICREL

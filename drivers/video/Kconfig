@@ -8,8 +8,6 @@ menu "Graphics support"
 config HAVE_FB_ATMEL
 	bool
 
-source "drivers/gpu/vga/Kconfig"
-
 source "drivers/gpu/host1x/Kconfig"
 
 source "drivers/gpu/drm/Kconfig"

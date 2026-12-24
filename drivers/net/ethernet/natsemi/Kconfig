@@ -12,28 +12,3 @@ config NET_VENDOR_NATSEMI
 	  kernel: saying N will just cause the configurator to skip all
 	  the questions about National Semi-conductor devices. If you say Y,
 	  you will be asked for your specific card in the following questions.
-
-if NET_VENDOR_NATSEMI
-
-config NATSEMI
-	tristate "National Semiconductor DP8381x series PCI Ethernet support"
-	depends on PCI
-	select CRC32
-	---help---
-	  This driver is for the National Semiconductor DP83810 series,
-	  which is used in cards from PureData, NetGear, Linksys
-	  and others, including the 83815 chip.
-	  More specific information and updates are available from
-	  <http://www.scyld.com/network/natsemi.html>.
-
-config NS83820
-	tristate "National Semiconductor DP83820 support"
-	depends on PCI
-	---help---
-	  This is a driver for the National Semiconductor DP83820 series
-	  of gigabit ethernet MACs.  Cards using this chipset include
-	  the D-Link DGE-500T, PureData's PDP8023Z-TG, SMC's SMC9462TX,
-	  SOHO-GA2000T, SOHO-GA2500T.  The driver supports the use of
-	  zero copy.
-
-endif # NET_VENDOR_NATSEMI

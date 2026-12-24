@@ -23,13 +23,9 @@ source "drivers/parport/Kconfig"
 
 source "drivers/block/Kconfig"
 
-source "drivers/nvme/Kconfig"
-
 # misc before ide - BLK_DEV_SGIIOC4 depends on SGI_IOC4
 
 source "drivers/misc/Kconfig"
-
-source "drivers/ide/Kconfig"
 
 source "drivers/scsi/Kconfig"
 
@@ -39,15 +35,7 @@ source "drivers/md/Kconfig"
 
 source "drivers/target/Kconfig"
 
-source "drivers/message/fusion/Kconfig"
-
-source "drivers/firewire/Kconfig"
-
 source "drivers/net/Kconfig"
-
-source "drivers/isdn/Kconfig"
-
-source "drivers/lightnvm/Kconfig"
 
 # input before char - char/joystick depends on it. As does USB.
 
@@ -62,8 +50,6 @@ source "drivers/spi/Kconfig"
 source "drivers/spmi/Kconfig"
 
 source "drivers/slimbus/Kconfig"
-
-source "drivers/hsi/Kconfig"
 
 source "drivers/pps/Kconfig"
 
@@ -103,17 +89,11 @@ source "drivers/hid/Kconfig"
 
 source "drivers/usb/Kconfig"
 
-source "drivers/uwb/Kconfig"
-
 source "drivers/mmc/Kconfig"
-
-source "drivers/memstick/Kconfig"
 
 source "drivers/leds/Kconfig"
 
 source "drivers/accessibility/Kconfig"
-
-source "drivers/infiniband/Kconfig"
 
 source "drivers/edac/Kconfig"
 
@@ -151,36 +131,22 @@ source "drivers/extcon/Kconfig"
 
 source "drivers/iio/Kconfig"
 
-source "drivers/ntb/Kconfig"
-
-source "drivers/vme/Kconfig"
-
 source "drivers/pwm/Kconfig"
 
 source "drivers/gpu/msm/Kconfig"
 
 source "drivers/irqchip/Kconfig"
 
-source "drivers/ipack/Kconfig"
-
 source "drivers/reset/Kconfig"
 
-source "drivers/fmc/Kconfig"
-
 source "drivers/phy/Kconfig"
-
-source "drivers/mcb/Kconfig"
 
 source "drivers/perf/Kconfig"
 
 source "drivers/ras/Kconfig"
 
-source "drivers/thunderbolt/Kconfig"
-
 source "drivers/android/Kconfig"
-
 source "drivers/gpu/trace/Kconfig"
-source "drivers/nvdimm/Kconfig"
 
 source "drivers/dax/Kconfig"
 

@@ -42,6 +42,4 @@ config RTLLIB_CRYPTO_WEP
 
 	  If you enabled RTLLIB, you want this.
 
-source "drivers/staging/rtl8192e/rtl8192e/Kconfig"
-
 endif

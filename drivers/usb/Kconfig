@@ -59,17 +59,6 @@ config USB
 	  To compile this driver as a module, choose M here: the
 	  module will be called usbcore.
 
-config USB_PCI
-	bool "PCI based USB host interface"
-	depends on PCI
-	default y
-	---help---
-	  A lot of embeded system SOC (e.g. freescale T2080) have both
-	  PCI and USB modules. But USB module is controlled by registers
-	  directly, it have no relationship with PCI module.
-
-	  When say N here it will not build PCI related code in USB driver.
-
 if USB
 
 source "drivers/usb/core/Kconfig"

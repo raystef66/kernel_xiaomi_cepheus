@@ -1,30 +1,6 @@
 menu "RAM/ROM/Flash chip drivers"
 	depends on MTD!=n
 
-config MTD_CFI
-	tristate "Detect flash chips by Common Flash Interface (CFI) probe"
-	select MTD_GEN_PROBE
-	select MTD_CFI_UTIL
-	help
-	  The Common Flash Interface specification was developed by Intel,
-	  AMD and other flash manufactures that provides a universal method
-	  for probing the capabilities of flash devices. If you wish to
-	  support any device that is CFI-compliant, you need to enable this
-	  option. Visit <http://www.amd.com/products/nvd/overview/cfi.html>
-	  for more information on CFI.
-
-config MTD_JEDECPROBE
-	tristate "Detect non-CFI AMD/JEDEC-compatible flash chips"
-	select MTD_GEN_PROBE
-	select MTD_CFI_UTIL
-	help
-	  This option enables JEDEC-style probing of flash chips which are not
-	  compatible with the Common Flash Interface, but will use the common
-	  CFI-targeted flash drivers for any chips which are identified which
-	  are in fact compatible in all but the probe method. This actually
-	  covers most AMD/Fujitsu-compatible chips and also non-CFI
-	  Intel chips.
-
 config MTD_GEN_PROBE
 	tristate
 
@@ -115,7 +91,6 @@ config MTD_MAP_BANK_WIDTH_16
 
 config MTD_MAP_BANK_WIDTH_32
 	bool "Support 256-bit buswidth" if MTD_CFI_GEOMETRY
-	select MTD_COMPLEX_MAPPINGS if HAS_IOMEM
 	default n
 	help
 	  If you wish to support CFI devices on a physical bus which is
@@ -148,84 +123,5 @@ config MTD_CFI_I8
 	help
 	  If your flash chips are interleaved in eights - i.e. you have eight
 	  flash chips addressed by each bus cycle, then say 'Y'.
-
-config MTD_OTP
-	bool "Protection Registers aka one-time programmable (OTP) bits"
-	depends on MTD_CFI_ADV_OPTIONS
-	default n
-	help
-	  This enables support for reading, writing and locking so called
-	  "Protection Registers" present on some flash chips.
-	  A subset of them are pre-programmed at the factory with a
-	  unique set of values. The rest is user-programmable.
-
-	  The user-programmable Protection Registers contain one-time
-	  programmable (OTP) bits; when programmed, register bits cannot be
-	  erased. Each Protection Register can be accessed multiple times to
-	  program individual bits, as long as the register remains unlocked.
-
-	  Each Protection Register has an associated Lock Register bit. When a
-	  Lock Register bit is programmed, the associated Protection Register
-	  can only be read; it can no longer be programmed. Additionally,
-	  because the Lock Register bits themselves are OTP, when programmed,
-	  Lock Register bits cannot be erased. Therefore, when a Protection
-	  Register is locked, it cannot be unlocked.
-
-	  This feature should therefore be used with extreme care. Any mistake
-	  in the programming of OTP bits will waste them.
-
-config MTD_CFI_INTELEXT
-	tristate "Support for CFI command set 0001 (Intel/Sharp chips)"
-	depends on MTD_GEN_PROBE
-	select MTD_CFI_UTIL
-	help
-	  The Common Flash Interface defines a number of different command
-	  sets which a CFI-compliant chip may claim to implement. This code
-	  provides support for command set 0001, used on Intel StrataFlash
-	  and other parts.
-
-config MTD_CFI_AMDSTD
-	tristate "Support for CFI command set 0002 (AMD/Fujitsu/Spansion chips)"
-	depends on MTD_GEN_PROBE
-	select MTD_CFI_UTIL
-	help
-	  The Common Flash Interface defines a number of different command
-	  sets which a CFI-compliant chip may claim to implement. This code
-	  provides support for command set 0002, used on chips including
-	  the AMD Am29LV320.
-
-config MTD_CFI_STAA
-	tristate "Support for CFI command set 0020 (ST (Advanced Architecture) chips)"
-	depends on MTD_GEN_PROBE
-	select MTD_CFI_UTIL
-	help
-	  The Common Flash Interface defines a number of different command
-	  sets which a CFI-compliant chip may claim to implement. This code
-	  provides support for command set 0020.
-
-config MTD_CFI_UTIL
-	tristate
-
-config MTD_RAM
-	tristate "Support for RAM chips in bus mapping"
-	help
-	  This option enables basic support for RAM chips accessed through
-	  a bus mapping driver.
-
-config MTD_ROM
-	tristate "Support for ROM chips in bus mapping"
-	help
-	  This option enables basic support for ROM chips accessed through
-	  a bus mapping driver.
-
-config MTD_ABSENT
-	tristate "Support for absent chips in bus mapping"
-	help
-	  This option enables support for a dummy probing driver used to
-	  allocated placeholder MTD devices on systems that have socketed
-	  or removable media.  Use of this driver as a fallback chip probe
-	  preserves the expected registration order of MTD device nodes on
-	  the system regardless of media presence.  Device nodes created
-	  with this driver will return -ENODEV upon access.
 
 endmenu

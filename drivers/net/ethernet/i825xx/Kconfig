@@ -13,14 +13,3 @@ config NET_VENDOR_I825XX
 	  kernel: saying N will just cause the configurator to skip all
 	  the questions about these devices. If you say Y, you will be asked for
 	  your specific card in the following questions.
-
-if NET_VENDOR_I825XX
-
-config LASI_82596
-	tristate "Lasi ethernet"
-	depends on GSC
-	---help---
-	  Say Y here to support the builtin Intel 82596 ethernet controller
-	  found in Hewlett-Packard PA-RISC machines with 10Mbit ethernet.
-
-endif # NET_VENDOR_I825XX

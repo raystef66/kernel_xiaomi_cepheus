@@ -60,70 +60,7 @@ obj-$(CONFIG_COMEDI_MULTIQ3)		+= multiq3.o
 obj-$(CONFIG_COMEDI_S526)		+= s526.o
 
 # Comedi PCI drivers
-obj-$(CONFIG_COMEDI_8255_PCI)		+= 8255_pci.o
-obj-$(CONFIG_COMEDI_ADDI_WATCHDOG)	+= addi_watchdog.o
-obj-$(CONFIG_COMEDI_ADDI_APCI_1032)	+= addi_apci_1032.o
-obj-$(CONFIG_COMEDI_ADDI_APCI_1500)	+= addi_apci_1500.o
-obj-$(CONFIG_COMEDI_ADDI_APCI_1516)	+= addi_apci_1516.o
-obj-$(CONFIG_COMEDI_ADDI_APCI_1564)	+= addi_apci_1564.o
-obj-$(CONFIG_COMEDI_ADDI_APCI_16XX)	+= addi_apci_16xx.o
-obj-$(CONFIG_COMEDI_ADDI_APCI_2032)	+= addi_apci_2032.o
-obj-$(CONFIG_COMEDI_ADDI_APCI_2200)	+= addi_apci_2200.o
-obj-$(CONFIG_COMEDI_ADDI_APCI_3120)	+= addi_apci_3120.o
-obj-$(CONFIG_COMEDI_ADDI_APCI_3501)	+= addi_apci_3501.o
-obj-$(CONFIG_COMEDI_ADDI_APCI_3XXX)	+= addi_apci_3xxx.o
-obj-$(CONFIG_COMEDI_ADL_PCI6208)	+= adl_pci6208.o
-obj-$(CONFIG_COMEDI_ADL_PCI7X3X)	+= adl_pci7x3x.o
-obj-$(CONFIG_COMEDI_ADL_PCI8164)	+= adl_pci8164.o
-obj-$(CONFIG_COMEDI_ADL_PCI9111)	+= adl_pci9111.o
-obj-$(CONFIG_COMEDI_ADL_PCI9118)	+= adl_pci9118.o
-obj-$(CONFIG_COMEDI_ADV_PCI1710)	+= adv_pci1710.o
-obj-$(CONFIG_COMEDI_ADV_PCI1720)	+= adv_pci1720.o
-obj-$(CONFIG_COMEDI_ADV_PCI1723)	+= adv_pci1723.o
-obj-$(CONFIG_COMEDI_ADV_PCI1724)	+= adv_pci1724.o
-obj-$(CONFIG_COMEDI_ADV_PCI1760)	+= adv_pci1760.o
-obj-$(CONFIG_COMEDI_ADV_PCI_DIO)	+= adv_pci_dio.o
-obj-$(CONFIG_COMEDI_AMPLC_DIO200_PCI)	+= amplc_dio200_pci.o
-obj-$(CONFIG_COMEDI_AMPLC_PC236_PCI)	+= amplc_pci236.o
-obj-$(CONFIG_COMEDI_AMPLC_PC263_PCI)	+= amplc_pci263.o
-obj-$(CONFIG_COMEDI_AMPLC_PCI224)	+= amplc_pci224.o
-obj-$(CONFIG_COMEDI_AMPLC_PCI230)	+= amplc_pci230.o
-obj-$(CONFIG_COMEDI_CONTEC_PCI_DIO)	+= contec_pci_dio.o
-obj-$(CONFIG_COMEDI_DAS08_PCI)		+= das08_pci.o
-obj-$(CONFIG_COMEDI_DT3000)		+= dt3000.o
-obj-$(CONFIG_COMEDI_DYNA_PCI10XX)	+= dyna_pci10xx.o
-obj-$(CONFIG_COMEDI_GSC_HPDI)		+= gsc_hpdi.o
-obj-$(CONFIG_COMEDI_ICP_MULTI)		+= icp_multi.o
-obj-$(CONFIG_COMEDI_DAQBOARD2000)	+= daqboard2000.o
-obj-$(CONFIG_COMEDI_JR3_PCI)		+= jr3_pci.o
-obj-$(CONFIG_COMEDI_KE_COUNTER)		+= ke_counter.o
-obj-$(CONFIG_COMEDI_CB_PCIDAS64)	+= cb_pcidas64.o
-obj-$(CONFIG_COMEDI_CB_PCIDAS)		+= cb_pcidas.o
-obj-$(CONFIG_COMEDI_CB_PCIDDA)		+= cb_pcidda.o
-obj-$(CONFIG_COMEDI_CB_PCIMDAS)		+= cb_pcimdas.o
-obj-$(CONFIG_COMEDI_CB_PCIMDDA)		+= cb_pcimdda.o
-obj-$(CONFIG_COMEDI_ME4000)		+= me4000.o
-obj-$(CONFIG_COMEDI_ME_DAQ)		+= me_daq.o
-obj-$(CONFIG_COMEDI_NI_6527)		+= ni_6527.o
-obj-$(CONFIG_COMEDI_NI_65XX)		+= ni_65xx.o
-obj-$(CONFIG_COMEDI_NI_660X)		+= ni_660x.o
-obj-$(CONFIG_COMEDI_NI_670X)		+= ni_670x.o
-obj-$(CONFIG_COMEDI_NI_LABPC_PCI)	+= ni_labpc_pci.o
-obj-$(CONFIG_COMEDI_NI_PCIDIO)		+= ni_pcidio.o
-obj-$(CONFIG_COMEDI_NI_PCIMIO)		+= ni_pcimio.o
-obj-$(CONFIG_COMEDI_RTD520)		+= rtd520.o
-obj-$(CONFIG_COMEDI_S626)		+= s626.o
 obj-$(CONFIG_COMEDI_SSV_DNP)		+= ssv_dnp.o
-obj-$(CONFIG_COMEDI_MF6X4)		+= mf6x4.o
-
-# Comedi PCMCIA drivers
-obj-$(CONFIG_COMEDI_CB_DAS16_CS)	+= cb_das16_cs.o
-obj-$(CONFIG_COMEDI_DAS08_CS)		+= das08_cs.o
-obj-$(CONFIG_COMEDI_NI_DAQ_700_CS)	+= ni_daq_700.o
-obj-$(CONFIG_COMEDI_NI_DAQ_DIO24_CS)	+= ni_daq_dio24.o
-obj-$(CONFIG_COMEDI_NI_LABPC_CS)	+= ni_labpc_cs.o
-obj-$(CONFIG_COMEDI_NI_MIO_CS)		+= ni_mio_cs.o
-obj-$(CONFIG_COMEDI_QUATECH_DAQP_CS)	+= quatech_daqp_cs.o
 
 # Comedi USB drivers
 obj-$(CONFIG_COMEDI_DT9812)		+= dt9812.o
@@ -134,9 +71,7 @@ obj-$(CONFIG_COMEDI_USBDUXSIGMA)	+= usbduxsigma.o
 obj-$(CONFIG_COMEDI_VMK80XX)		+= vmk80xx.o
 
 # Comedi NI drivers
-obj-$(CONFIG_COMEDI_MITE)		+= mite.o
 obj-$(CONFIG_COMEDI_NI_TIO)		+= ni_tio.o
-obj-$(CONFIG_COMEDI_NI_TIOCMD)		+= ni_tiocmd.o
 obj-$(CONFIG_COMEDI_NI_LABPC)		+= ni_labpc_common.o
 
 obj-$(CONFIG_COMEDI_8255)		+= comedi_8255.o

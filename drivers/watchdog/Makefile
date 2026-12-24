@@ -21,15 +21,6 @@ obj-$(CONFIG_WATCHDOG_PRETIMEOUT_GOV_PANIC)	+= pretimeout_panic.o
 # that also fails then you can fall back to the software watchdog
 # to give you some cover.
 
-# ISA-based Watchdog Cards
-obj-$(CONFIG_PCWATCHDOG) += pcwd.o
-obj-$(CONFIG_MIXCOMWD) += mixcomwd.o
-obj-$(CONFIG_WDT) += wdt.o
-
-# PCI-based Watchdog Cards
-obj-$(CONFIG_PCIPCWATCHDOG) += pcwd_pci.o
-obj-$(CONFIG_WDTPCI) += wdt_pci.o
-
 # USB-based Watchdog Cards
 obj-$(CONFIG_USBPCWATCHDOG) += pcwd_usb.o
 
@@ -85,11 +76,8 @@ obj-$(CONFIG_AT32AP700X_WDT) += at32ap700x_wdt.o
 # FRV Architecture
 
 # X86 (i386 + ia64 + x86_64) Architecture
-obj-$(CONFIG_ALIM7101_WDT) += alim7101_wdt.o
 obj-$(CONFIG_SC520_WDT) += sc520_wdt.o
-obj-$(CONFIG_I6300ESB_WDT) += i6300esb.o
 obj-$(CONFIG_KEMPLD_WDT) += kempld_wdt.o
-obj-$(CONFIG_RDC321X_WDT) += rdc321x_wdt.o
 
 # M32R Architecture
 

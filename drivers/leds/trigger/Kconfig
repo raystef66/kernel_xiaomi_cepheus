@@ -33,14 +33,6 @@ config LEDS_TRIGGER_ONESHOT
 
 	  If unsure, say Y.
 
-config LEDS_TRIGGER_DISK
-	bool "LED Disk Trigger"
-	depends on IDE_GD_ATA || ATA
-	depends on LEDS_TRIGGERS
-	help
-	  This allows LEDs to be controlled by disk activity.
-	  If unsure, say Y.
-
 config LEDS_TRIGGER_MTD
 	bool "LED MTD (NAND/NOR) Trigger"
 	depends on MTD

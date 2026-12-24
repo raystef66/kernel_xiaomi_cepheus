@@ -37,15 +37,6 @@ config ATH9K
 
 	  If you choose to build a module, it'll be called ath9k.
 
-config ATH9K_PCI
-	bool "Atheros ath9k PCI/PCIe bus support"
-	default y
-	depends on ATH9K && PCI
-	---help---
-	  This option enables the PCI bus support in ath9k.
-
-	  Say Y, if you have a compatible PCI/PCIe wireless card.
-
 config ATH9K_AHB
 	bool "Atheros ath9k AHB bus support"
 	depends on ATH9K
