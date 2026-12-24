@@ -70,13 +70,7 @@ source "sound/core/Kconfig"
 
 source "sound/drivers/Kconfig"
 
-source "sound/pci/Kconfig"
-
 source "sound/hda/Kconfig"
-
-source "sound/aoa/Kconfig"
-
-source "sound/arm/Kconfig"
 
 source "sound/spi/Kconfig"
 
@@ -87,13 +81,6 @@ source "sound/usb/Kconfig"
 source "sound/soc/Kconfig"
 
 endif # SND
-
-menuconfig SOUND_PRIME
-	tristate "Open Sound System (DEPRECATED)"
-	select SOUND_OSS_CORE
-	depends on BROKEN
-	help
-	  Say 'Y' or 'M' to enable Open Sound System drivers.
 
 endif # !UML
 

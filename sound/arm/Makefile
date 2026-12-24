@@ -1,7 +1,0 @@
-# SPDX-License-Identifier: GPL-2.0
-#
-# Makefile for ALSA
-#
-
-obj-$(CONFIG_SND_PXA2XX_LIB)	+= snd-pxa2xx-lib.o
-snd-pxa2xx-lib-y		:= pxa2xx-pcm-lib.o

@@ -53,9 +53,6 @@ config SND_SEQ_MIDI
 	def_tristate SND_RAWMIDI
 	select SND_SEQ_MIDI_EVENT
 
-config SND_SEQ_MIDI_EMUL
-	tristate
-
 config SND_SEQ_VIRMIDI
 	tristate
 

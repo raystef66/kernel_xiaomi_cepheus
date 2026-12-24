@@ -1,3 +1,0 @@
-# ALSA PCI drivers
-
-source "sound/pci/hda/Kconfig"

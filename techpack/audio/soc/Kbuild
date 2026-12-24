@@ -52,28 +52,14 @@ ifdef CONFIG_PINCTRL_WCD
 	PINCTRL_WCD_OBJS += pinctrl-wcd.o
 endif
 
-# for pinctrl LPI driver
-ifdef CONFIG_PINCTRL_LPI
-	PINCTRL_LPI_OBJS += pinctrl-lpi.o
-endif
-
 # for soundwire driver
 ifdef CONFIG_SOUNDWIRE_WCD_CTRL
 	SWR_CTRL_OBJS += swr-wcd-ctrl.o
 endif
 
-# for new soundwire driver
-ifdef CONFIG_SOUNDWIRE_MSTR_CTRL
-	SWR_CTRL_OBJS += swr-mstr-ctrl.o
-endif
-
 ifdef CONFIG_SOUNDWIRE
 	SWR_OBJS += regmap-swr.o
 	SWR_OBJS += soundwire.o
-endif
-
-ifdef CONFIG_SND_EVENT
-	SND_EVENT_OBJS += snd_event.o
 endif
 
 LINUX_INC +=	-Iinclude/linux
@@ -82,7 +68,6 @@ INCS +=		$(COMMON_INC) \
 		$(UAPI_INC)
 
 EXTRA_CFLAGS += $(INCS)
-
 
 CDEFINES +=	-DANI_LITTLE_BYTE_ENDIAN \
 		-DANI_LITTLE_BIT_ENDIAN \
@@ -117,14 +102,8 @@ endif
 obj-$(CONFIG_PINCTRL_WCD) += pinctrl_wcd_dlkm.o
 pinctrl_wcd_dlkm-y := $(PINCTRL_WCD_OBJS)
 
-obj-$(CONFIG_PINCTRL_LPI) += pinctrl_lpi_dlkm.o
-pinctrl_lpi_dlkm-y := $(PINCTRL_LPI_OBJS)
-
 obj-$(CONFIG_SOUNDWIRE) += swr_dlkm.o
 swr_dlkm-y := $(SWR_OBJS)
-
-obj-$(CONFIG_SND_EVENT) += snd_event_dlkm.o
-snd_event_dlkm-y := $(SND_EVENT_OBJS)
 
 obj-$(CONFIG_SOUNDWIRE_WCD_CTRL) += swr_ctrl_dlkm.o
 obj-$(CONFIG_SOUNDWIRE_MSTR_CTRL) += swr_ctrl_dlkm.o

@@ -5,7 +5,6 @@
 menuconfig SND_SOC
 	tristate "ALSA for SoC audio support"
 	select SND_PCM
-	select AC97_BUS if SND_SOC_AC97_BUS
 	select SND_JACK
 	select SND_TIMER
 	select SND_HWDEP
@@ -25,49 +24,11 @@ menuconfig SND_SOC
 
 if SND_SOC
 
-config SND_SOC_AC97_BUS
-	bool
-
-config SND_SOC_GENERIC_DMAENGINE_PCM
-	bool
-	select SND_DMAENGINE_PCM
-
 config SND_SOC_COMPRESS
 	tristate
 	select SND_COMPRESS_OFFLOAD
 
-# All the supported SoCs
-source "sound/soc/adi/Kconfig"
-source "sound/soc/amd/Kconfig"
-source "sound/soc/atmel/Kconfig"
-source "sound/soc/bcm/Kconfig"
-source "sound/soc/cirrus/Kconfig"
-source "sound/soc/davinci/Kconfig"
-source "sound/soc/dwc/Kconfig"
-source "sound/soc/fsl/Kconfig"
-source "sound/soc/hisilicon/Kconfig"
-source "sound/soc/jz4740/Kconfig"
-source "sound/soc/kirkwood/Kconfig"
-source "sound/soc/img/Kconfig"
-source "sound/soc/mediatek/Kconfig"
-source "sound/soc/mxs/Kconfig"
-source "sound/soc/pxa/Kconfig"
-source "sound/soc/qcom/Kconfig"
-source "sound/soc/rockchip/Kconfig"
-source "sound/soc/samsung/Kconfig"
-source "sound/soc/sh/Kconfig"
-source "sound/soc/sirf/Kconfig"
-source "sound/soc/sti/Kconfig"
-source "sound/soc/stm/Kconfig"
-source "sound/soc/sunxi/Kconfig"
-source "sound/soc/tegra/Kconfig"
-source "sound/soc/xtensa/Kconfig"
-source "sound/soc/zte/Kconfig"
-
 # Supported codecs
 source "sound/soc/codecs/Kconfig"
-
-# generic frame-work
-source "sound/soc/generic/Kconfig"
 
 endif	# SND_SOC

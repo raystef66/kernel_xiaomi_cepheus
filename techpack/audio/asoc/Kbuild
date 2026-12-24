@@ -47,50 +47,10 @@ COMMON_INC :=	-I$(AUDIO_ROOT)/$(COMMON_DIR)
 
 ############ ASoC Drivers ############
 
-
-# for SDM6xx sound card driver
-ifdef CONFIG_SND_SOC_SDM660
-	MACHINE_OBJS += sdm660-common.o
-endif
-
-ifdef CONFIG_SND_SOC_SDM670
-	MACHINE_OBJS += sdm660-common.o
-endif
-
-# for SDM6xx sound card driver
-ifdef CONFIG_SND_SOC_INT_CODEC
-	MACHINE_OBJS += sdm660-internal.o
-endif
-
-# for SDM6xx sound card driver
-ifdef CONFIG_SND_SOC_EXT_CODEC
-	MACHINE_OBJS += sdm660-external.o
-	MACHINE_OBJS += sdm660-ext-dai-links.o
-endif
-
-# for SDM845 sound card driver
-ifdef CONFIG_SND_SOC_MACHINE_SDM845
-	MACHINE_OBJS += sdm845.o
-endif
-
 # for SM8150 sound card driver
 ifdef CONFIG_SND_SOC_SM8150
 	MACHINE_OBJS += sm8150.o
 	MACHINE_OBJS += machine_815x_init.o
-endif
-
-# for SM6150 sound card driver
-ifdef CONFIG_SND_SOC_SM6150
-	MACHINE_OBJS += sm6150.o
-endif
-
-# for qcs405 sound card driver
-ifdef CONFIG_SND_SOC_QCS405
-	MACHINE_OBJS += qcs405.o
-endif
-
-ifdef CONFIG_SND_SOC_CPE
-	CPE_LSM_OBJS += msm-cpe-lsm.o
 endif
 
 ifdef CONFIG_SND_SOC_QDSP6V2
@@ -195,5 +155,3 @@ machine_dlkm-y := $(MACHINE_OBJS)
 obj-$(CONFIG_SND_SOC_INT_CODEC) += machine_dlkm.o
 machine_dlkm-y := $(MACHINE_OBJS)
 
-obj-$(CONFIG_SND_SOC_CPE) += cpe_lsm_dlkm.o
-cpe_lsm_dlkm-y := $(CPE_LSM_OBJS)

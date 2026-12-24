@@ -73,10 +73,6 @@ ifdef CONFIG_SND_SOC_WCD9XXX_V2
 	WCD9XXX_OBJS += audio-ext-clk-up.o
 endif
 
-ifdef CONFIG_SND_SOC_WCD9335
-	WCD9335_OBJS += wcd9335.o
-endif
-
 ifdef CONFIG_SND_SOC_MSM_STUB
 	STUB_OBJS += msm_stub.o
 endif
@@ -92,16 +88,8 @@ ifdef CONFIG_SND_SOC_WCD_MBHC_ADC
 	MBHC_OBJS += wcd-mbhc-adc.o
 endif
 
-ifdef CONFIG_SND_SOC_WCD_MBHC_LEGACY
-	MBHC_OBJS += wcd-mbhc-legacy.o
-endif
-
 ifdef CONFIG_SND_SOC_MSM_HDMI_CODEC_RX
 	HDMICODEC_OBJS += msm_hdmi_codec_rx.o
-endif
-
-ifdef CONFIG_SND_SOC_WCD_IRQ
-	CORE_OBJS += wcd-irq.o
 endif
 
 LINUX_INC +=	-Iinclude/linux
@@ -109,9 +97,7 @@ LINUX_INC +=	-Iinclude/linux
 INCS +=		$(COMMON_INC) \
 		$(UAPI_INC)
 
-
 EXTRA_CFLAGS += $(INCS)
-
 
 CDEFINES +=	-DANI_LITTLE_BYTE_ENDIAN \
 		-DANI_LITTLE_BIT_ENDIAN \
@@ -138,7 +124,6 @@ ifeq ($(call cc-option-yn, -Wheader-guard),y)
 EXTRA_CFLAGS += -Wheader-guard
 endif
 
-
 ifeq ($(KERNEL_BUILD), 0)
 KBUILD_EXTRA_SYMBOLS +=$(OUT)/obj/vendor/qcom/opensource/audio-kernel/dsp/Module.symvers
 KBUILD_EXTRA_SYMBOLS +=$(OUT)/obj/vendor/qcom/opensource/audio-kernel/soc/Module.symvers
@@ -146,10 +131,7 @@ endif
 
 ifeq ($(KERNEL_BUILD), 1)
 	obj-y	+= wcd934x/
-	obj-y	+= sdm660_cdc/
-	obj-y	+= msm_sdw/
 	obj-y	+= cs35l41/
-	obj-y	+= wcd937x/
 endif
 
 # Module information used by KBuild framework
@@ -158,9 +140,6 @@ wcd_core_dlkm-y := $(CORE_OBJS)
 
 obj-$(CONFIG_SND_SOC_WCD9XXX_V2) += wcd9xxx_dlkm.o
 wcd9xxx_dlkm-y := $(WCD9XXX_OBJS)
-
-obj-$(CONFIG_SND_SOC_WCD9335) += wcd9335_dlkm.o
-wcd9335_dlkm-y := $(WCD9335_OBJS)
 
 obj-$(CONFIG_SND_SOC_MSM_STUB) += stub_dlkm.o
 stub_dlkm-y := $(STUB_OBJS)

@@ -1,5 +1,0 @@
-# ALSA ARM drivers
-
-config SND_PXA2XX_LIB
-	tristate
-	select SND_DMAENGINE_PCM
