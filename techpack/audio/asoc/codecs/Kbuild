@@ -124,11 +124,6 @@ ifdef CONFIG_SND_SOC_WCD_SPI
 	SPI_OBJS += wcd-spi.o
 endif
 
-ifdef CONFIG_SND_SOC_WCD_CPE
-	WCD_CPE_OBJS += wcd_cpe_core.o
-	WCD_CPE_OBJS += wcd_cpe_services.o
-endif
-
 ifdef CONFIG_SND_SOC_WCD_MBHC
 	MBHC_OBJS += wcd-mbhc-v2.o
 endif
@@ -213,9 +208,6 @@ wcd9335_dlkm-y := $(WCD9335_OBJS)
 
 obj-$(CONFIG_SND_SOC_MSM_STUB) += stub_dlkm.o
 stub_dlkm-y := $(STUB_OBJS)
-
-obj-$(CONFIG_SND_SOC_WCD_CPE) += wcd_cpe_dlkm.o
-wcd_cpe_dlkm-y := $(WCD_CPE_OBJS)
 
 obj-$(CONFIG_SND_SOC_WCD_SPI) += wcd_spi_dlkm.o
 wcd_spi_dlkm-y := $(SPI_OBJS)
