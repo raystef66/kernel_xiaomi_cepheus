@@ -4,7 +4,5 @@
 # and the AV7110 DVB device driver
 #
 
-obj-$(CONFIG_TTPCI_EEPROM) += ttpci-eeprom.o
-
 ccflags-y += -Idrivers/media/dvb-core/ -Idrivers/media/dvb-frontends/
 ccflags-y += -Idrivers/media/tuners

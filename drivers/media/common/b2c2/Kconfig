@@ -1,7 +1,7 @@
 config DVB_B2C2_FLEXCOP
 	tristate
 	depends on DVB_CORE && I2C
-	depends on DVB_B2C2_FLEXCOP_PCI || DVB_B2C2_FLEXCOP_USB
+	depends on DVB_B2C2_FLEXCOP_USB
 	default y
 	select DVB_PLL if MEDIA_SUBDRV_AUTOSELECT
 	select DVB_STV0299 if MEDIA_SUBDRV_AUTOSELECT

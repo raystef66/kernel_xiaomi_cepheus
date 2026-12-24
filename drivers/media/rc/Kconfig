@@ -161,16 +161,6 @@ config RC_ATI_REMOTE
 	   To compile this driver as a module, choose M here: the module will be
 	   called ati_remote.
 
-config IR_HIX5HD2
-	tristate "Hisilicon hix5hd2 IR remote control"
-	depends on RC_CORE
-	help
-	   Say Y here if you want to use hisilicon hix5hd2 remote control.
-	   To compile this driver as a module, choose M here: the module will be
-	   called ir-hix5hd2.
-
-	   If you're not sure, select N here
-
 config IR_IMON
 	tristate "SoundGraph iMON Receiver and Display"
 	depends on USB_ARCH_HAS_HCD
@@ -194,28 +184,6 @@ config IR_MCEUSB
 
 	   To compile this driver as a module, choose M here: the
 	   module will be called mceusb.
-
-config IR_MESON
-	tristate "Amlogic Meson IR remote receiver"
-	depends on RC_CORE
-	depends on ARCH_MESON || COMPILE_TEST
-	---help---
-	   Say Y if you want to use the IR remote receiver available
-	   on Amlogic Meson SoCs.
-
-	   To compile this driver as a module, choose M here: the
-	   module will be called meson-ir.
-
-config IR_MTK
-	tristate "Mediatek IR remote receiver"
-	depends on RC_CORE
-	depends on ARCH_MEDIATEK || COMPILE_TEST
-	---help---
-	   Say Y if you want to use the IR remote receiver available
-	   on Mediatek SoCs.
-
-	   To compile this driver as a module, choose M here: the
-	   module will be called mtk-cir.
 
 config IR_REDRAT3
 	tristate "RedRat3 IR Transceiver"
@@ -296,18 +264,6 @@ config IR_TTUSBIR
 	   To compile this driver as a module, choose M here: the module will
 	   be called ttusbir.
 
-config IR_RX51
-	tristate "Nokia N900 IR transmitter diode"
-	depends on COMPILE_TEST && RC_CORE
-	---help---
-	   Say Y or M here if you want to enable support for the IR
-	   transmitter diode built in the Nokia N900 (RX51) device.
-
-	   The driver uses omap DM timers for generating the carrier
-	   wave and pulses.
-
-source "drivers/media/rc/img-ir/Kconfig"
-
 config RC_LOOPBACK
 	tristate "Remote Control Loopback Driver"
 	depends on RC_CORE
@@ -321,107 +277,6 @@ config RC_LOOPBACK
 	   To compile this driver as a module, choose M here: the module will
 	   be called rc_loopback.
 
-config IR_GPIO_CIR
-	tristate "GPIO IR remote control"
-	depends on RC_CORE
-	---help---
-	   Say Y if you want to use GPIO based IR Receiver.
-
-	   To compile this driver as a module, choose M here: the module will
-	   be called gpio-ir-recv.
-
-config IR_GPIO_TX
-	tristate "GPIO IR Bit Banging Transmitter"
-	depends on RC_CORE
-	depends on LIRC
-	---help---
-	   Say Y if you want to a GPIO based IR transmitter. This is a
-	   bit banging driver.
-
-	   To compile this driver as a module, choose M here: the module will
-	   be called gpio-ir-tx.
-
-config IR_PWM_TX
-	tristate "PWM IR transmitter"
-	depends on RC_CORE
-	depends on LIRC
-	depends on PWM
-	---help---
-	   Say Y if you want to use a PWM based IR transmitter. This is
-	   more power efficient than the bit banging gpio driver.
-
-	   To compile this driver as a module, choose M here: the module will
-	   be called pwm-ir-tx.
-
-config RC_ST
-	tristate "ST remote control receiver"
-	depends on RC_CORE
-	depends on COMPILE_TEST
-	---help---
-	   Say Y here if you want support for ST remote control driver
-	   which allows both IR and UHF RX.
-	   The driver passes raw pulse and space information to the LIRC decoder.
-
-	   If you're not sure, select N here.
-
-config IR_SUNXI
-	tristate "SUNXI IR remote control"
-	depends on RC_CORE
-	depends on ARCH_SUNXI || COMPILE_TEST
-	---help---
-	   Say Y if you want to use sunXi internal IR Controller
-
-	   To compile this driver as a module, choose M here: the module will
-	   be called sunxi-ir.
-
-config IR_SERIAL
-	tristate "Homebrew Serial Port Receiver"
-	depends on RC_CORE
-	---help---
-	   Say Y if you want to use Homebrew Serial Port Receivers and
-	   Transceivers.
-
-	   To compile this driver as a module, choose M here: the module will
-	   be called serial-ir.
-
-config IR_SERIAL_TRANSMITTER
-	bool "Serial Port Transmitter"
-	default y
-	depends on IR_SERIAL
-	---help---
-	   Serial Port Transmitter support
-
-config IR_SIR
-        tristate "Built-in SIR IrDA port"
-        depends on RC_CORE
-        ---help---
-	   Say Y if you want to use a IrDA SIR port Transceivers.
-
-	   To compile this driver as a module, choose M here: the module will
-	   be called sir-ir.
-
-config IR_ZX
-	tristate "ZTE ZX IR remote control"
-	depends on RC_CORE
-	depends on ARCH_ZX || COMPILE_TEST
-	---help---
-	   Say Y if you want to use the IR remote control available
-	   on ZTE ZX family SoCs.
-
-	   To compile this driver as a module, choose M here: the
-	   module will be called zx-irdec.
-
 endif #RC_DEVICES
-
-config IR_MSM_GENI
-	tristate "MSM GENI IR Controller"
-	depends on RC_CORE
-	default n
-	---help---
-	   Say Y here to enable support for integrated infrared module
-	   for MSM family processors.
-
-	   To compile this driver as a module, choose M here: the
-	   module will be called msm-geni-ir.
 
 endif #RC_CORE

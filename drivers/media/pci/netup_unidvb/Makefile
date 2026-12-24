@@ -1,4 +1,0 @@
-# SPDX-License-Identifier: GPL-2.0
-
-ccflags-y += -Idrivers/media/dvb-core
-ccflags-y += -Idrivers/media/dvb-frontends
