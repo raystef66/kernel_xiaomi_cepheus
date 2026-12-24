@@ -20,12 +20,6 @@ menuconfig TIPC
 
 	  If in doubt, say N.
 
-config TIPC_MEDIA_IB
-	bool "InfiniBand media type support"
-	depends on TIPC && INFINIBAND_IPOIB
-	help
-	  Saying Y here will enable support for running TIPC on
-	  IP-over-InfiniBand devices.
 config TIPC_MEDIA_UDP
 	bool "IP/UDP media type support"
 	depends on TIPC

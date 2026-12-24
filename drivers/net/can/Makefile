@@ -13,19 +13,6 @@ can-dev-y			+= rx-offload.o
 
 can-dev-$(CONFIG_CAN_LEDS)	+= led.o
 
-obj-y				+= rcar/
-obj-y				+= spi/
 obj-y				+= usb/
-obj-y				+= softing/
-
-obj-$(CONFIG_CAN_AT91)		+= at91_can.o
-obj-$(CONFIG_CAN_CC770)		+= cc770/
-obj-$(CONFIG_CAN_C_CAN)		+= c_can/
-obj-$(CONFIG_CAN_GRCAN)		+= grcan.o
-obj-$(CONFIG_CAN_IFI_CANFD)	+= ifi_canfd/
-obj-$(CONFIG_CAN_M_CAN)		+= m_can/
-obj-$(CONFIG_CAN_SJA1000)	+= sja1000/
-obj-$(CONFIG_CAN_SUN4I)		+= sun4i_can.o
-obj-$(CONFIG_CAN_XILINXCAN)	+= xilinx_can.o
 
 subdir-ccflags-$(CONFIG_CAN_DEBUG_DEVICES) += -DDEBUG

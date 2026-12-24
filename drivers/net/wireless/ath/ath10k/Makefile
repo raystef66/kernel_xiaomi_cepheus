@@ -24,9 +24,6 @@ ath10k_core-$(CONFIG_PM) += wow.o
 ath10k_core-$(CONFIG_DEV_COREDUMP) += coredump.o
 ath10k_core-$(CONFIG_ATH10K_CE) += ce.o
 
-obj-$(CONFIG_ATH10K_SDIO) += ath10k_sdio.o
-ath10k_sdio-y += sdio.o
-
 obj-$(CONFIG_ATH10K_USB) += ath10k_usb.o
 ath10k_usb-y += usb.o
 

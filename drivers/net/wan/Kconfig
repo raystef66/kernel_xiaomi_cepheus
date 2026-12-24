@@ -94,18 +94,6 @@ config HDLC_X25
 comment "X.25/LAPB support is disabled"
 	depends on HDLC && (LAPB!=m || HDLC!=m) && LAPB!=y
 
-config SLIC_DS26522
-	tristate "Slic Maxim ds26522 card support"
-	depends on SPI
-	depends on ARCH_LAYERSCAPE || COMPILE_TEST
-	select BITREVERSE
-	help
-	  This module initializes and configures the slic maxim card
-	  in T1 or E1 mode.
-
-	  To compile this driver as a module, choose M here: the
-	  module will be called slic_ds26522.
-
 config DLCI
 	tristate "Frame Relay DLCI support"
 	---help---

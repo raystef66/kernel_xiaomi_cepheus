@@ -12,5 +12,4 @@ tipc-y	+= addr.o bcast.o bearer.o \
 	   server.o socket.o
 
 tipc-$(CONFIG_TIPC_MEDIA_UDP)	+= udp_media.o
-tipc-$(CONFIG_TIPC_MEDIA_IB)	+= ib_media.o
 tipc-$(CONFIG_SYSCTL)		+= sysctl.o

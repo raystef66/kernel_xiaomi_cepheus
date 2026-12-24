@@ -11,9 +11,6 @@ rtlwifi-objs	:=		\
 		regd.o		\
 		stats.o
 
-rtl8192c_common-objs +=		\
-
-
 obj-$(CONFIG_RTLWIFI_USB)	+= rtl_usb.o
 rtl_usb-objs	:=		usb.o
 

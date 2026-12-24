@@ -1817,13 +1817,6 @@ HIF_CE_OBJS +=  $(WLAN_COMMON_ROOT)/$(HIF_CE_DIR)/ce_bmi.o
 endif
 
 ifeq ($(CONFIG_LITHIUM), y)
-ifeq ($(CONFIG_CNSS_QCA6290), y)
-HIF_CE_OBJS +=  $(WLAN_COMMON_ROOT)/$(HIF_DIR)/src/qca6290def.o
-endif
-
-ifeq ($(CONFIG_CNSS_QCA6390), y)
-HIF_CE_OBJS +=  $(WLAN_COMMON_ROOT)/$(HIF_DIR)/src/qca6390def.o
-endif
 
 ifeq ($(CONFIG_CNSS_QCA6490), y)
 HIF_CE_OBJS +=  $(WLAN_COMMON_ROOT)/$(HIF_DIR)/src/qca6490def.o
@@ -1922,13 +1915,7 @@ ifeq ($(CONFIG_RX_FISA), y)
 DP_OBJS += $(WLAN_COMMON_ROOT)/$(HAL_DIR)/wifi3.0/hal_rx_flow.o
 endif
 
-ifeq ($(CONFIG_CNSS_QCA6290), y)
-HAL_INC += -I$(WLAN_COMMON_INC)/$(HAL_DIR)/wifi3.0/qca6290
-HAL_OBJS += $(WLAN_COMMON_ROOT)/$(HAL_DIR)/wifi3.0/qca6290/hal_6290.o
-else ifeq ($(CONFIG_CNSS_QCA6390), y)
-HAL_INC += -I$(WLAN_COMMON_INC)/$(HAL_DIR)/wifi3.0/qca6390
-HAL_OBJS += $(WLAN_COMMON_ROOT)/$(HAL_DIR)/wifi3.0/qca6390/hal_6390.o
-else ifeq ($(CONFIG_CNSS_QCA6490), y)
+ifeq ($(CONFIG_CNSS_QCA6490), y)
 HAL_INC += -I$(WLAN_COMMON_INC)/$(HAL_DIR)/wifi3.0/qca6490
 HAL_OBJS += $(WLAN_COMMON_ROOT)/$(HAL_DIR)/wifi3.0/qca6490/hal_6490.o
 else ifeq ($(CONFIG_CNSS_QCA6750), y)
@@ -2026,18 +2013,6 @@ PLD_OBJS +=	$(PLD_SRC_DIR)/pld_usb.o
 endif
 
 TARGET_INC := 	-I$(WLAN_FW_API)/fw
-
-ifeq ($(CONFIG_CNSS_QCA6290), y)
-ifeq ($(CONFIG_QCA6290_11AX), y)
-TARGET_INC +=	-I$(WLAN_FW_API)/hw/qca6290/11ax/v2
-else
-TARGET_INC +=	-I$(WLAN_FW_API)/hw/qca6290/v2
-endif
-endif
-
-ifeq ($(CONFIG_CNSS_QCA6390), y)
-TARGET_INC +=	-I$(WLAN_FW_API)/hw/qca6390/v1
-endif
 
 ifeq ($(CONFIG_CNSS_QCA6490), y)
 TARGET_INC +=	-I$(WLAN_FW_API)/hw/qca6490/v1

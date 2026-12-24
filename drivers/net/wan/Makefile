@@ -18,7 +18,3 @@ obj-$(CONFIG_X25_ASY)		+= x25_asy.o
 
 obj-$(CONFIG_DLCI)		+= dlci.o 
 obj-$(CONFIG_LAPBETHER)		+= lapbether.o
-obj-$(CONFIG_SLIC_DS26522)	+= slic_ds26522.o
-
-clean-files := wanxlfw.inc
-$(obj)/wanxl.o:	$(obj)/wanxlfw.inc

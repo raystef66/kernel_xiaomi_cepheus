@@ -58,6 +58,5 @@ source "drivers/net/wireless/ath/carl9170/Kconfig"
 source "drivers/net/wireless/ath/ath6kl/Kconfig"
 source "drivers/net/wireless/ath/ar5523/Kconfig"
 source "drivers/net/wireless/ath/ath10k/Kconfig"
-source "drivers/net/wireless/ath/wcn36xx/Kconfig"
 
 endif

@@ -205,7 +205,6 @@ source "net/atm/Kconfig"
 source "net/l2tp/Kconfig"
 source "net/802/Kconfig"
 source "net/bridge/Kconfig"
-source "net/dsa/Kconfig"
 source "net/8021q/Kconfig"
 source "net/llc/Kconfig"
 source "net/ipx/Kconfig"
@@ -229,7 +228,6 @@ source "net/hsr/Kconfig"
 source "net/switchdev/Kconfig"
 source "net/l3mdev/Kconfig"
 source "net/qrtr/Kconfig"
-source "net/ncsi/Kconfig"
 source "net/rmnet_data/Kconfig"
 source "net/rmnet_usb/Kconfig"
 
@@ -387,7 +385,6 @@ config FIB_RULES
 
 menuconfig WIRELESS
 	bool "Wireless"
-	depends on !S390
 	default y
 
 if WIRELESS
@@ -396,8 +393,6 @@ source "net/wireless/Kconfig"
 source "net/mac80211/Kconfig"
 
 endif # WIRELESS
-
-source "net/wimax/Kconfig"
 
 source "net/rfkill/Kconfig"
 source "net/9p/Kconfig"

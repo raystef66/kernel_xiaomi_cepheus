@@ -746,15 +746,6 @@ config QCOM_AOP_DDRSS_COMMANDS
 	  This driver allows messages to be sent to the AOP to affect the DDRSS
 	  behavior.
 
-config MSM_BAM_DMUX
-	bool "BAM Data Mux Driver"
-	depends on SPS
-	help
-	  Support Muxed Data Channels over BAM interface.
-	  BAM has a limited number of pipes.  This driver
-	  provides a means to support more logical channels
-	  via muxing than BAM could without muxing.
-
 config QCOM_SOC_INFO
 	bool "Chip information for QTI SoCs"
 	depends on SOC_BUS

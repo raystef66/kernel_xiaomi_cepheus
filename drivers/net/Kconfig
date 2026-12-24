@@ -327,15 +327,9 @@ config NET_VRF
 
 endif # NET_CORE
 
-source "drivers/net/caif/Kconfig"
-
-source "drivers/net/dsa/Kconfig"
-
 source "drivers/net/ethernet/Kconfig"
 
 source "drivers/net/phy/Kconfig"
-
-source "drivers/net/plip/Kconfig"
 
 source "drivers/net/ppp/Kconfig"
 
@@ -344,8 +338,6 @@ source "drivers/net/slip/Kconfig"
 source "drivers/net/usb/Kconfig"
 
 source "drivers/net/wireless/Kconfig"
-
-source "drivers/net/wimax/Kconfig"
 
 source "drivers/net/wan/Kconfig"
 

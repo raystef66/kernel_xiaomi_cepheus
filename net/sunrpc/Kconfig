@@ -47,18 +47,3 @@ config SUNRPC_DEBUG
 	  but makes troubleshooting NFS issues significantly harder.
 
 	  If unsure, say Y.
-
-config SUNRPC_XPRT_RDMA
-	tristate "RPC-over-RDMA transport"
-	depends on SUNRPC && INFINIBAND && INFINIBAND_ADDR_TRANS
-	default SUNRPC && INFINIBAND
-	select SG_POOL
-	help
-	  This option allows the NFS client and server to use RDMA
-	  transports (InfiniBand, iWARP, or RoCE).
-
-	  To compile this support as a module, choose M. The module
-	  will be called rpcrdma.ko.
-
-	  If unsure, or you know there is no RDMA capability on your
-	  hardware platform, say N.

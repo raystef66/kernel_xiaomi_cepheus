@@ -11,68 +11,6 @@ menuconfig ETHERNET
 
 if ETHERNET
 
-source "drivers/net/ethernet/alacritech/Kconfig"
-source "drivers/net/ethernet/allwinner/Kconfig"
-source "drivers/net/ethernet/altera/Kconfig"
-source "drivers/net/ethernet/amazon/Kconfig"
-source "drivers/net/ethernet/amd/Kconfig"
-source "drivers/net/ethernet/apm/Kconfig"
-source "drivers/net/ethernet/aquantia/Kconfig"
-source "drivers/net/ethernet/arc/Kconfig"
-source "drivers/net/ethernet/aurora/Kconfig"
-source "drivers/net/ethernet/cadence/Kconfig"
-source "drivers/net/ethernet/broadcom/Kconfig"
-source "drivers/net/ethernet/calxeda/Kconfig"
-source "drivers/net/ethernet/qcom/Kconfig"
-
-config DNET
-	tristate "Dave ethernet support (DNET)"
-	depends on HAS_IOMEM
-	select PHYLIB
-	---help---
-	  The Dave ethernet interface (DNET) is found on Qong Board FPGA.
-	  Say Y to include support for the DNET chip.
-
-	  To compile this driver as a module, choose M here: the module
-	  will be called dnet.
-
-source "drivers/net/ethernet/ezchip/Kconfig"
-source "drivers/net/ethernet/freescale/Kconfig"
-source "drivers/net/ethernet/hisilicon/Kconfig"
-source "drivers/net/ethernet/huawei/Kconfig"
-source "drivers/net/ethernet/ibm/Kconfig"
-source "drivers/net/ethernet/intel/Kconfig"
-source "drivers/net/ethernet/i825xx/Kconfig"
-
-source "drivers/net/ethernet/marvell/Kconfig"
-source "drivers/net/ethernet/mediatek/Kconfig"
-source "drivers/net/ethernet/mellanox/Kconfig"
-source "drivers/net/ethernet/micrel/Kconfig"
-source "drivers/net/ethernet/microchip/Kconfig"
-
-source "drivers/net/ethernet/natsemi/Kconfig"
-source "drivers/net/ethernet/netronome/Kconfig"
-source "drivers/net/ethernet/8390/Kconfig"
-
-config ETHOC
-	tristate "OpenCores 10/100 Mbps Ethernet MAC support"
-	depends on HAS_IOMEM && HAS_DMA
-	select MII
-	select PHYLIB
-	select CRC32
-	select BITREVERSE
-	---help---
-	  Say Y here if you want to use the OpenCores 10/100 Mbps Ethernet MAC.
-
 source "drivers/net/ethernet/qualcomm/Kconfig"
-source "drivers/net/ethernet/renesas/Kconfig"
-source "drivers/net/ethernet/rocker/Kconfig"
-source "drivers/net/ethernet/samsung/Kconfig"
-source "drivers/net/ethernet/seeq/Kconfig"
-source "drivers/net/ethernet/smsc/Kconfig"
-source "drivers/net/ethernet/stmicro/Kconfig"
-source "drivers/net/ethernet/via/Kconfig"
-source "drivers/net/ethernet/wiznet/Kconfig"
-source "drivers/net/ethernet/synopsys/Kconfig"
 
 endif # ETHERNET

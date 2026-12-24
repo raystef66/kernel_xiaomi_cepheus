@@ -11,8 +11,6 @@ config WLAN_VENDOR_BROADCOM
 
 if WLAN_VENDOR_BROADCOM
 
-source "drivers/net/wireless/broadcom/b43/Kconfig"
-source "drivers/net/wireless/broadcom/b43legacy/Kconfig"
 source "drivers/net/wireless/broadcom/brcm80211/Kconfig"
 
 endif # WLAN_VENDOR_BROADCOM
