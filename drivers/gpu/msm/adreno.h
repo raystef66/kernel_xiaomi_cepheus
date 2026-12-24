@@ -57,8 +57,13 @@
 #define ADRENO_CHIPID_MINOR(_id) (((_id) >> 8) & 0xFF)
 #define ADRENO_CHIPID_PATCH(_id) ((_id) & 0xFF)
 
-/* ADRENO_GPUREV - Return the GPU ID for the given adreno_device */
-#define ADRENO_GPUREV(_a) ((_a)->gpucore->gpurev)
+/*
+ * ADRENO_GPUREV - Return the GPU ID for the given adreno_device
+ *
+ * This kernel only runs on the Adreno 640. The ID is a constant, so that the
+ * compiler can drop the code for all other GPUs.
+ */
+#define ADRENO_GPUREV(_a) ((void)(_a), ADRENO_REV_A640)
 
 /*
  * ADRENO_FEATURE - return true if the specified feature is supported by the GPU
