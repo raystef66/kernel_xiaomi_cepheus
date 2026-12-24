@@ -8,11 +8,6 @@ config REGMAP
 	select IRQ_DOMAIN if REGMAP_IRQ
 	bool
 
-config REGCACHE_COMPRESSED
-	select LZO_COMPRESS
-	select LZO_DECOMPRESS
-	bool
-
 config REGMAP_AC97
 	tristate
 

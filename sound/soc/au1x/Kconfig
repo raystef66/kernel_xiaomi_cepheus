@@ -34,10 +34,6 @@ config SND_SOC_AU1XAC97C
 	select SND_AC97_CODEC
 	select SND_SOC_AC97_BUS
 
-config SND_SOC_AU1XI2SC
-	tristate
-
-
 ##
 ## Boards
 ##

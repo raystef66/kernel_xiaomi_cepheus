@@ -1332,9 +1332,6 @@ config MFD_TPS65086
 	  additional drivers must be enabled in order to use the
 	  functionality of the device.
 
-config TPS65911_COMPARATOR
-	tristate
-
 config MFD_TPS65090
 	bool "TI TPS65090 Power Management chips"
 	depends on I2C=y

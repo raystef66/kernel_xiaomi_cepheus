@@ -15,45 +15,20 @@ ifeq ($(KERNEL_BUILD), 1)
 endif
 
 ifeq ($(KERNEL_BUILD), 0)
-	ifeq ($(CONFIG_ARCH_ATOLL), y)
-                include $(AUDIO_ROOT)/4.0/config/atollauto.conf
-                export
-                INCS    +=  -include $(AUDIO_ROOT)/4.0/config/atollautoconf.h
-        endif
         ifeq ($(CONFIG_ARCH_TRINKET), y)
                 include $(AUDIO_ROOT)/config/sm6150auto.conf
                 export
                 INCS    +=  -include $(AUDIO_ROOT)/config/sm6150autoconf.h
         endif
-	ifeq ($(CONFIG_ARCH_KONA), y)
-		include $(AUDIO_ROOT)/config/konaauto.conf
-		INCS    +=  -include $(AUDIO_ROOT)/config/konaautoconf.h
-	endif
-	ifeq ($(CONFIG_ARCH_LITO), y)
-		include $(AUDIO_ROOT)/config/litoauto.conf
-		export
-		INCS    +=  -include $(AUDIO_ROOT)/config/litoautoconf.h
-	endif
 	ifeq ($(CONFIG_ARCH_SM8150), y)
-		ifdef CONFIG_SND_SOC_SA8155
-			include $(AUDIO_ROOT)/config/sa8155auto.conf
-			export
-			INCS    +=  -include $(AUDIO_ROOT)/config/sa8155autoconf.h
-		else
 			include $(AUDIO_ROOT)/config/sm8150auto.conf
 			export
 			INCS    +=  -include $(AUDIO_ROOT)/config/sm8150autoconf.h
-		endif
 	endif
 	ifeq ($(CONFIG_ARCH_QCS405), y)
 		include $(AUDIO_ROOT)/config/qcs405auto.conf
 		export
 		INCS    +=  -include $(AUDIO_ROOT)/config/qcs405autoconf.h
-	endif
-	ifeq ($(CONFIG_ARCH_SDMSHRIKE), y)
-		include $(AUDIO_ROOT)/config/sm8150auto.conf
-		export
-		INCS    +=  -include $(AUDIO_ROOT)/config/sm8150autoconf.h
 	endif
 	ifeq ($(CONFIG_QTI_GVM), y)
 		include $(AUDIO_ROOT)/config/gvmauto.conf
@@ -86,24 +61,11 @@ UAPI_INC :=	-I$(AUDIO_ROOT)/include/$(UAPI_DIR)
 COMMON_DIR :=	include
 COMMON_INC :=	-I$(AUDIO_ROOT)/$(COMMON_DIR)
 
-ifeq ($(CONFIG_ARCH_ATOLL), y)
-		UAPI_DIR :=	uapi
-		UAPI_INC :=	-I$(AUDIO_ROOT)/4.0/include/$(UAPI_DIR)
-		COMMON_DIR :=	include
-		COMMON_INC :=	-I$(AUDIO_ROOT)/4.0/$(COMMON_DIR)
-endif
-
 ############ IPC ############
 
 ifdef CONFIG_MSM_QDSP6_APRV2_RPMSG
 APRV_GLINK += apr.o
 APRV_GLINK += apr_v2.o
-APRV_GLINK += apr_tal_rpmsg.o
-endif
-
-ifdef CONFIG_MSM_QDSP6_APRV3_RPMSG
-APRV_GLINK += apr.o
-APRV_GLINK += apr_v3.o
 APRV_GLINK += apr_tal_rpmsg.o
 endif
 
@@ -137,11 +99,7 @@ CDEFINES +=	-DANI_LITTLE_BYTE_ENDIAN \
 KBUILD_CPPFLAGS += $(CDEFINES)
 
 ifeq ($(KERNEL_BUILD), 0)
-	ifeq ($(CONFIG_ARCH_ATOLL), y)
-		KBUILD_EXTRA_SYMBOLS +=$(OUT)/obj/vendor/qcom/opensource/audio-kernel/4.0/dsp/Module.symvers
-	else
 		KBUILD_EXTRA_SYMBOLS +=$(OUT)/obj/vendor/qcom/opensource/audio-kernel/dsp/Module.symvers
-	endif
 
 endif
 
@@ -168,13 +126,8 @@ CHIP_NAME ?= $(MODNAME)
 CDEFINES += -DMULTI_IF_NAME=\"$(CHIP_NAME)\"
 endif
 
-ifeq ($(CONFIG_SND_SOC_GCOV), y)
-GCOV_PROFILE := y
-endif
-
 # Module information used by KBuild framework
 obj-$(CONFIG_MSM_QDSP6_APRV2_RPMSG) += apr_dlkm.o
-obj-$(CONFIG_MSM_QDSP6_APRV3_RPMSG) += apr_dlkm.o
 obj-$(CONFIG_MSM_QDSP6_APRV2_VM) += apr_dlkm.o
 apr_dlkm-y := $(APRV_GLINK)
 

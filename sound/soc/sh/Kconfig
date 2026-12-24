@@ -7,7 +7,6 @@ config SND_SOC_PCM_SH7760
 	help
 	  Enable this option for SH7760 AC97/I2S audio support.
 
-
 ##
 ## Audio unit modules
 ##
@@ -16,9 +15,6 @@ config SND_SOC_SH4_HAC
 	tristate
 	select AC97_BUS
 	select SND_SOC_AC97_BUS
-
-config SND_SOC_SH4_SSI
-	tristate
 
 config SND_SOC_SH4_FSI
 	tristate "SH4 FSI support"

@@ -1454,7 +1454,6 @@ config RTC_DRV_VT8500
 	  If you say Y here you will get access to the real time clock
 	  built into your VIA VT8500 SoC or its relatives.
 
-
 config RTC_DRV_SUN4V
 	bool "SUN4V Hypervisor RTC"
 	depends on SPARC64
@@ -1543,7 +1542,6 @@ config RTC_DRV_COH901331
 
 	  This driver can also be built as a module. If so, the module
 	  will be called "rtc-coh901331".
-
 
 config RTC_DRV_STMP
 	tristate "Freescale STMP3xxx/i.MX23/i.MX28 RTC"
@@ -1779,8 +1777,7 @@ config RTC_DRV_CPCAP
 
 config RTC_DRV_RTD119X
 	bool "Realtek RTD129x RTC"
-	depends on ARCH_REALTEK || COMPILE_TEST
-	default ARCH_REALTEK
+	depends on COMPILE_TEST
 	help
 	  If you say yes here, you get support for the RTD1295 SoC
 	  Real Time Clock.

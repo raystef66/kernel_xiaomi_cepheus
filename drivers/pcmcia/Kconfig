@@ -272,7 +272,6 @@ config BFIN_CFPCMCIA
 	help
 	  Say Y here to support the CompactFlash PCMCIA driver for Blackfin.
 
-
 config AT91_CF
 	tristate "AT91 CompactFlash Controller"
 	depends on PCI
@@ -289,9 +288,6 @@ config ELECTRA_CF
 	  PA Semi Electra eval board.
 
 config PCCARD_NONSTATIC
-	bool
-
-config PCCARD_IODYN
 	bool
 
 endif	# PCCARD
