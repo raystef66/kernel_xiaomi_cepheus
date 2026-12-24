@@ -274,6 +274,7 @@ struct fts_ts_info {
 	struct work_struct suspend_work;
 	struct work_struct resume_work;
 	struct work_struct mode_handler_work;
+	struct delayed_work fod_check_work;
 	struct work_struct cmd_update_work;
 	struct work_struct sleep_work;
 	struct workqueue_struct *event_wq;
@@ -357,6 +358,7 @@ struct fts_ts_info {
 	bool fod_coordinate_update;
 	bool fod_status_set;
 	bool fod_pressed;
+	bool fod_seen;	/* touch reported since the last resume */
 	bool p_sensor_changed;
 	bool p_sensor_switch;
 	bool palm_sensor_changed;
@@ -385,6 +387,7 @@ extern int fts_proc_remove(void);
 #define FOD_LX 420
 #define FOD_LY 1885
 #define FOD_SIDE 242
+#define FOD_CHECK_DELAY 100	/* ms after the resume */
 bool fts_is_infod(void);
 void fts_get_pointer(int *touch_flag, int *x, int *y);
 #endif

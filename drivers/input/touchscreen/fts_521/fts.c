@@ -173,6 +173,14 @@ void release_all_touches(struct fts_ts_info *info)
 		input_mt_report_slot_state(info->input_dev, type, 0);
 		input_report_abs(info->input_dev, ABS_MT_TRACKING_ID, -1);
 	}
+#ifdef CONFIG_FTS_FOD_AREA_REPORT
+	if (info->fod_pressed) {
+		input_report_key(info->input_dev, BTN_INFO, 0);
+		input_report_key(info->input_dev, KEY_INFO, 0);
+		input_report_key(info->input_dev, BTN_TOUCH, 0);
+		input_report_key(info->input_dev, BTN_TOOL_FINGER, 0);
+	}
+#endif
 	input_sync(info->input_dev);
 	info->touch_id = 0;
 	info->touch_skip = 0;
@@ -181,6 +189,15 @@ void release_all_touches(struct fts_ts_info *info)
 	info->fod_y = 0;
 #ifdef STYLUS_MODE
 	info->stylus_id = 0;
+#endif
+#ifdef CONFIG_FTS_FOD_AREA_REPORT
+	if (info->fod_pressed) {
+		info->fod_pressed = false;
+		info->fod_overlap = 0;
+		info->fod_coordinate_update = false;
+		/* The fingerprint service waits for this to see the finger go */
+		sysfs_notify(&info->fts_touch_dev->kobj, NULL, "fod_state");
+	}
 #endif
 }
 
@@ -3125,6 +3142,7 @@ static void fts_enter_pointer_event_handler(struct fts_ts_info *info,
 		logError(1, "%s %s sensor sleep, skip touch down event\n", tag, __func__);
 		return;
 	}
+	info->fod_seen = true;
 	touchType = event[1] & 0x0F;
 	touchId = (event[1] & 0xF0) >> 4;
 
@@ -4840,6 +4858,31 @@ static void fts_mode_handler_work(struct work_struct *work)
 	fts_mode_handler(info, 0);
 }
 
+#ifdef CONFIG_FTS_FOD_AREA_REPORT
+/**
+ * Check that the finger that woke the phone is still on the fingerprint sensor.
+ * The resume restarts the scan without a reset then, and the controller reports
+ * a finger that is still there again after 9 to 15 ms. If it reported nothing,
+ * the finger left while the scan was off, and its release will never come.
+ */
+static void fts_fod_check_work(struct work_struct *work)
+{
+	struct fts_ts_info *info;
+
+	info = container_of(to_delayed_work(work), struct fts_ts_info,
+			    fod_check_work);
+
+	disable_irq(info->client->irq);
+	if (!info->sensor_sleep && info->fod_pressed && !info->fod_seen) {
+		logError(1, "%s %s: finger left the sensor during resume\n",
+			 tag, __func__);
+		release_all_touches(info);
+		info->sleep_finger = 0;
+	}
+	enable_irq(info->client->irq);
+}
+#endif
+
 /**
  * Resume work function which perform a system reset, clean all the touches from the linux input system and prepare the ground for enabling the sensing
  */
@@ -4862,11 +4905,17 @@ static void fts_resume_work(struct work_struct *work)
 	}
 #endif
 	info->fod_status_set = false;
+	info->fod_seen = false;
 	fts_mode_handler(info, 0);
 	info->sensor_sleep = false;
 	info->sleep_finger = 0;
 
 	fts_enableInterrupt();
+#ifdef CONFIG_FTS_FOD_AREA_REPORT
+	if (info->fod_pressed)
+		mod_delayed_work(info->event_wq, &info->fod_check_work,
+				 msecs_to_jiffies(FOD_CHECK_DELAY));
+#endif
 }
 
 /**
@@ -4877,6 +4926,9 @@ static void fts_suspend_work(struct work_struct *work)
 	struct fts_ts_info *info;
 
 	info = container_of(work, struct fts_ts_info, suspend_work);
+#ifdef CONFIG_FTS_FOD_AREA_REPORT
+	cancel_delayed_work(&info->fod_check_work);
+#endif
 #ifdef CONFIG_SECURE_TOUCH
 	fts_secure_stop(info, true);
 #endif
@@ -6102,6 +6154,9 @@ static int fts_probe(struct spi_device *client)
 	INIT_WORK(&info->suspend_work, fts_suspend_work);
 	INIT_WORK(&info->sleep_work, fts_ts_sleep_work);
 	INIT_WORK(&info->mode_handler_work, fts_mode_handler_work);
+#ifdef CONFIG_FTS_FOD_AREA_REPORT
+	INIT_DELAYED_WORK(&info->fod_check_work, fts_fod_check_work);
+#endif
 	init_completion(&info->tp_reset_completion);
 	logError(0, "%s SET Input Device Property: \n", tag);
 	info->dev = &info->client->dev;
@@ -6477,6 +6532,9 @@ static int fts_remove(struct spi_device *client)
 	fts_interrupt_uninstall(info);
 #ifdef CONFIG_DRM
 	msm_drm_unregister_client(&info->notifier);
+#endif
+#ifdef CONFIG_FTS_FOD_AREA_REPORT
+	cancel_delayed_work_sync(&info->fod_check_work);
 #endif
 
 	/* unregister the device */
