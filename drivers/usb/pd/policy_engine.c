@@ -1062,8 +1062,9 @@ static int pd_eval_src_caps(struct usbpd *pd)
 
 			if (pps_min_power < max_volt * max_curr || pps_min_power == 0) {
 				pps_min_power = max_volt * max_curr;
-				if (pps_min_power < USBPD_WEAK_PPS_POWER)
-					pd->pps_weak_limit = true;
+				/* the strongest PPS profile decides */
+				pd->pps_weak_limit =
+					pps_min_power < USBPD_WEAK_PPS_POWER;
 			}
 		}
 		usbpd_info(&pd->dev, "%s max_volt:%d,min_volt:%d,max_curr:%d\n",
