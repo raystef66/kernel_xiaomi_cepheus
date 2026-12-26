@@ -17,6 +17,32 @@ export CROSS_COMPILE=aarch64-linux-gnu-
 export ARCH=arm64
 export USE_CCACHE=1
 
+# KernelSU-Next at the pinned commit, plus the patches from this folder. The
+# patches are not part of the commit, so check that the right ones are in.
+KSU_REPO=https://github.com/KernelSU-Next/KernelSU-Next.git
+KSU_COMMIT=$(git rev-parse HEAD:KernelSU-Next) || exit 1
+KSU_SUSFS_PATCH=$PWD/KernelSU-Next-susfs-2.4.0-uapi5.patch
+KSU_LOGS_PATCH=$PWD/KernelSU-Next-quiet-logs.patch
+
+if [ ! -e KernelSU-Next/.git ]; then
+        git clone -b legacy $KSU_REPO KernelSU-Next || exit 1
+fi
+
+if [ "$(git -C KernelSU-Next rev-parse HEAD)" != "$KSU_COMMIT" ] ||
+   ! git -C KernelSU-Next apply -R --check "$KSU_LOGS_PATCH" "$KSU_SUSFS_PATCH" 2>/dev/null; then
+        echo "**** Patching KernelSU-Next ****"
+        # Local changes, for example older patches, are kept in git stash
+        git -C KernelSU-Next stash push -u -m "before build.sh patched it" || exit 1
+        git -C KernelSU-Next cat-file -e "$KSU_COMMIT^{commit}" 2>/dev/null ||
+                git -C KernelSU-Next fetch $KSU_REPO legacy || exit 1
+        git -C KernelSU-Next checkout -q --detach "$KSU_COMMIT" || exit 1
+        git -C KernelSU-Next apply --whitespace=nowarn "$KSU_SUSFS_PATCH" "$KSU_LOGS_PATCH" || exit 1
+fi
+
+# The patches bring KernelSU-Next to this version, the commit count doesn't show it
+export KSU_VERSION_OVERRIDE=33322
+export KSU_VERSION_TAG_OVERRIDE=v3.4.2-legacy-susfs
+
 # Speed up build process
 MAKE="./makeparallel"
 
