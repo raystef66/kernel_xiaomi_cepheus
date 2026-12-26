@@ -430,6 +430,12 @@ static void input_handle_event(struct input_dev *dev,
 		dev->vals[dev->num_vals++] = input_value_sync;
 		input_pass_values(dev, dev->vals, dev->num_vals);
 		dev->num_vals = 0;
+		/*
+		 * This ends a packet too, so reset the timestamp as above.
+		 * Force feedback events never come with a SYN_REPORT, so this
+		 * is the only flush that the device of a vibrator ever gets.
+		 */
+		dev->timestamp[INPUT_CLK_MONO] = ktime_set(0, 0);
 	}
 
 }
