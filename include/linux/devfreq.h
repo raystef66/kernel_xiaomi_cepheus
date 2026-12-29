@@ -119,6 +119,8 @@ struct devfreq_dev_profile {
  * @data:	Private data of the governor. The devfreq framework does not
  *		touch this.
  * @min_freq:	Limit minimum frequency requested by user (0: none)
+ * @user_min_freq:	Minimum frequency written to sysfs for a devfreq_boost
+ *		device, whose @min_freq devfreq_boost manages (0: none)
  * @max_freq:	Limit maximum frequency requested by user (0: none)
  * @stop_polling:	 devfreq polling status of a device.
  * @total_trans:	Number of devfreq transitions
@@ -153,6 +155,7 @@ struct devfreq {
 	void *data; /* private data for governors */
 
 	unsigned long min_freq;
+	unsigned long user_min_freq;
 	unsigned long max_freq;
 	bool is_boost_device;
 	bool max_boost;

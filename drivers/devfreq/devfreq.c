@@ -251,7 +251,7 @@ static int devfreq_notify_transition(struct devfreq *devfreq,
 int update_devfreq(struct devfreq *devfreq)
 {
 	struct devfreq_freqs freqs;
-	unsigned long freq, cur_freq;
+	unsigned long freq, cur_freq, min_freq;
 	int err = 0;
 	u32 flags = 0;
 
@@ -281,8 +281,13 @@ int update_devfreq(struct devfreq *devfreq)
 	 * min_freq
 	 */
 
-	if (devfreq->min_freq && freq < devfreq->min_freq) {
-		freq = devfreq->min_freq;
+	/*
+	 * On a devfreq_boost device, devfreq_boost sets min_freq and what
+	 * userspace writes goes to user_min_freq. Use the higher of the two.
+	 */
+	min_freq = max(devfreq->min_freq, devfreq->user_min_freq);
+	if (min_freq && freq < min_freq) {
+		freq = min_freq;
 		flags &= ~DEVFREQ_FLAG_LEAST_UPPER_BOUND; /* Use GLB */
 	}
 	if (devfreq->max_freq && freq > devfreq->max_freq) {
@@ -1135,10 +1140,6 @@ static ssize_t min_freq_store(struct device *dev, struct device_attribute *attr,
 	int ret;
 	unsigned long max;
 
-	/* Minfreq is managed by devfreq_boost */
-	if (df->is_boost_device)
-		return count;
-
 	ret = sscanf(buf, "%lu", &value);
 	if (ret != 1)
 		return -EINVAL;
@@ -1151,7 +1152,15 @@ static ssize_t min_freq_store(struct device *dev, struct device_attribute *attr,
 		goto unlock;
 	}
 
-	df->min_freq = value;
+	/*
+	 * devfreq_boost manages min_freq of its devices. Keep the floor that
+	 * userspace (the power HAL) sets apart, so neither overwrites the
+	 * other; update_devfreq() applies the higher one.
+	 */
+	if (df->is_boost_device)
+		df->user_min_freq = value;
+	else
+		df->min_freq = value;
 	update_devfreq(df);
 	ret = count;
 unlock:
